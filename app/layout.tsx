@@ -233,6 +233,7 @@ const jsonLd = [
     worksFor: { '@id': 'https://astonslaw.com/#organization' },
     sameAs: [
       'https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html',
+      'https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun',
     ],
   },
   {

@@ -5,7 +5,7 @@ Light lead hero (white content | photo media) for conversion/content pages — s
 ```
 class Hero extends Header {
     classes = "hero hero--image hero--lead" (+ "hero--page" on non-home)
-    layout  = content panel | media panel @ ≥1024; home 80vh floor; other pages 60vh floor
+    layout  = content panel | media panel @ ≥1024; all lead heroes 80vh floor @≥1024
 
     // content (.hero__panel--content) — white; light type (text-navy-950 / text-navy-700)
     h1       = <h1 fluid-h1 font-semibold tracking-tight2 text-navy-950>
@@ -29,7 +29,7 @@ class Hero extends Header {
 
     // Non-home
     Page.classes     = hero--lead hero--page
-    Page.height      = min-height calc(60vh - 72px) @≥1024
+    Page.height      = min-height calc(80vh - 72px) @≥1024 (same as home)
     Page.primaryCTA  = keep each page’s existing Book label (e.g. "Book a Free Consultation")
     Page.sticky      = sticky hidden (hero CTAs cover contact; no home FABs)
 

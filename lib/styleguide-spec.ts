@@ -913,14 +913,14 @@ export const components: ComponentDoc[] = [
     status: 'Stable',
     modelFile: '.project/ui-model/Hero.md',
     summary:
-      'Light lead hero (white | photo). Book + WA + Message modal. Charm bar under hero. Home 80vh; other pages 60vh.',
+      'Light lead hero (white | photo). Book + WA + Message modal. Charm bar under hero. All lead heroes 80vh @≥1024.',
     guidelines: [
       'Classes: hero hero--image hero--lead (+ hero--page on non-home).',
       'h1 = fluid-h1 font-semibold tracking-tight2 text-navy-950; lead = fluid-lead text-navy-700.',
       'CTAs: Book btn-primary + WA square + Send a Message (data-open-home-message → HeroMessageDock).',
       'Police-station: urgency banner + Call Now + WhatsApp only.',
       'Charm: .home-charm-bar sitewide; slides via getCharmSlidesForPath (CRO fallback).',
-      'Home: data-home-hero, sticky off, 80vh; pages: sticky on, 60vh.',
+      'Home: data-home-hero, sticky off, 80vh; pages: hero--page, same 80vh floor.',
     ],
     specs: [
       { label: 'Shell', value: 'hero hero--image hero--lead [hero--page]' },
@@ -928,7 +928,7 @@ export const components: ComponentDoc[] = [
       { label: 'Lead', value: 'fluid-lead text-navy-700 max-w-prose' },
       { label: 'Primary CTA', value: 'btn btn-lg btn-primary btn-full hero-cta-book' },
       { label: 'Message row', value: '.hero-cta-message-row — WA + Send a Message' },
-      { label: 'Height', value: 'home calc(80vh-72px); page calc(60vh-72px) @≥1024' },
+      { label: 'Height', value: 'calc(80vh-72px) @≥1024 for home and hero--page' },
     ],
     code: [
       { label: 'Model', path: '.project/ui-model/Hero.md', note: 'Class + overrides' },
@@ -1112,7 +1112,7 @@ export const components: ComponentDoc[] = [
       'Copy from lib/home-hero.ts — read-only.',
       'Trust badges → .home-charm-bar under every hero (sitewide).',
       'Charm: edge-to-edge; BSB+Google = 2fr; ticker = 3fr. Soft 8s fade. Slides = getCharmSlidesForPath (CRO fallback). Desktop “Learn more” underline on hover; mobile #i-arrow-right; mobile BSB/Google height 4rem (64px).',
-      'Desktop home: nav + .hero--lead ≥ 80vh → calc(80vh - 72px). Other pages .hero--page → calc(60vh - 72px).',
+      'Desktop: nav + .hero--lead / .hero--page ≥ 80vh → calc(80vh - 72px).',
     ],
     specs: [
       { label: 'Shell', value: 'hero hero--image hero--lead' },

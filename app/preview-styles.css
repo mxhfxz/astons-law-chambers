@@ -1714,9 +1714,9 @@ textarea.hero-lead-form__control {
     /* Nav (72px) + banner + panels ≥ 80vh (home) */
     min-height: calc(80vh - 72px);
   }
-  /* Non-home lead heroes — same shell, shorter floor */
+  /* Non-home lead heroes — same height floor as home (user 2026-11-22) */
   .hero.hero--lead.hero--page {
-    min-height: calc(60vh - 72px);
+    min-height: calc(80vh - 72px);
   }
   .hero--lead .hero-urgency-banner {
     order: 0;
