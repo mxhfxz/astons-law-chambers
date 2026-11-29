@@ -2641,4 +2641,12 @@ body:has([data-page="styleguide"]) #consentBanner {
 html:has(.hero--compact-preview) {
   scroll-padding-bottom: calc(58px + env(safe-area-inset-bottom) + 1rem);
 }
+.preview-inline-cta {
+  margin-block: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .preview-inline-cta {
+    display: none;
+  }
+}
 /* END TEMPORARY PREVIEW — article-page-evidence */

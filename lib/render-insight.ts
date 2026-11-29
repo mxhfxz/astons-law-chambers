@@ -143,7 +143,8 @@ export function imageDimensions(src: string): { width: number; height: number } 
 }
 
 /** Article + BreadcrumbList JSON-LD for an article page. */
-export function insightJsonLd(insight: Insight): string {
+// authorIsOrganization: TEMPORARY PREVIEW — attribute the Article to the firm node, not the principal.
+export function insightJsonLd(insight: Insight, authorIsOrganization = false): string {
   const url = `${BASE}/insights/${insight.slug}`
   const article: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -154,7 +155,7 @@ export function insightJsonLd(insight: Insight): string {
     dateModified: insight.dateModified,
     inLanguage: 'en-GB',
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    author: { '@id': `${BASE}/#principal` },
+    author: { '@id': authorIsOrganization ? `${BASE}/#organization` : `${BASE}/#principal` },
     publisher: { '@id': `${BASE}/#organization` },
   }
   if (insight.heroImage) {

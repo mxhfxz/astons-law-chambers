@@ -46,12 +46,16 @@ export default async function InsightPage({ params }: { params: { slug: string }
   const heroDims = insight.heroImage ? imageDimensions(insight.heroImage) : null
   const reviewed = insight.dateModified !== insight.datePublished
   const isPreviewCompact = PREVIEW_COMPACT_SLUGS.includes(insight.slug) // TEMPORARY PREVIEW
+  // TEMPORARY PREVIEW: split the rendered body after the first blockquote (the short answer).
+  const splitAt = isPreviewCompact ? bodyHtml.indexOf('</blockquote>') : -1
+  const bodyHead = splitAt >= 0 ? bodyHtml.slice(0, splitAt + '</blockquote>'.length) : bodyHtml
+  const bodyTail = splitAt >= 0 ? bodyHtml.slice(splitAt + '</blockquote>'.length) : ''
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: insightJsonLd(insight) }}
+        dangerouslySetInnerHTML={{ __html: insightJsonLd(insight, isPreviewCompact) }}
       />
       <section className={`hero hero--image hero--lead hero--page${isPreviewCompact ? ' hero--compact-preview' : ''}`}>
         <HeroUrgencyBanner />
@@ -135,11 +139,44 @@ export default async function InsightPage({ params }: { params: { slug: string }
 
               {/* Client-authored body: sanitised, heading-normalised HTML.
                   .insight-body owns all typography (styles/prose.css). */}
-              <div className="insight-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+              <div className="insight-body" dangerouslySetInnerHTML={{ __html: bodyHead }} />
+              {isPreviewCompact && insight.asideCta && (
+                // TEMPORARY PREVIEW: in-body ContactAside-style Card under the short answer, below 1024px only.
+                // Reuses Card.chrome + btn-primary/btn-secondary; the desktop aside covers >=1024px.
+                <div className="preview-inline-cta bg-offwhite border border-grey-300 rounded p-6 my-8" data-track-loc="insight_inline_cta">
+                  {insight.asideCta.eyebrow && (
+                    <p className="text-xs font-semibold tracking-[0.12em] uppercase text-grey-600">{insight.asideCta.eyebrow}</p>
+                  )}
+                  <p className="mt-2 text-lg font-semibold tracking-tightish text-navy-950">{insight.asideCta.headline}</p>
+                  <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location="insight_inline_cta" className="btn btn-md btn-primary w-full mt-4">
+                    Call 07922 247 999
+                  </a>
+                  <a href="https://wa.me/447922247999" aria-label="Message Astons Law Chambers on WhatsApp" data-track="whatsapp_click" data-track-location="insight_inline_cta" className="btn btn-md btn-secondary w-full mt-2">
+                    WhatsApp
+                  </a>
+                  <a
+                    href="https://cal.com/astonslaw/callback?overlayCalendar=true"
+                    data-cal-link="astonslaw/callback"
+                    data-cal-namespace="callback"
+                    data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
+                    aria-label="Book a consultation with Astons Law Chambers"
+                    data-track="book_click"
+                    data-track-location="insight_inline_cta"
+                    className="btn btn-md btn-secondary w-full mt-2"
+                  >
+                    Book a call
+                  </a>
+                </div>
+              )}
+              {bodyTail && <div className="insight-body" dangerouslySetInnerHTML={{ __html: bodyTail }} />}
 
               <p className="mt-12 text-sm text-grey-600 leading-relaxed border-t border-grey-300 pt-6">
-                Written by {insight.author}, criminal barrister at Astons Law Chambers. Regulated by
-                the Bar Standards Board · Direct Access · Litigation Certificate.{' '}
+                {!isPreviewCompact && (
+                  <>
+                    Written by {insight.author}, criminal barrister at Astons Law Chambers. Regulated by
+                    the Bar Standards Board · Direct Access · Litigation Certificate.{' '}
+                  </>
+                )}
                 <time dateTime={insight.datePublished}>Published {formatInsightDate(insight.datePublished)}</time>
                 {reviewed && (
                   <>

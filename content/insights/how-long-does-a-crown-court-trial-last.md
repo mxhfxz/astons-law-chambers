@@ -8,7 +8,6 @@ title: How long does a Crown Court trial last?
 metaTitle: How Long Does a Crown Court Trial Last?
 metaDescription: How long a Crown Court trial lasts, how long defendants wait for a trial date, and what changes the timetable in England and Wales.
 description: A typical Crown Court jury trial takes about 11 hours of court time in total. The typical wait for the first main hearing is about 50 weeks.
-author: Ghulam Humayun
 datePublished: '2026-11-29'
 dateModified: '2026-11-29'
 previewStatus: draft-preview-not-for-publishing
@@ -82,7 +81,7 @@ An enquiry does not start formal representation and creates no obligation. It he
 
 You can [call 07922 247 999](tel:+447922247999), [message on WhatsApp](https://wa.me/447922247999), send a message with the button on this page, or [book a callback](https://cal.com/astonslaw/callback).
 
-On cost: Astons Law Chambers takes private work directly. See [fees](/fees). Crown Court legal aid is means-tested, and legal-aid-eligible cases are referred to a partner firm. See [legal aid](/legal-aid). Private fees cover a brief fee, which includes preparation and the first day, and a refresher for each further day. Astons Law Chambers is regulated by the Bar Standards Board. See [Direct Access](/direct-access) for how instructing a barrister directly works.
+On cost: Astons Law Chambers takes private work directly. See [fees](/fees). Crown Court legal aid is means-tested, and legal-aid-eligible cases are referred to a partner firm. See [legal aid](/legal-aid). Private fees cover a brief fee, which includes preparation and the first day, and a refresher for each further day. See [Direct Access](/direct-access) for how instructing a barrister directly works.
 
 ## Where this page fits
 
@@ -90,35 +89,11 @@ On cost: Astons Law Chambers takes private work directly. See [fees](/fees). Cro
 - **Now:** how long a Crown Court trial lasts and how long the wait is.
 - **Next:** [timescales for a criminal case](/timescales), then [fees](/fees) and [legal aid](/legal-aid).
 
-## The figures and where they come from
+## Sources
 
-All figures are for England and Wales and were checked on 29 November 2026.
+The figures above are for England and Wales and were checked on 29 November 2026.
 
-| Measure | Figure | Period |
-|---|---|---|
-| Typical total hearing time, jury trial after a not guilty plea | 10.7 hours | April to June 2026 |
-| Typical total hearing time, sexual offences | 13.7 hours | April to June 2026 |
-| Typical total hearing time, rape | 16.0 hours | April to June 2026 |
-| Typical wait to the first main hearing, jury trial after a not guilty plea | 49.7 weeks | April to June 2026 |
-| Typical wait to the first main hearing, same measure | 27.1 weeks | Last three months of 2019 |
-| Typical wait, wider not guilty trial group, in custody | 28.0 weeks | April to June 2026 |
-| Typical wait, wider not guilty trial group, on bail throughout | 68.6 weeks | April to June 2026 |
-| Open Crown Court cases | 80,829 | End of June 2026 |
-| Open cases that are one year old or more | 23,706 | End of June 2026 |
-
-Trials already listed, at 30 September 2026:
-
-| Year of trial | Trials listed |
-|---|---|
-| 2027 | 26,999 |
-| 2028 | 7,997 |
-| 2029 | 2,736 |
-| 2030 | 702 |
-
-Sources:
-
-- Ministry of Justice, [Criminal court statistics quarterly: April to June 2026](https://www.gov.uk/government/statistics/criminal-court-statistics-quarterly-april-to-june-2026/criminal-court-statistics-quarterly-april-to-june-2026). Hearing times, waits, listed-trial outcomes and open cases.
-- UK Parliament, [written answer UIN 34895, 22 October 2026](https://questions-statements.parliament.uk/written-questions/detail/2026-10-14/34895). Trials listed by year.
+- Ministry of Justice, [Criminal court statistics quarterly: April to June 2026](https://www.gov.uk/government/statistics/criminal-court-statistics-quarterly-april-to-june-2026/criminal-court-statistics-quarterly-april-to-june-2026). Hearing times, waits and listed-trial outcomes.
 - [Prosecution of Offences (Custody Time Limits) Regulations 1987, regulation 5](https://www.legislation.gov.uk/uksi/1987/299/regulation/5). The 182-day limit.
 - Independent Review of the Criminal Courts, led by Sir Brian Leveson. Prosecution files and disclosure as causes of adjournments.
 
