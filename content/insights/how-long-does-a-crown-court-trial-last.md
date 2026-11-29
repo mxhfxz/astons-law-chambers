@@ -28,7 +28,7 @@ related:
     label: Direct Access
 ---
 
-> Short answer. Court time for a jury trial is counted in hours. The wait for it is counted in months. In England and Wales, from April to June 2026, a typical jury trial after a not guilty plea took 10.7 hours in court in total, across every hearing in the case. The typical wait from reaching the Crown Court to the first main hearing was 49.7 weeks. "Typical" means the middle case: half were shorter and half were longer.
+> Court time for a jury trial is counted in hours. The wait for it is counted in months. In England and Wales, from April to June 2026, a typical jury trial after a not guilty plea took 10.7 hours in court in total, across every hearing in the case. The typical wait from reaching the Crown Court to the first main hearing was 49.7 weeks. "Typical" means the middle case: half were shorter and half were longer.
 
 ## What the numbers mean
 

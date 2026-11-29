@@ -28,7 +28,7 @@ related:
     label: Timescales for a criminal case
 ---
 
-> Short answer. Police in England and Wales can usually hold someone for up to 24 hours without charging them. This is a maximum, not a normal release time. For an indictable offence, which is broadly one that can reach the Crown Court, a superintendent can extend it to 36 hours. A magistrates' court can then allow up to 96 hours in total. Terrorism arrests follow different rules.
+> Police in England and Wales can usually hold someone for up to 24 hours without charging them. This is a maximum, not a normal release time. For an indictable offence, which is broadly one that can reach the Crown Court, a superintendent can extend it to 36 hours. A magistrates' court can then allow up to 96 hours in total. Terrorism arrests follow different rules.
 
 ## What happens when the time is up
 
