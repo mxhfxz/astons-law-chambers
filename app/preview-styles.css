@@ -2605,3 +2605,40 @@ body:has([data-page="styleguide"]) #desktopFab,
 body:has([data-page="styleguide"]) #consentBanner {
   display: none !important;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TEMPORARY PREVIEW — article-page-evidence (branch preview/article-page-evidence)
+   NOT FOR MERGE. Scoped to .hero--compact-preview, which app/insights/[slug]/page.tsx
+   adds only for PREVIEW_COMPACT_SLUGS. Source: article-presentation-evidence-review.md
+   (decision rows 8, gaps 1–2, unlocks S2/S3).
+   1. Compact hero: no media panel, no 80vh floor — heading + answer above the fold.
+   2. Mobile #stickyBar shown on this page only, with bottom padding and
+      scroll-padding so it never covers a focused control (WCAG 2.2 SC 2.4.11).
+   ═══════════════════════════════════════════════════════════════════════════ */
+.hero--compact-preview .hero__panel--media {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .hero.hero--lead.hero--page.hero--compact-preview {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero--compact-preview .hero__panel--content {
+    padding-block: 2rem;
+  }
+  .hero--compact-preview .hero__panel-inner {
+    margin-inline: 0;
+  }
+}
+@media (max-width: 767px) {
+  body:has(.hero--compact-preview) #stickyBar {
+    display: flex;
+  }
+  body:has(.hero--compact-preview).has-sticky-bar {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom));
+  }
+}
+html:has(.hero--compact-preview) {
+  scroll-padding-bottom: calc(58px + env(safe-area-inset-bottom) + 1rem);
+}
+/* END TEMPORARY PREVIEW — article-page-evidence */

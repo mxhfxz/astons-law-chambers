@@ -6,6 +6,14 @@ import { insights, getInsight, formatInsightDate } from '@/lib/insights'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
 import { renderInsightBody, insightJsonLd, imageDimensions } from '@/lib/render-insight'
 
+// TEMPORARY PREVIEW (branch preview/article-page-evidence) — remove before any merge.
+// Slugs that opt in to the compact hero + mobile sticky bar overrides in
+// app/preview-styles.css and are kept out of search while in draft preview.
+const PREVIEW_COMPACT_SLUGS = [
+  'how-long-does-a-crown-court-trial-last',
+  'how-long-can-police-hold-you-without-charge',
+]
+
 export function generateStaticParams() {
   return insights.map((i) => ({ slug: i.slug }))
 }
@@ -20,6 +28,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: { absolute: insight.metaTitle },
     description: insight.metaDescription,
     alternates: { canonical: `/insights/${insight.slug}` },
+    ...(PREVIEW_COMPACT_SLUGS.includes(insight.slug) ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type: 'article',
       title: insight.metaTitle,
@@ -36,6 +45,7 @@ export default async function InsightPage({ params }: { params: { slug: string }
   const bodyHtml = await renderInsightBody(insight.body)
   const heroDims = insight.heroImage ? imageDimensions(insight.heroImage) : null
   const reviewed = insight.dateModified !== insight.datePublished
+  const isPreviewCompact = PREVIEW_COMPACT_SLUGS.includes(insight.slug) // TEMPORARY PREVIEW
 
   return (
     <>
@@ -43,7 +53,7 @@ export default async function InsightPage({ params }: { params: { slug: string }
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: insightJsonLd(insight) }}
       />
-      <section className="hero hero--image hero--lead hero--page">
+      <section className={`hero hero--image hero--lead hero--page${isPreviewCompact ? ' hero--compact-preview' : ''}`}>
         <HeroUrgencyBanner />
         <div className="hero__panel hero__panel--content">
           <div className="hero__panel-inner">
