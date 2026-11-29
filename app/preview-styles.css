@@ -2724,4 +2724,22 @@ html:has(.hero--compact-preview) {
   background: var(--color-navy-900);
   color: #fff;
 }
+/* Type roles from the styleguide ladder: Card title (feature) + Body, mapped onto the shared form's own classes */
+.preview-lead-form {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.preview-lead-form .hero-lead-form__form-heading {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-navy-950);
+}
+.preview-lead-form .hero-lead-form__form-intro {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.625;
+  color: var(--color-navy-700);
+}
 /* END TEMPORARY PREVIEW — article-page-evidence */
