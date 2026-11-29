@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { HomeCharmBar } from '@/components/sections/HomeCharmBar'
 import { HeroUrgencyBanner } from '@/components/sections/HeroUrgencyBanner'
+import { HomeLeadForm } from '@/components/sections/HomeLeadForm'
 import { insights, getInsight, formatInsightDate } from '@/lib/insights'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
 import { renderInsightBody, insightJsonLd, imageDimensions } from '@/lib/render-insight'
@@ -71,22 +72,12 @@ function PreviewNoteCard({ children }: { children: React.ReactNode }) {
   )
 }
 
-function PreviewBookingFacade() {
+function PreviewLeadForm() {
   return (
     <div className="preview-body-block">
-      <div className="rounded-md bg-white ring-1 ring-grey-300 shadow-[0_24px_60px_-32px_rgba(14,22,40,0.18)] overflow-hidden">
-        <div id="cal-facade" className="flex flex-col items-center justify-center text-center px-6 py-16 md:py-20 min-h-[460px]">
-          <span className="flex items-center justify-center w-14 h-14 rounded-full bg-navy-100 text-navy-950">
-            <svg className="w-6 h-6" aria-hidden="true"><use href="#i-calendar-plus" /></svg>
-          </span>
-          <h3 className="mt-6 text-2xl font-semibold text-navy-950 tracking-tightish">Book a callback</h3>
-          <button type="button" id="cal-load-btn" data-track="book_click" data-track-location="booking_facade" className="btn btn-md btn-primary mt-8">
-            Book a call
-          </button>
-        </div>
-        <div id="cal-callback-inline" className="cal-inline min-h-[620px] md:min-h-[720px] rounded-[2px] overflow-hidden m-1" aria-label="Booking calendar" hidden />
+      <div className="preview-lead-form bg-offwhite border border-grey-300 rounded p-6">
+        <HomeLeadForm />
       </div>
-      <p className="mt-3 text-xs text-grey-600">Booking does not imply instruction.</p>
     </div>
   )
 }
@@ -250,7 +241,7 @@ export default async function InsightPage({ params }: { params: { slug: string }
                       <a href="https://wa.me/447922247999" data-track="whatsapp_click" data-track-location="insight_help_card" className={PREVIEW_LINK}>Whatsapp</a>{' '}
                       or use the form below.
                     </PreviewNoteCard>
-                    <PreviewBookingFacade />
+                    <PreviewLeadForm />
                   </div>
                 ),
               )}

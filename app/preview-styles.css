@@ -2652,4 +2652,76 @@ html:has(.hero--compact-preview) {
     display: none;
   }
 }
+/* Existing lead form (Web3Forms) on a light Card: same light-field overrides the hero panel uses. */
+.preview-lead-form {
+  color: var(--color-navy-950);
+}
+.preview-lead-form .hero-lead-form__intro,
+.preview-lead-form .hero-lead-form__booking,
+.preview-lead-form .hero-lead-form__message,
+.preview-lead-form .hero-lead-form {
+  color: inherit;
+}
+.preview-lead-form .hero-lead-form__panel-heading,
+.preview-lead-form .hero-lead-form__section-heading,
+.preview-lead-form .hero-lead-form__form-heading,
+.preview-lead-form .hero-lead-form__panel-intro,
+.preview-lead-form .hero-lead-form__booking-intro,
+.preview-lead-form .hero-lead-form__form-intro,
+.preview-lead-form .hero-lead-form__confirmation-heading,
+.preview-lead-form .hero-lead-form__confirmation-body,
+.preview-lead-form .hero-lead-form__field label,
+.preview-lead-form .hero-lead-form__field-hint,
+.preview-lead-form .hero-lead-form__success {
+  color: inherit;
+}
+/* Let Body.sectionHeading + ContactChannel Card utilities win (no parallel type) */
+.preview-lead-form .hero-lead-form-wrap .btn-secondary {
+  color: var(--color-navy-900);
+  border-color: #D1D5DB;
+  background: transparent;
+}
+.preview-lead-form .hero-lead-form-wrap .btn-secondary:hover {
+  color: var(--color-navy-900);
+  border-color: var(--color-navy-900);
+  background: transparent;
+}
+.preview-lead-form .hero-lead-form__control,
+.preview-lead-form .hero-lead-form__phone {
+  color: var(--color-navy-950);
+  background: #fff;
+  border-color: var(--color-grey-300);
+}
+.preview-lead-form .hero-lead-form__control:focus,
+.preview-lead-form .hero-lead-form__control:focus-visible,
+.preview-lead-form .hero-lead-form__phone:focus-within {
+  border-color: var(--color-navy-900);
+  box-shadow: 0 0 0 2px rgba(14, 22, 40, 0.16);
+}
+.preview-lead-form .hero-lead-form__control--error,
+.preview-lead-form .hero-lead-form__phone--error {
+  border-color: var(--color-emergency-500);
+}
+.preview-lead-form .hero-lead-form__phone-prefix {
+  color: var(--color-navy-700);
+  background: var(--color-offwhite);
+  border-right-color: var(--color-grey-300);
+}
+.preview-lead-form .hero-lead-form__error {
+  color: var(--color-emergency-600);
+}
+.preview-lead-form .hero-lead-form__min-ring-track {
+  stroke: rgba(14, 22, 40, 0.18);
+}
+.preview-lead-form .hero-lead-form__min-ring-progress {
+  stroke: var(--color-navy-900);
+}
+.preview-lead-form .hero-lead-form__min-ring--over .hero-lead-form__min-ring-track,
+.preview-lead-form .hero-lead-form__min-ring--over .hero-lead-form__min-ring-progress {
+  stroke: var(--color-emergency-500);
+}
+.preview-lead-form .hero-lead-form__confirmation-icon {
+  background: var(--color-navy-900);
+  color: #fff;
+}
 /* END TEMPORARY PREVIEW — article-page-evidence */
