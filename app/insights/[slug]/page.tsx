@@ -63,11 +63,12 @@ function PreviewContactCard({ location }: { location: string }) {
   )
 }
 
-function PreviewNoteCard({ children }: { children: React.ReactNode }) {
+function PreviewNoteCard({ lead, children }: { lead?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="preview-body-block">
       <div className="bg-offwhite border border-grey-300 rounded p-6">
-        <p className="text-base text-navy-700 leading-relaxed">{children}</p>
+        {lead && <p className="text-base text-navy-700 leading-relaxed">{lead}</p>}
+        <p className={`${lead ? 'mt-3 ' : ''}text-base text-navy-700 leading-relaxed`}>{children}</p>
       </div>
     </div>
   )
@@ -231,8 +232,8 @@ export default async function InsightPage({ params }: { params: { slug: string }
                   </PreviewNoteCard>
                 ) : (
                   <div key={i}>
-                    <PreviewNoteCard>
-                      If you or a loved one is facing a criminal offence it is advised that you speak to a legal professional. Call us on{' '}
+                    <PreviewNoteCard lead="If you or a loved one is facing a criminal offence it is advised that you speak to a legal professional.">
+                      Call us on{' '}
                       <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location="insight_help_card" className={PREVIEW_LINK}>07922 247 999</a>
                       , or{' '}
                       <a {...PREVIEW_CAL_ATTRS} data-track="book_click" data-track-location="insight_help_card" className={PREVIEW_LINK}>book a consultation</a>
