@@ -43,15 +43,16 @@ const PREVIEW_CAL_ATTRS = {
   'aria-label': 'Book a consultation with Astons Law Chambers',
 }
 
-function PreviewContactCard({ eyebrow, text, location }: { eyebrow?: string | null; text: string; location: string }) {
+function PreviewContactCard({ location }: { location: string }) {
   return (
     <div className="bg-offwhite border border-grey-300 rounded p-6">
-      {eyebrow && <p className="text-xs font-semibold tracking-[0.12em] uppercase text-grey-600">{eyebrow}</p>}
-      <p className={`${eyebrow ? 'mt-2 ' : ''}text-sm text-navy-700 leading-relaxed`}>{text}</p>
+      <p className="text-lg font-semibold tracking-tightish text-navy-950">Speak to a legal professional for your case, or advice</p>
       <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location={location} className="btn btn-md btn-primary w-full mt-4 md:hidden">
         Call 07922 247 999
       </a>
-      <p className="aside-phone-desktop mt-4 text-lg font-semibold tracking-tightish text-navy-950">07922 247 999</p>
+      <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location={location} className="aside-phone-desktop btn btn-md btn-secondary w-full mt-4">
+        07922 247 999
+      </a>
       <a href="https://wa.me/447922247999" aria-label="Message Astons Law Chambers on WhatsApp" data-track="whatsapp_click" data-track-location={location} className="btn btn-md btn-secondary w-full mt-2">
         WhatsApp
       </a>
@@ -217,8 +218,6 @@ export default async function InsightPage({ params }: { params: { slug: string }
                   insight.asideCta ? (
                     <div key={i} className="preview-inline-cta" data-track-loc="insight_inline_cta">
                       <PreviewContactCard
-                        eyebrow={insight.asideCta.eyebrow}
-                        text={insight.asideCta.headline}
                         location="insight_inline_cta"
                       />
                     </div>
@@ -267,8 +266,6 @@ export default async function InsightPage({ params }: { params: { slug: string }
             <div className="space-y-6 pa-aside self-start" data-track-loc="insight_aside">
               {isPreviewCompact && insight.asideCta ? (
                 <PreviewContactCard
-                  eyebrow={insight.asideCta.eyebrow}
-                  text={insight.asideCta.headline}
                   location="insight_aside"
                 />
               ) : insight.asideCta ? (
