@@ -1,0 +1,25 @@
+  <div id="contactSheet" class="contact-sheet" hidden>
+    <div class="contact-sheet__backdrop" data-contact-sheet-close></div>
+    <div class="contact-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="contactSheetTitle" tabindex="-1">
+      <div class="bg-offwhite border border-grey-300 rounded p-6">
+        <div class="flex items-start justify-between gap-4">
+          <p id="contactSheetTitle" class="text-lg font-semibold tracking-tightish text-navy-950">Speak to a legal professional for your case, or advice</p>
+          <button type="button" data-contact-sheet-close aria-label="Close" class="contact-sheet__close">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <a href="tel:+447922247999" aria-label="Call Astons Law Chambers on 07922 247 999" data-track="call_click" data-track-location="contact_sheet" class="btn btn-md btn-primary w-full mt-4">
+          Call 07922 247 999
+        </a>
+        <a href="https://wa.me/447922247999" aria-label="Message Astons Law Chambers on WhatsApp" data-track="whatsapp_click" data-track-location="contact_sheet" class="btn btn-md btn-secondary w-full mt-2">
+          WhatsApp
+        </a>
+        <a href="https://cal.com/astonslaw/callback?overlayCalendar=true" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' aria-label="Book a consultation with Astons Law Chambers" data-track="book_click" data-track-location="contact_sheet" class="btn btn-md btn-secondary w-full mt-2">
+          Book a consultation
+        </a>
+        <button type="button" aria-label="Send a message to Astons Law Chambers" aria-haspopup="dialog" data-open-home-message data-track-location="contact_sheet" class="btn btn-md btn-secondary w-full mt-2">
+          Send a Message
+        </button>
+      </div>
+    </div>
+  </div>

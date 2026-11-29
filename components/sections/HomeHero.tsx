@@ -1,20 +1,17 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { contact } from '@/lib/contact'
 import { homeHero } from '@/lib/home-hero'
 import { HeroUrgencyBanner } from '@/components/sections/HeroUrgencyBanner'
 
 /**
  * Homepage Hero — media | light content panel (styleguide HomeHero).
- * Desktop: Book + WhatsApp square + Send a Message (HeroMessageDock modal).
+ * Desktop: Book + "Or call [number]" line. Mobile: Speak with someone (tel:) + Book.
  * Trust badges live in HomeCharmBar under the hero. Copy from lib/home-hero.ts only.
  */
 export function HomeHero() {
   const heroRef = useRef<HTMLElement>(null)
   const [showMobileFabs, setShowMobileFabs] = useState(false)
-
-  const whatsappHref = `${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappPrefill)}`
 
   useEffect(() => {
     const hero = heroRef.current
@@ -82,29 +79,28 @@ export function HomeHero() {
             >
               {homeHero.bookingLabel}
             </a>
-            <div className="hero-cta-message-row">
+            <a
+              href={homeHero.bookingHref}
+              aria-label={homeHero.bookingAriaLabel}
+              data-track="book_click"
+              data-track-location="hero"
+              className="btn btn-lg btn-secondary btn-full hero-cta-book-mobile"
+            >
+              {homeHero.bookingLabel}
+            </a>
+            <p className="hero-cta-or-call text-base text-navy-700 leading-relaxed">
+              {homeHero.orCall.before}
               <a
-                href={whatsappHref}
-                aria-label="Message Astons Law Chambers on WhatsApp"
-                data-track="whatsapp_click"
-                data-track-location="hero_whatsapp"
-                className="btn btn-lg btn-secondary hero-cta-whatsapp"
+                href={homeHero.callHref}
+                aria-label={homeHero.callAriaLabel}
+                data-track="call_click"
+                data-track-location="hero_inline"
+                className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2"
               >
-                <svg aria-hidden="true" focusable="false">
-                  <use href="#i-whatsapp" />
-                </svg>
+                {homeHero.orCall.number}
               </a>
-              <button
-                type="button"
-                aria-label={homeHero.messageAriaLabel}
-                aria-haspopup="dialog"
-                data-open-home-message
-                data-track-location="hero_message"
-                className="btn btn-lg btn-secondary btn-full hero-cta-message"
-              >
-                {homeHero.messageLabel}
-              </button>
-            </div>
+              {homeHero.orCall.after}
+            </p>
           </div>
         </div>
       </div>

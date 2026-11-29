@@ -14,7 +14,12 @@ export const homeHero = {
   messageLabel: 'Send a Message',
   messageAriaLabel: 'Send a message to Astons Law Chambers',
   messageHref: '/contact',
-  callLabel: 'Call now',
+  callLabel: 'Speak with someone today',
+  orCall: {
+    before: 'Or call ',
+    number: '07922 247 999',
+    after: ' to speak with someone directly.',
+  },
   callAriaLabel: 'Call Astons Law Chambers on 07922 247 999',
   callHref: 'tel:+447922247999',
   form: {

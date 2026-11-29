@@ -7,6 +7,7 @@ import {
   SiteHeader,
   SiteFooter,
   StickyBar,
+  ContactSheet,
   DesktopFab,
 } from '@/components/site/chrome'
 import { SiteBehaviour } from '@/components/site/SiteBehaviour'
@@ -279,6 +280,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         {!isStyleguide && <SiteFooter />}
         {!isStyleguide && <StickyBar />}
+        {!isStyleguide && <ContactSheet />}
         {!isStyleguide && <DesktopFab />}
         {!isStyleguide && <HeroMessageDock />}
         {!isStyleguide && <SiteBehaviour />}

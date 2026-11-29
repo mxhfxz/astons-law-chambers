@@ -28,6 +28,10 @@ export function StickyBar() {
   return <Raw html={readChrome('sticky-bar')} />
 }
 
+export function ContactSheet() {
+  return <Raw html={readChrome('contact-sheet')} />
+}
+
 export function DesktopFab() {
   return <Raw html={readChrome('desktop-fab')} />
 }

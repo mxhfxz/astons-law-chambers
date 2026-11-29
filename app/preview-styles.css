@@ -666,18 +666,99 @@ body.has-sticky-bar {
   line-height: 1.3;
 }
 
-/* WhatsApp button — icon only, navy. Last item in the bar, so no divider. */
+/* WhatsApp button — icon + label, navy. Takes the free width beside the "more" control. */
 .sticky-bar-wa {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   background: var(--color-navy-950);
   color: #ffffff;
   text-decoration: none;
-  padding: 13px 0;
+  padding: 13px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
   transition: background-color 0.12s ease;
   -webkit-tap-highlight-color: transparent;
+}
+/* More (three vertical dots) — opens #contactSheet. Last item, narrow, left divider. */
+.sticky-bar-more {
+  flex: 0 0 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-navy-950);
+  color: #ffffff;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 13px 0;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.sticky-bar-more:hover  { background: #0a1527; }
+.sticky-bar-more:active { background: #080f1e; }
+.sticky-bar-wa:focus-visible,
+.sticky-bar-more:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+/* ── Contact sheet (mobile bottom sheet) ─────────────────────────────────────
+   Opened by .sticky-bar-more. A Card (bg-offwhite border border-grey-300 rounded p-6)
+   holding the contact Buttons, docked above the bar. Mobile only (<768px). */
+.contact-sheet { display: none; }
+@media (max-width: 767px) {
+  .contact-sheet:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+  }
+  .contact-sheet__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 22, 40, 0.5);
+  }
+  .contact-sheet__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+    outline: none;
+    animation: contact-sheet-in 200ms ease-out;
+  }
+  .contact-sheet__close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -0.5rem -0.5rem 0 0;
+    color: var(--color-navy-950);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .contact-sheet__close:focus-visible {
+    outline: 2px solid var(--color-navy-900);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  body.sheet-open { overflow: hidden; }
+}
+@keyframes contact-sheet-in {
+  from { transform: translateY(1.5rem); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-sheet__panel { animation: none; }
 }
 .sticky-bar-wa:hover  { background: #0a1527; }
 .sticky-bar-wa:active { background: #080f1e; }
@@ -912,14 +993,6 @@ body.has-sticky-bar {
 .hero__panel-inner .hero-trust__items {
   justify-content: flex-start;
 }
-/* Lead heroes already carry Call / Book / Message — hide sticky on those pages.
-   Home still uses mobile FABs (data-home-hero); other lead pages rely on hero CTAs. */
-body:has(.hero--lead) #stickyBar {
-  display: none;
-}
-body:has(.hero--lead).has-sticky-bar {
-  padding-bottom: 0;
-}
 /* Mobile FAB stack — hidden by default; shown only ≤1023px when .is-visible */
 .hero-mobile-fabs {
   display: none;
@@ -950,17 +1023,10 @@ body:has(.hero--lead).has-sticky-bar {
   .hero--lead .hero__panel-inner .fluid-lead {
     margin-inline: auto;
   }
-  /* Mobile: Call + Send a Message; Book via FAB; WA square → header icon */
+  /* Mobile: Speak with someone (primary tel:) + Book (secondary); desktop Book + "Or call" line hidden */
   .hero--lead .btn.hero-cta-book,
-  .hero--lead .btn.hero-cta-whatsapp {
+  .hero--lead .hero-cta-or-call {
     display: none;
-  }
-  .hero--lead .hero-cta-message-row {
-    display: flex;
-    width: 100%;
-  }
-  .hero--lead .btn.hero-cta-message {
-    flex: 1 1 auto;
   }
   .hero--lead .hero-trust {
     margin-top: 2rem;
@@ -1130,6 +1196,12 @@ body:has(.hero--lead).has-sticky-bar {
   }
   .hero-mobile-fab {
     transition: none;
+  }
+}
+/* The sticky bar (WhatsApp + more) replaces the home Book/Call FABs on phones. */
+@media (max-width: 767px) {
+  .hero-mobile-fabs {
+    display: none;
   }
 }
 .hero__panel--form {
@@ -1742,34 +1814,15 @@ textarea.hero-lead-form__control {
     min-height: 100%;
     max-height: none;
   }
-  /* Desktop: Book primary; WA square + Send a Message secondary row */
+  /* Desktop: Book primary; "Or call [number]…" line beneath; mobile-only Call + Book hidden */
   .hero--lead .hero-cta-stack {
     flex-direction: column;
     align-items: stretch;
     flex-wrap: nowrap;
   }
-  .hero--lead .btn.hero-cta-call {
+  .hero--lead .btn.hero-cta-call,
+  .hero--lead .btn.hero-cta-book-mobile {
     display: none;
-  }
-  .hero--lead .hero-cta-message-row {
-    display: flex;
-    align-items: stretch;
-    gap: 0.75rem;
-    width: 100%;
-  }
-  .hero--lead .btn.hero-cta-whatsapp {
-    flex: 0 0 auto;
-    width: 3.25rem;
-    min-width: 3.25rem;
-    padding-inline: 0;
-    aspect-ratio: 1;
-  }
-  .hero--lead .btn.hero-cta-whatsapp svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  .hero--lead .btn.hero-cta-message {
-    flex: 1 1 auto;
   }
   /* Desktop: Book lives in the left hero CTA — hide the right-panel booking block */
   .hero-lead-form__booking {
@@ -2612,8 +2665,7 @@ body:has([data-page="styleguide"]) #consentBanner {
    adds only for PREVIEW_COMPACT_SLUGS. Source: article-presentation-evidence-review.md
    (decision rows 8, gaps 1–2, unlocks S2/S3).
    1. Compact hero: media panel hidden below 1024px only; the sitewide hero height floor is untouched.
-   2. Mobile #stickyBar shown on this page only, with bottom padding and
-      scroll-padding so it never covers a focused control (WCAG 2.2 SC 2.4.11).
+   2. scroll-padding so the mobile #stickyBar never covers a focused control (WCAG 2.2 SC 2.4.11).
    ═══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 1023px) {
   .hero--compact-preview .hero__panel--media {
@@ -2621,15 +2673,9 @@ body:has([data-page="styleguide"]) #consentBanner {
   }
 }
 @media (max-width: 767px) {
-  body:has(.hero--compact-preview) #stickyBar {
-    display: flex;
+  html:has(body.has-sticky-bar) {
+    scroll-padding-bottom: calc(58px + env(safe-area-inset-bottom) + 1rem);
   }
-  body:has(.hero--compact-preview).has-sticky-bar {
-    padding-bottom: calc(58px + env(safe-area-inset-bottom));
-  }
-}
-html:has(.hero--compact-preview) {
-  scroll-padding-bottom: calc(58px + env(safe-area-inset-bottom) + 1rem);
 }
 .insight-body--cont > h2:first-child {
   margin-top: 3rem;

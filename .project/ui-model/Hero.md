@@ -10,7 +10,9 @@ class Hero extends Header {
     // content (.hero__panel--content) — white; light type (text-navy-950 / text-navy-700)
     h1       = <h1 fluid-h1 font-semibold tracking-tight2 text-navy-950>
     copy?    = <p mt-6 fluid-lead text-navy-700 max-w-prose>
-    ctaRow   = .btn-row.hero-cta-stack { Book btn-primary, WA square + Send a Message }
+    ctaRow   = .btn-row.hero-cta-stack
+               desktop ≥1024: { Book btn-primary, .hero-cta-or-call "Or call [number] to speak with someone directly." }
+               mobile ≤1023:  { .hero-cta-call btn-primary (tel:), .hero-cta-book-mobile btn-secondary }
     // Trust is NOT in the left column — .home-charm-bar under hero (BSB | Google | ticker)
 
     // media (.hero__panel--media) — bg_main full-strength, no dark overlay
@@ -22,16 +24,16 @@ class Hero extends Header {
     urgencyBanner = .hero-urgency-banner — leadSupportDesktop / leadSupportMobile (lib/home-hero.ts)
 
     // OVERRIDE — home only
-    Home.classes     = hero--lead (+ data-home-hero); sticky off; mobile FABs
+    Home.classes     = hero--lead (+ data-home-hero); sticky bar sitewide <768; home FABs hidden <768
     Home.height      = min-height calc(80vh - 72px) @≥1024
     Home.primaryCTA  = "Book a Consultation"
-    Home.mobileCTA   = Call in panel; Book via FAB
+    Home.mobileCTA   = Speak with someone (tel:) primary + Book secondary
 
     // Non-home
     Page.classes     = hero--lead hero--page
     Page.height      = min-height calc(80vh - 72px) @≥1024 (same as home)
     Page.primaryCTA  = keep each page’s existing Book label (e.g. "Book a Free Consultation")
-    Page.sticky      = sticky hidden (hero CTAs cover contact; no home FABs)
+    Page.sticky      = mobile sticky bar visible (WhatsApp + ⋮ → contact sheet)
 
     // OVERRIDE — police-station only (Call + WhatsApp; no Book/Message)
     PoliceStation.primaryCTA   = btn-lg btn-emergency -> "Call Now"
@@ -63,8 +65,8 @@ Hero CTAs are text-only. Inline channel icons were removed from every contact bu
 remain ONLY in the mobile charm/sticky bar and the desktop FAB.
 
 ## Per-page notes
-- **home**: HomeHero TSX — media | light content panel; eyebrow + brand fluid-h1 + leads; Call primary /
-  Book secondary; no form. Sticky bar off; mobile FABs remain.
+- **home**: HomeHero TSX — media | light content panel; eyebrow + brand fluid-h1 + leads; Desktop Book +
+  “Or call” line; mobile Speak with someone + Book. No form. Sticky bar on <768.
 - **insights hub** (TSX): h1 "Legal Insights"; NO copy line (h1 + CTA + BSB only).
 - **insights article** (TSX): h1 = article title; copy = article description.
 - **pa-detail / sub**: h1 is data-bound; NO copy line.
