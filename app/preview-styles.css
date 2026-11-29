@@ -2615,19 +2615,14 @@ body:has([data-page="styleguide"]) #consentBanner {
    2. Mobile #stickyBar shown on this page only, with bottom padding and
       scroll-padding so it never covers a focused control (WCAG 2.2 SC 2.4.11).
    ═══════════════════════════════════════════════════════════════════════════ */
-.hero--compact-preview .hero__panel--media {
-  display: none;
+@media (max-width: 1023px) {
+  .hero--compact-preview .hero__panel--media {
+    display: none;
+  }
 }
 @media (min-width: 1024px) {
   .hero.hero--lead.hero--page.hero--compact-preview {
     min-height: 0;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hero--compact-preview .hero__panel--content {
-    padding-block: 2rem;
-  }
-  .hero--compact-preview .hero__panel-inner {
-    margin-inline: 0;
   }
 }
 @media (max-width: 767px) {
@@ -2641,8 +2636,16 @@ body:has([data-page="styleguide"]) #consentBanner {
 html:has(.hero--compact-preview) {
   scroll-padding-bottom: calc(58px + env(safe-area-inset-bottom) + 1rem);
 }
-.preview-inline-cta {
+.insight-body--cont > h2:first-child {
+  margin-top: 3rem;
+}
+.preview-inline-cta,
+.preview-body-block {
   margin-block: 1.5rem;
+}
+.preview-body-block {
+  max-width: 70ch;
+  font-size: 1.125rem;
 }
 @media (min-width: 1024px) {
   .preview-inline-cta {

@@ -14,6 +14,83 @@ const PREVIEW_COMPACT_SLUGS = [
   'how-long-can-police-hold-you-without-charge',
 ]
 
+// TEMPORARY PREVIEW helpers. Compose only documented recipes: Card.chrome, ContactAside
+// (Aside.md), Card.body text, and the home.html cal-facade shell. Not new components.
+type PreviewSegment = { html: string } | { card: 'cta' | 'custody' | 'help' }
+
+function previewSegments(html: string): PreviewSegment[] {
+  const end = html.indexOf('</blockquote>')
+  if (end < 0) return [{ html }]
+  const cut = end + '</blockquote>'.length
+  const segs: PreviewSegment[] = [{ html: html.slice(0, cut) }, { card: 'cta' }]
+  html
+    .slice(cut)
+    .split(/<p>\{\{preview-card:(custody|help)\}\}<\/p>/)
+    .forEach((part, i) => {
+      if (i % 2 === 1) segs.push({ card: part as 'custody' | 'help' })
+      else if (part.trim()) segs.push({ html: part })
+    })
+  return segs
+}
+
+const PREVIEW_LINK = 'text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2'
+const PREVIEW_CAL_ATTRS = {
+  href: 'https://cal.com/astonslaw/callback?overlayCalendar=true',
+  'data-cal-link': 'astonslaw/callback',
+  'data-cal-namespace': 'callback',
+  'data-cal-config': '{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}',
+  'aria-label': 'Book a consultation with Astons Law Chambers',
+}
+
+function PreviewContactCard({ eyebrow, text, location }: { eyebrow?: string | null; text: string; location: string }) {
+  return (
+    <div className="bg-offwhite border border-grey-300 rounded p-6">
+      {eyebrow && <p className="text-xs font-semibold tracking-[0.12em] uppercase text-grey-600">{eyebrow}</p>}
+      <p className={`${eyebrow ? 'mt-2 ' : ''}text-sm text-navy-700 leading-relaxed`}>{text}</p>
+      <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location={location} className="btn btn-md btn-primary w-full mt-4 md:hidden">
+        Call 07922 247 999
+      </a>
+      <p className="aside-phone-desktop mt-4 text-lg font-semibold tracking-tightish text-navy-950">07922 247 999</p>
+      <a href="https://wa.me/447922247999" aria-label="Message Astons Law Chambers on WhatsApp" data-track="whatsapp_click" data-track-location={location} className="btn btn-md btn-secondary w-full mt-2">
+        WhatsApp
+      </a>
+      <a {...PREVIEW_CAL_ATTRS} data-track="book_click" data-track-location={location} className="btn btn-md btn-secondary w-full mt-2">
+        Book a consultation
+      </a>
+    </div>
+  )
+}
+
+function PreviewNoteCard({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="preview-body-block">
+      <div className="bg-offwhite border border-grey-300 rounded p-6">
+        <p className="text-base text-navy-700 leading-relaxed">{children}</p>
+      </div>
+    </div>
+  )
+}
+
+function PreviewBookingFacade() {
+  return (
+    <div className="preview-body-block">
+      <div className="rounded-md bg-white ring-1 ring-grey-300 shadow-[0_24px_60px_-32px_rgba(14,22,40,0.18)] overflow-hidden">
+        <div id="cal-facade" className="flex flex-col items-center justify-center text-center px-6 py-16 md:py-20 min-h-[460px]">
+          <span className="flex items-center justify-center w-14 h-14 rounded-full bg-navy-100 text-navy-950">
+            <svg className="w-6 h-6" aria-hidden="true"><use href="#i-calendar-plus" /></svg>
+          </span>
+          <h3 className="mt-6 text-2xl font-semibold text-navy-950 tracking-tightish">Book a callback</h3>
+          <button type="button" id="cal-load-btn" data-track="book_click" data-track-location="booking_facade" className="btn btn-md btn-primary mt-8">
+            Book a call
+          </button>
+        </div>
+        <div id="cal-callback-inline" className="cal-inline min-h-[620px] md:min-h-[720px] rounded-[2px] overflow-hidden m-1" aria-label="Booking calendar" hidden />
+      </div>
+      <p className="mt-3 text-xs text-grey-600">Booking does not imply instruction.</p>
+    </div>
+  )
+}
+
 export function generateStaticParams() {
   return insights.map((i) => ({ slug: i.slug }))
 }
@@ -46,10 +123,9 @@ export default async function InsightPage({ params }: { params: { slug: string }
   const heroDims = insight.heroImage ? imageDimensions(insight.heroImage) : null
   const reviewed = insight.dateModified !== insight.datePublished
   const isPreviewCompact = PREVIEW_COMPACT_SLUGS.includes(insight.slug) // TEMPORARY PREVIEW
-  // TEMPORARY PREVIEW: split the rendered body after the first blockquote (the short answer).
-  const splitAt = isPreviewCompact ? bodyHtml.indexOf('</blockquote>') : -1
-  const bodyHead = splitAt >= 0 ? bodyHtml.slice(0, splitAt + '</blockquote>'.length) : bodyHtml
-  const bodyTail = splitAt >= 0 ? bodyHtml.slice(splitAt + '</blockquote>'.length) : ''
+  // TEMPORARY PREVIEW: cut the rendered body after the short answer (first blockquote) and at the
+  // {{preview-card:*}} marker paragraphs so existing Card / ContactAside recipes can sit inside the article.
+  const segments: PreviewSegment[] = isPreviewCompact ? previewSegments(bodyHtml) : [{ html: bodyHtml }]
 
   return (
     <>
@@ -139,36 +215,45 @@ export default async function InsightPage({ params }: { params: { slug: string }
 
               {/* Client-authored body: sanitised, heading-normalised HTML.
                   .insight-body owns all typography (styles/prose.css). */}
-              <div className="insight-body" dangerouslySetInnerHTML={{ __html: bodyHead }} />
-              {isPreviewCompact && insight.asideCta && (
-                // TEMPORARY PREVIEW: in-body ContactAside-style Card under the short answer, below 1024px only.
-                // Reuses Card.chrome + btn-primary/btn-secondary; the desktop aside covers >=1024px.
-                <div className="preview-inline-cta bg-offwhite border border-grey-300 rounded p-6 my-8" data-track-loc="insight_inline_cta">
-                  {insight.asideCta.eyebrow && (
-                    <p className="text-xs font-semibold tracking-[0.12em] uppercase text-grey-600">{insight.asideCta.eyebrow}</p>
-                  )}
-                  <p className="mt-2 text-lg font-semibold tracking-tightish text-navy-950">{insight.asideCta.headline}</p>
-                  <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location="insight_inline_cta" className="btn btn-md btn-primary w-full mt-4">
-                    Call 07922 247 999
-                  </a>
-                  <a href="https://wa.me/447922247999" aria-label="Message Astons Law Chambers on WhatsApp" data-track="whatsapp_click" data-track-location="insight_inline_cta" className="btn btn-md btn-secondary w-full mt-2">
-                    WhatsApp
-                  </a>
-                  <a
-                    href="https://cal.com/astonslaw/callback?overlayCalendar=true"
-                    data-cal-link="astonslaw/callback"
-                    data-cal-namespace="callback"
-                    data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
-                    aria-label="Book a consultation with Astons Law Chambers"
-                    data-track="book_click"
-                    data-track-location="insight_inline_cta"
-                    className="btn btn-md btn-secondary w-full mt-2"
-                  >
-                    Book a call
-                  </a>
-                </div>
+              {segments.map((seg, i) =>
+                'html' in seg ? (
+                  <div
+                    key={i}
+                    className={i === 0 ? 'insight-body' : 'insight-body insight-body--cont'}
+                    dangerouslySetInnerHTML={{ __html: seg.html }}
+                  />
+                ) : seg.card === 'cta' ? (
+                  insight.asideCta ? (
+                    <div key={i} className="preview-inline-cta" data-track-loc="insight_inline_cta">
+                      <PreviewContactCard
+                        eyebrow={insight.asideCta.eyebrow}
+                        text={insight.asideCta.headline}
+                        location="insight_inline_cta"
+                      />
+                    </div>
+                  ) : null
+                ) : seg.card === 'custody' ? (
+                  <PreviewNoteCard key={i}>
+                    Prefer to speak about this with a legal professional? Call{' '}
+                    <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location="insight_custody_card" className={PREVIEW_LINK}>07922 247 999</a>{' '}
+                    or{' '}
+                    <a {...PREVIEW_CAL_ATTRS} data-track="book_click" data-track-location="insight_custody_card" className={PREVIEW_LINK}>book a consultation</a>
+                  </PreviewNoteCard>
+                ) : (
+                  <div key={i}>
+                    <PreviewNoteCard>
+                      If you or a loved one is facing a criminal offence it is advised that you speak to a legal professional. Call us on{' '}
+                      <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location="insight_help_card" className={PREVIEW_LINK}>07922 247 999</a>
+                      , or{' '}
+                      <a {...PREVIEW_CAL_ATTRS} data-track="book_click" data-track-location="insight_help_card" className={PREVIEW_LINK}>book a consultation</a>
+                      . Astons Law Chambers may also be contacted via{' '}
+                      <a href="https://wa.me/447922247999" data-track="whatsapp_click" data-track-location="insight_help_card" className={PREVIEW_LINK}>Whatsapp</a>{' '}
+                      or use the form below.
+                    </PreviewNoteCard>
+                    <PreviewBookingFacade />
+                  </div>
+                ),
               )}
-              {bodyTail && <div className="insight-body" dangerouslySetInnerHTML={{ __html: bodyTail }} />}
 
               <p className="mt-12 text-sm text-grey-600 leading-relaxed border-t border-grey-300 pt-6">
                 {!isPreviewCompact && (
@@ -189,7 +274,13 @@ export default async function InsightPage({ params }: { params: { slug: string }
             </div>
 
             <div className="space-y-6 pa-aside self-start" data-track-loc="insight_aside">
-              {insight.asideCta ? (
+              {isPreviewCompact && insight.asideCta ? (
+                <PreviewContactCard
+                  eyebrow={insight.asideCta.eyebrow}
+                  text={insight.asideCta.headline}
+                  location="insight_aside"
+                />
+              ) : insight.asideCta ? (
                 <div className={insight.asideCta.emphasis ? 'bg-emergency-500 text-white rounded p-6' : 'bg-offwhite border border-grey-300 rounded p-6'}>
                   {insight.asideCta.eyebrow && (
                     <p className={`text-xs font-semibold tracking-[0.12em] uppercase${insight.asideCta.emphasis ? '' : ' text-grey-600'}`}>
