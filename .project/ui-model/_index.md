@@ -30,6 +30,7 @@ the mobile charm/sticky bar and the desktop FAB are the only exceptions.
 - [Body.md](Body.md) — two-column body container (main + aside)
 - [Aside.md](Aside.md) — sticky right card; subclasses ContactAside / PracticeAside
 - [FinalStrip.md](FinalStrip.md) — dark closing CTA strip
+- [HomeTrustBand.md](HomeTrustBand.md) — home-only white Body trust section (Why Trust Us)
 - [Button.md](Button.md) — button colour enum
 - [Card.md](Card.md) — canonical light grey card
 - [Invariants.md](Invariants.md) — rules that hold across all instances + open items

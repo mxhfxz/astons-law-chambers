@@ -1,7 +1,63 @@
 
-      <!-- PRACTICE AREAS GRID — .home-offences pulls H2 into the fold under charm -->
-      <div class="bg-white home-offences">
-        <div class="max-w-wide mx-auto px-6 pb-16 md:pb-20">
+      <!-- WHY TRUST US — white 50/50; Body padding; content-width separator (user 2026-12-04) -->
+      <div class="bg-white">
+        <div class="home-trust-band max-w-wide mx-auto px-6 py-16 md:py-20">
+          <div class="home-trust-band__grid">
+            <div>
+              <h2 class="text-3xl md:text-4xl font-semibold tracking-tight2">Why Trust Us</h2>
+            </div>
+            <div>
+              <p class="home-trust-band__lead text-navy-700 leading-relaxed">Astons Law Chambers is the barrister's practice of <a href="/about" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Ghulam Humayun</a>, a defence professional with nearly 20 years of experience handling criminal cases including violent offences, drug charges, fraud and more.</p>
+              <p class="mt-3 text-navy-700 leading-relaxed">Ghulam also provides 24/7 police station representation, and can be instructed through Direct Access or via partnering solicitors on <a href="/legal-aid" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">legal aid</a> cases where a partner firm holds the Legal Aid Agency contract.</p>
+              <p class="mt-3 text-navy-700 leading-relaxed">Astons Law Chambers is regulated by the Bar Standards Board.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USEFUL INFORMATION — H2 + 2-col H3 subsections (user 2026-12-04) -->
+      <div class="bg-white">
+        <div class="max-w-wide mx-auto px-6 py-16 md:py-20">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight2">Useful Information</h2>
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
+            <div class="home-useful-info__cell">
+              <h3 class="text-xl font-semibold tracking-tight2 text-navy-950">Arrested or under investigation</h3>
+              <p class="mt-3 text-base text-navy-700 leading-relaxed">You have the right to legal representation and the right to stay silent. Speak to a barrister before you answer police questions. Decisions taken at the police station shape the rest of the case.</p>
+              <p class="mt-4">
+                <a href="/guides/first-24-hours-after-arrest" data-track="guide_click" data-track-location="home_situation_arrested" class="text-base font-medium text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">What to do in the first 24 hours after an arrest</a>
+              </p>
+            </div>
+
+            <div class="home-useful-info__cell">
+              <h3 class="text-xl font-semibold tracking-tight2 text-navy-950">Asked to attend a police interview</h3>
+              <p class="mt-3 text-base text-navy-700 leading-relaxed">A voluntary interview is still conducted under caution. What you say is used as evidence. A barrister can attend the interview with you. Arrange this before the interview date.</p>
+              <p class="mt-4">
+                <a href="/guides/do-i-need-a-lawyer-at-a-voluntary-police-interview" data-track="guide_click" data-track-location="home_situation_interview" class="text-base font-medium text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Do you need a lawyer at a voluntary police interview</a>
+              </p>
+            </div>
+
+            <div class="home-useful-info__cell">
+              <h3 class="text-xl font-semibold tracking-tight2 text-navy-950">Charged or sent a court summons</h3>
+              <p class="mt-3 text-base text-navy-700 leading-relaxed">A charge or a summons sets a first hearing date. Bring any paperwork and the date to a first call. The call covers the plea and what to expect at the hearing.</p>
+              <p class="mt-4">
+                <a href="/insights/first-hearing-magistrates-court" data-track="guide_click" data-track-location="home_situation_charged" class="text-base font-medium text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">What happens at a first hearing in the Magistrates' Court</a>
+              </p>
+            </div>
+
+            <div class="home-useful-info__cell">
+              <h3 class="text-xl font-semibold tracking-tight2 text-navy-950">Legal Aid</h3>
+              <p class="mt-3 text-base text-navy-700 leading-relaxed">Astons Law Chambers can provide legal aid through partnering solicitors, and can be instructed via <a href="/direct-access" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Direct Access</a>. Use the link below to calculate whether you qualify for legal aid.</p>
+              <p class="mt-4">
+                <a href="/legal-aid/eligibility" class="text-base font-medium text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Legal aid calculator</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRACTICE AREAS GRID -->
+      <div class="bg-white">
+        <div class="max-w-wide mx-auto px-6 py-16 md:py-20">
           <div class="flex items-end justify-between flex-wrap gap-4 mb-10 md:mb-12">
             <div>
               <h2 class="text-3xl md:text-4xl font-semibold tracking-tight2">Offences covered</h2>
@@ -84,46 +140,6 @@
         </div>
       </div>
 
-      <!-- SITUATION SECTION — self-selection by situation. Replaces the
-           standalone "before you call" callout (folded in here). Each card
-           routes to the page that carries the call CTAs. The commented
-           RESOURCE SLOT drops in once the client clears the PDF guides. -->
-      <div class="bg-white">
-        <div class="max-w-wide mx-auto px-6 py-16 md:py-20">
-          <h2 class="mt-2 text-3xl md:text-4xl font-semibold tracking-tight2">What to do now</h2>
-          <p class="mt-4 text-navy-700 leading-relaxed max-w-prose">Three situations the practice is contacted about most, and what to do in each.</p>
-          <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-
-            <div class="bg-offwhite border border-grey-300 rounded p-6 md:p-8">
-              <h3 class="text-xl font-semibold tracking-tight2 text-navy-950">Arrested or under investigation</h3>
-              <p class="mt-3 text-base text-navy-700 leading-relaxed">You have the right to legal representation and the right to stay silent. Speak to a barrister before you answer police questions. Decisions taken at the police station shape the rest of the case.</p>
-              <a href="/guides/first-24-hours-after-arrest" data-track="guide_click" data-track-location="home_situation_arrested" class="mt-4 flex items-start gap-3 bg-white border border-grey-300 rounded p-4 hover:bg-offwhite transition-colors">
-                <svg class="w-4 h-4 mt-1 shrink-0 text-emergency-600" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-                <span class="text-base font-medium text-navy-950">Free guide: what to do in the first 24 hours after an arrest</span>
-              </a>
-              <a href="/police-station-representation" class="mt-4 inline-flex items-center gap-2 text-base font-medium text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Police station representation →</a>
-            </div>
-
-            <div class="bg-offwhite border border-grey-300 rounded p-6 md:p-8">
-              <h3 class="text-xl font-semibold tracking-tight2 text-navy-950">Asked to attend a police interview</h3>
-              <p class="mt-3 text-base text-navy-700 leading-relaxed">A voluntary interview is still conducted under caution. What you say is used as evidence. A barrister can attend the interview with you. Arrange this before the interview date.</p>
-              <a href="/guides/do-i-need-a-lawyer-at-a-voluntary-police-interview" data-track="guide_click" data-track-location="home_situation_interview" class="mt-4 flex items-start gap-3 bg-white border border-grey-300 rounded p-4 hover:bg-offwhite transition-colors">
-                <svg class="w-4 h-4 mt-1 shrink-0 text-emergency-600" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-                <span class="text-base font-medium text-navy-950">Free guide: do you need a lawyer at a voluntary police interview</span>
-              </a>
-              <a href="/police-station-representation" class="mt-4 inline-flex items-center gap-2 text-base font-medium text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Police station representation →</a>
-            </div>
-
-            <div class="bg-offwhite border border-grey-300 rounded p-6 md:p-8">
-              <h3 class="text-xl font-semibold tracking-tight2 text-navy-950">Charged or sent a court summons</h3>
-              <p class="mt-3 text-base text-navy-700 leading-relaxed">A charge or a summons sets a first hearing date. Bring any paperwork and the date to a first call. The call covers the plea and what to expect at the hearing.</p>
-              <a href="/practice-areas/criminal-defence" class="mt-4 inline-flex items-center gap-2 text-base font-medium text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Criminal defence →</a>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
       <!-- HOW INSTRUCTION WORKS — surgical dark accent section -->
       <div class="bg-navy-950 text-white">
         <div class="max-w-wide mx-auto px-6 py-16 md:py-20">
@@ -182,107 +198,7 @@
         </div>
       </div>
 
-      <!-- ============================================================
-           BOOKING MODULE — inline cal.com embed (replaces trust bar)
-           Vanilla embed pattern for this static preview.
-           Production (Next.js) component target — drop-in React:
-
-             import Cal, { getCalApi } from "@calcom/embed-react";
-             import { useEffect } from "react";
-             export function BookingEmbed() {
-               useEffect(() => {
-                 (async function () {
-                   const cal = await getCalApi({ namespace: "callback" });
-                   cal("ui", { theme: "light", hideEventTypeDetails: false, layout: "column_view" });
-                 })();
-               }, []);
-               return (
-                 <Cal
-                   namespace="callback"
-                   calLink="astonslaw/callback"
-                   style={{ width: "100%", height: "100%", overflow: "scroll" }}
-                   config={{ layout: "column_view", useSlotsViewOnSmallScreen: "true", theme: "light" }}
-                 />
-               );
-             }
-           ============================================================ -->
-      <section class="bg-offwhite border-y border-grey-300" aria-labelledby="bookingHeading">
-        <div class="max-w-wide mx-auto px-6 py-16 md:py-20">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-
-            <div class="lg:col-span-4 pa-aside">
-              <h2 id="bookingHeading" class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight2 text-navy-950">
-                A short call with the barrister, scheduled for when it suits.
-              </h2>
-              <p class="mt-4 text-base text-navy-700 max-w-prose">
-                Pick a slot and confirm. For immediate support, call 07922 247 999 now.
-              </p>
-
-              <!-- Urgency redirect — dark-navy block matching the rest of the
-                   site's police-station emphasis pattern (mega menu CTA panel,
-                   contextual aside, in-content banner). -->
-              <div class="mt-6 rounded bg-navy-950 text-white p-6">
-                <p class="text-xs font-semibold tracking-[0.12em] uppercase text-navy-100/80">Need help now?</p>
-                <p class="mt-2 text-sm leading-relaxed text-navy-100/90">Police custody or an imminent hearing — call instead of booking.</p>
-                <a href="tel:+447922247999" data-track="call_click" data-track-location="booking_urgency" class="btn btn-md btn-inverse w-full mt-3">
-                  Call now
-                </a>
-              </div>
-              <ul class="mt-8 space-y-3 text-base text-navy-950">
-                <li class="flex items-start gap-3">
-                  <svg class="w-4 h-4 mt-1.5 shrink-0 text-navy-950" aria-hidden="true"><use href="#i-check"/></svg>
-                  Direct with the barrister.
-                </li>
-                <li class="flex items-start gap-3">
-                  <svg class="w-4 h-4 mt-1.5 shrink-0 text-navy-950" aria-hidden="true"><use href="#i-check"/></svg>
-                  A written fee is set out before any work begins.
-                </li>
-              </ul>
-              <p class="mt-8 text-sm text-grey-600">
-                Prefer to message? Use <a href="https://wa.me/447922247999?text=I%20need%20legal%20support%20for..." data-track="whatsapp_click" data-track-location="booking_urgency" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">WhatsApp</a>.
-              </p>
-            </div>
-
-            <div class="lg:col-span-8">
-              <!-- FACADE MOCKUP / TEMP — the cal.com embed loads only when the
-                   user clicks "Book a call". Until then, cal.com's app and its
-                   GTM/GA stack stay off the homepage's critical render path.
-                   Undo: `git restore preview/index.html`. -->
-              <div class="rounded-md bg-white ring-1 ring-grey-300 shadow-[0_24px_60px_-32px_rgba(14,22,40,0.18)] overflow-hidden">
-                <!-- Facade state — lightweight, no third-party calendar yet. -->
-                <div id="cal-facade" class="flex flex-col items-center justify-center text-center px-6 py-16 md:py-20 min-h-[460px] lg:min-h-[669px]">
-                  <span class="flex items-center justify-center w-14 h-14 rounded-full bg-navy-100 text-navy-950">
-                    <svg class="w-6 h-6" aria-hidden="true"><use href="#i-calendar-plus"/></svg>
-                  </span>
-                  <h3 class="mt-6 text-2xl font-semibold text-navy-950 tracking-tightish">Book a callback</h3>
-                  <p class="mt-3 text-base text-navy-700 max-w-sm">
-                    For immediate support, call 07922 247 999 now, direct with the barrister.
-                  </p>
-                  <button type="button" id="cal-load-btn" data-track="book_click" data-track-location="booking_facade" class="btn btn-md btn-primary mt-8">
-                    Book a call
-                  </button>
-                </div>
-                <!-- Embed mount — revealed and mounted only on request. -->
-                <div
-                  id="cal-callback-inline"
-                  class="cal-inline min-h-[620px] md:min-h-[720px] rounded-[2px] overflow-hidden m-1"
-                  aria-label="Booking calendar"
-                  hidden
-                ></div>
-                <noscript>
-                  <div class="p-8 text-sm text-grey-600">
-                    JavaScript is required to load the booking calendar.
-                    <a href="https://cal.com/astonslaw/callback?overlayCalendar=true" class="text-navy-950 underline underline-offset-4 decoration-1">Open the booking page in a new tab</a>
-                    or call <a href="tel:+447922247999" class="text-navy-950 underline underline-offset-4 decoration-1">07922 247 999</a>.
-                  </div>
-                </noscript>
-              </div>
-              <p class="mt-3 text-xs text-grey-600">Booking does not imply instruction.</p>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      <!-- data-bind="home-expert-form" -->
 
       <!-- FINAL CONTACT STRIP — surgical dark section #2.
            Logo mark watermark anchored bottom-right echoes the hero panel

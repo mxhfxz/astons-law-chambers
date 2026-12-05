@@ -1,23 +1,83 @@
   <div id="desktopFab" role="group" aria-label="Contact Astons Law Chambers">
-    <a
-      href="https://wa.me/447922247999"
-      aria-label="Message Astons Law Chambers on WhatsApp"
-      data-track="whatsapp_click"
-      data-track-location="desktop_fab"
-      class="desktop-fab-btn"
+    <div
+      class="desktop-fab__menu"
+      role="menu"
+      hidden
+      id="desktopFabMoreMenu"
     >
-      <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-      <span class="sr-only">WhatsApp</span>
-    </a>
-    <!-- Book lives in header + hero; FAB opens home message modal (falls back to /contact). -->
-    <a
-      href="/contact"
-      aria-label="Send a message to Astons Law Chambers"
-      data-open-home-message
-      data-track-location="desktop_fab"
-      class="desktop-fab-btn"
-    >
-      <svg aria-hidden="true"><use href="#i-file-plus"/></svg>
-      <span class="sr-only">Send a Message</span>
-    </a>
+      <button
+        type="button"
+        role="menuitem"
+        aria-label="Send a message to Astons Law Chambers"
+        aria-haspopup="dialog"
+        data-open-home-message
+        data-track-location="desktop_fab_more"
+        class="desktop-fab__menu-item"
+        data-desktop-fab-close
+      >
+        Send a Message
+      </button>
+      <a
+        href="https://cal.com/astonslaw/callback?overlayCalendar=true"
+        role="menuitem"
+        aria-label="Book a consultation with Astons Law Chambers"
+        data-track="book_click"
+        data-track-location="desktop_fab_more"
+        data-cal-link="astonslaw/callback"
+        data-cal-namespace="callback"
+        data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
+        class="desktop-fab__menu-item"
+        data-desktop-fab-close
+      >
+        Book a consultation
+      </a>
+      <a
+        href="mailto:info@astonslaw.com"
+        role="menuitem"
+        aria-label="Email Astons Law Chambers at info@astonslaw.com"
+        data-track-location="desktop_fab_more"
+        class="desktop-fab__menu-item"
+        data-desktop-fab-close
+      >
+        Email
+      </a>
+      <div class="desktop-fab__menu-sep" role="separator"></div>
+      <a
+        href="tel:+447922247999"
+        role="menuitem"
+        aria-label="Call 07922 247 999 for police station representation or immediate support"
+        data-track="call_click"
+        data-track-location="desktop_fab_more"
+        class="desktop-fab__menu-item desktop-fab__menu-item--call"
+        data-desktop-fab-close
+      >
+        Call 07922 247 999 for police station representation or immediate support
+      </a>
+    </div>
+
+    <div class="desktop-fab__triggers">
+      <a
+        href="https://wa.me/447922247999?text=I%20need%20legal%20support%20for..."
+        aria-label="Message Astons Law Chambers on WhatsApp"
+        data-track="whatsapp_click"
+        data-track-location="desktop_fab"
+        class="desktop-fab-btn desktop-fab-btn--whatsapp"
+      >
+        <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <button
+        type="button"
+        id="desktopFabMoreToggle"
+        class="desktop-fab-btn desktop-fab-btn--more"
+        aria-label="More ways to contact Astons Law Chambers"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="desktopFabMoreMenu"
+        data-track-location="desktop_fab_more"
+      >
+        <svg aria-hidden="true"><use href="#i-more-vertical"/></svg>
+        <span>More</span>
+      </button>
+    </div>
   </div>

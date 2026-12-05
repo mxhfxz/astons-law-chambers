@@ -247,6 +247,46 @@ export function SiteBehaviour() {
       document.body.classList.remove('sheet-open')
     })
 
+    // --- Desktop FAB More menu (Send / Book / Email + Call line) -----------
+    const deskFab = document.getElementById('desktopFab')
+    const deskMoreToggle = document.getElementById('desktopFabMoreToggle')
+    const deskMoreMenu = document.getElementById('desktopFabMoreMenu')
+    const setDeskMore = (open: boolean) => {
+      if (!deskFab || !deskMoreToggle || !deskMoreMenu) return
+      deskMoreMenu.hidden = !open
+      deskMoreToggle.setAttribute('aria-expanded', String(open))
+      deskFab.classList.toggle('is-expanded', open)
+    }
+    const onDeskMoreToggle = (e: MouseEvent) => {
+      e.stopPropagation()
+      setDeskMore(!!deskMoreMenu?.hidden)
+    }
+    deskMoreToggle?.addEventListener('click', onDeskMoreToggle)
+    const onDeskMoreDocClick = (e: MouseEvent) => {
+      if (!deskFab || !deskMoreMenu || deskMoreMenu.hidden) return
+      const t = e.target as HTMLElement | null
+      if (!t) return
+      if (t.closest('[data-desktop-fab-close]')) {
+        setDeskMore(false)
+        return
+      }
+      if (!deskFab.contains(t)) setDeskMore(false)
+    }
+    document.addEventListener('click', onDeskMoreDocClick)
+    const onDeskMoreKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && deskMoreMenu && !deskMoreMenu.hidden) {
+        setDeskMore(false)
+        deskMoreToggle?.focus()
+      }
+    }
+    document.addEventListener('keydown', onDeskMoreKey)
+    cleanups.push(() => {
+      deskMoreToggle?.removeEventListener('click', onDeskMoreToggle)
+      document.removeEventListener('click', onDeskMoreDocClick)
+      document.removeEventListener('keydown', onDeskMoreKey)
+      deskFab?.classList.remove('is-expanded')
+    })
+
     // --- GA4 delegated click tracking -------------------------------------
     const track = (name: string, params: Record<string, unknown>) => {
       if (typeof window.gtag !== 'function') return

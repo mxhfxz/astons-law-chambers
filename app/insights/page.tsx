@@ -4,6 +4,8 @@ import { HeroUrgencyBanner } from '@/components/sections/HeroUrgencyBanner'
 import { insights, formatInsightDate } from '@/lib/insights'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
 import { insightsHubJsonLd } from '@/lib/render-insight'
+import { LeadHeroCtas } from '@/components/sections/LeadHeroCtas'
+import { LeadHeroMediaPanel } from '@/components/sections/LeadHeroMediaPanel'
 
 export const metadata: Metadata = {
   title: { absolute: 'Criminal Law Insights & Articles | Astons Law Chambers' },
@@ -26,55 +28,16 @@ export default function InsightsPage() {
             <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">
               Legal Insights
             </h1>
-            <div className="mt-8 btn-row hero-cta-stack">
-              <a
-                href="tel:+447922247999"
-                aria-label="Call Astons Law Chambers"
-                data-track="call_click"
-                data-track-location="insights_hub_hero"
-                className="btn btn-lg btn-primary btn-full hero-cta-call"
-              >
-                Speak with someone today
-              </a>
-              <a
-                href="https://cal.com/astonslaw/callback?overlayCalendar=true"
-                data-cal-link="astonslaw/callback"
-                data-cal-namespace="callback"
-                data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
-                aria-label="Book a consultation with Astons Law Chambers"
-                data-track="book_click"
-                data-track-location="insights_hub_hero"
-                className="btn btn-lg btn-primary btn-full hero-cta-book"
-              >
-                Book a Free Consultation
-              </a>
-              <a
-                href="https://cal.com/astonslaw/callback?overlayCalendar=true"
-                data-cal-link="astonslaw/callback"
-                data-cal-namespace="callback"
-                data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
-                aria-label="Book a consultation with Astons Law Chambers"
-                data-track="book_click"
-                data-track-location="insights_hub_hero"
-                className="btn btn-lg btn-secondary btn-full hero-cta-book-mobile"
-              >
-                Book a Free Consultation
-              </a>
-              <p className="hero-cta-or-call text-base text-navy-700 leading-relaxed">
-                Or call{' '}
-                <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location="insights_hub_hero_inline" className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">07922 247 999</a>{' '}
-                to speak with someone directly.
-              </p>
-            </div>
+            <LeadHeroCtas trackLocation="insights_hub_hero" />
           </div>
         </div>
-        <div className="hero__panel hero__panel--media" aria-hidden="true" />
+        <LeadHeroMediaPanel fetchPriority="high" />
       </section>
       <HomeCharmBar slides={getCharmSlidesForPath('/insights')} />
 
       <article className="bg-white">
         {/* Article cards */}
-        <div className="max-w-wide mx-auto px-6 py-16 md:py-20">
+        <div className="max-w-wide mx-auto px-6 py-8 md:py-20">
           {insights.length === 0 ? (
             <p className="text-base text-navy-700 leading-relaxed max-w-prose">
               There are no articles yet. In the meantime, the{' '}

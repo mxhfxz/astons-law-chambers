@@ -47,7 +47,10 @@ export const viewport: Viewport = {
 }
 
 // Global JSON-LD only: LegalService + Person + WebSite.
-// No FAQPage, aggregateRating, or other AI-default nodes here (HARD RULE 2026-11-21).
+// Fields limited to what Google LocalBusiness / Organization docs treat as
+// required or recommended (name, address, telephone, url, geo, hours, image,
+// sameAs). No marketing description, OfferCatalog, knowsAbout, priceRange fluff,
+// aggregateRating, or orphan FAQ (HARD RULE 2026-11-21; scrub 2026-12-04).
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -58,8 +61,6 @@ const jsonLd = [
     url: 'https://astonslaw.com',
     telephone: '+447922247999',
     email: 'info@astonslaw.com',
-    priceRange: '£ - Fixed-fee structures available',
-    description: 'Criminal Defence When It Matters Most. Expert, relentless criminal defence. We challenge the evidence, protect your rights, and fight for your future. Emergency 24/7 criminal defence lawyers in London specialising in serious crime, motoring offences, fraud, and youth defence.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '167–169 Great Portland Street, 5th Floor',
@@ -73,6 +74,7 @@ const jsonLd = [
       latitude: '51.52168921771',
       longitude: '-0.14372174600183',
     },
+    // Google LocalBusiness: 00:00–23:59 = open 24 hours (police-station intake).
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -81,148 +83,9 @@ const jsonLd = [
         closes: '23:59',
       },
     ],
-    areaServed: {
-      '@type': 'Place',
-      name: 'London, UK',
-      address: {
-        '@type': 'PostalAddress',
-        addressRegion: 'Greater London',
-        addressCountry: 'GB',
-      },
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Criminal defence services',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Criminal Defence',
-            description: 'Representation from investigation through trial. Magistrates’ and Crown Court.',
-            serviceType: 'Criminal defence barrister (direct access), London',
-            provider: { '@id': 'https://astonslaw.com/#organization' },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Violent Crimes',
-            description: 'Assault, ABH, GBH, affray, robbery. Police station through trial.',
-            serviceType: 'Criminal defence barrister for violent crime allegations, London',
-            provider: { '@id': 'https://astonslaw.com/#organization' },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Youth Crimes',
-            description: 'Defence for clients under 18. Youth Court procedure and welfare considerations.',
-            serviceType: 'Criminal defence barrister for clients under 18, Youth Court, London',
-            provider: { '@id': 'https://astonslaw.com/#organization' },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Driving Offences',
-            description: 'Drink/drug driving, totting-up, exceptional hardship. Licence-loss work.',
-            serviceType: 'Criminal defence barrister for driving offences, London',
-            provider: { '@id': 'https://astonslaw.com/#organization' },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Drug Offences',
-            description: 'Possession, supply, importation. Forensic and disclosure challenges.',
-            serviceType: 'Criminal defence barrister for drug offences, London',
-            provider: { '@id': 'https://astonslaw.com/#organization' },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Inquests',
-            description: 'Family and interested-person representation. Pre-inquest review through hearing.',
-            serviceType: "Inquest representation by a barrister, Coroner's Court, London",
-            provider: { '@id': 'https://astonslaw.com/#organization' },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Fraud & Financial Crime Defence',
-            description: 'Fraud, false representation, money laundering. Digital evidence. Crown Court.',
-            serviceType: 'Criminal defence barrister for fraud and financial crime, London',
-            provider: { '@id': 'https://astonslaw.com/#organization' },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Sexual Offences Defence',
-            description: 'Sexual offence allegations. Pre-charge to Crown Court. Highly sensitive.',
-            serviceType: 'Criminal defence barrister for sexual offence allegations, London',
-            provider: { '@id': 'https://astonslaw.com/#organization' },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: '24/7 Police Station Representation',
-            description: 'I am at a Police Station: Know your rights during an interview and find out exactly what the police are—and are not—allowed to ask you. Call for 24/7 Representation.',
-            serviceType: 'Criminal Defence',
-            provider: { '@id': 'https://astonslaw.com/#organization' },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Legal Aid',
-            description: 'If legal aid is the appropriate route, the case is referred to a partner solicitor firm. The referral is made at no cost. The partner firm applies for legal aid on your behalf and runs the case under its contract with the Legal Aid Agency.',
-            serviceType: 'Legal Aid',
-            provider: { '@id': 'https://astonslaw.com/#organization' },
-          },
-        },
-      ],
-    },
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        telephone: '+447922247999',
-        contactType: 'Emergency Defence Team',
-        availableLanguage: 'English',
-        hoursAvailable: {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '00:00',
-          closes: '23:59',
-        },
-      },
-    ],
     sameAs: [
       'https://www.linkedin.com/company/astons-law-chambers/',
-      'https://www.barstandardsboard.org.uk',
-    ],
-    knowsAbout: [
-      'Criminal Defence',
-      'Serious Crime',
-      'Motoring Offences',
-      'Fraud',
-      'Financial Crime',
-      'Youth Defence',
-      'Inquests',
-      'Legal Aid',
+      'https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html',
     ],
   },
   {

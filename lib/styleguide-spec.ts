@@ -284,7 +284,7 @@ export const codeInventory: {
     files: [
       { path: 'content/chrome/header.html', role: 'Site header + mega menu markup', connects: 'Site header', status: 'active' },
       { path: 'content/chrome/footer.html', role: 'Site footer markup', connects: 'Site footer', status: 'active' },
-      { path: 'content/chrome/sticky-bar.html', role: 'Mobile sticky bar: WhatsApp + ⋮ (opens contact sheet)', connects: 'Sticky bar & FAB', status: 'active' },
+      { path: 'content/chrome/sticky-bar.html', role: 'Mobile contact bubbles (bottom centre): stacked ⋮ + Call now; always visible; opens #contactSheet', connects: 'Sticky bar & FAB', status: 'active' },
       { path: 'content/chrome/desktop-fab.html', role: 'Desktop contact FAB', connects: 'Sticky bar & FAB', status: 'active' },
       { path: 'content/chrome/sprite.html', role: 'SVG icon sprite', connects: 'Chrome icons', status: 'active' },
       { path: 'content/chrome/hero-trust.html', role: 'Hero BSB/trust strip fragment', connects: 'Hero', status: 'active' },
@@ -293,7 +293,8 @@ export const codeInventory: {
   {
     group: 'Content — section HTML',
     files: [
-      { path: 'content/sections/home.html', role: 'Home body (grids, situations, Cal, strip)', connects: 'Body / Card / FinalStrip', status: 'active' },
+      { path: 'content/sections/home.html', role: 'Home body (trust band, grids, situations, Cal, strip)', connects: 'HomeTrustBand / Body / Card / FinalStrip', status: 'active' },
+      { path: '.project/ui-model/HomeTrustBand.md', role: 'Home trust section (white 50/50, 1280)', connects: 'HomeTrustBand', status: 'active' },
       { path: 'content/sections/about.html', role: 'About body', connects: 'Hero / Body / Aside', status: 'active' },
       { path: 'content/sections/fees.html', role: 'Fees body', connects: 'Hero / Body / Aside', status: 'active' },
       { path: 'content/sections/direct-access.html', role: 'Direct access body', connects: 'Hero / Body / Aside', status: 'active' },
@@ -381,17 +382,16 @@ export const codeInventory: {
         status: 'active',
       },
       { path: 'public/hero_image.webp', role: 'Hero imagery asset', connects: 'Hero (if used)', status: 'active' },
-      { path: 'public/images/bg_main.avif', role: 'Background image', connects: 'Visual', status: 'active' },
-      {
-        path: 'public/images/6932d02135f1b6d14298a74a_AdobeStock_30597838.avif',
-        role: 'Stock atmosphere image',
-        connects: 'Visual',
-        status: 'active',
-      },
+      { path: 'public/images/hero-home-london.avif', role: 'Sitewide lead-hero media (Tower 42 / Gherkin crop)', connects: 'Hero / Visual', status: 'active' },
+      { path: 'public/images/hero-home-london.jpg', role: 'JPEG fallback for hero-home-london', connects: 'Hero / Visual', status: 'active' },
+      { path: 'lib/hero-media.ts', role: 'src / alt / dimensions for .hero__media-img', connects: 'Hero', status: 'active' },
+      { path: 'public/images/6932d02135f1b6d14298a74a_AdobeStock_30597838.avif', role: 'Source master (AdobeStock_30597838) — crop source only', connects: 'Visual', status: 'active' },
       { path: 'public/fonts/ibm-plex-sans-400.woff2', role: 'IBM Plex Sans 400', connects: 'Typography', status: 'active' },
       { path: 'public/fonts/ibm-plex-sans-500.woff2', role: 'IBM Plex Sans 500', connects: 'Typography', status: 'active' },
       { path: 'public/fonts/ibm-plex-sans-600.woff2', role: 'IBM Plex Sans 600', connects: 'Typography', status: 'active' },
       { path: 'public/fonts/ibm-plex-sans-700.woff2', role: 'IBM Plex Sans 700', connects: 'Typography', status: 'active' },
+      { path: 'public/fonts/fraunces-latin-wght-normal.woff2', role: 'Fraunces variable (latin)', connects: 'Typography', status: 'active' },
+      { path: 'public/fonts/fraunces-latin-ext-wght-normal.woff2', role: 'Fraunces variable (latin-ext)', connects: 'Typography', status: 'active' },
       {
         path: 'public/resources/first-24-hours-after-arrest.pdf',
         role: 'Guide PDF download',
@@ -710,17 +710,20 @@ export const colorSemantic = [
   { token: '--color-emergency-bg', maps: 'emergency-500' },
 ] as const
 
-/** Ranked type ladder — lower rank = larger / more dominant. One progression site-wide. */
+/** Ranked type ladder — lower rank = larger / more dominant. One progression site-wide.
+ *  Ranks 1–5 = Fraunces via --font-heading (h1–h6 / .fluid-h* / .font-heading).
+ *  Ranks 6–9 = IBM Plex Sans (body stack).
+ *  Title ranks 1–5: line-height 1.4 (140%) via .fluid-h* + .tracking-tight2/.tracking-tightish. */
 export const typeLadder = [
-  { rank: 1, role: 'Page title', recipe: 'fluid-h1 font-semibold tracking-tight2', note: 'Hero + ArticleHeader' },
-  { rank: 2, role: 'Section / FinalStrip', recipe: 'text-3xl md:text-4xl font-semibold tracking-tight2', note: '30→36px' },
-  { rank: 3, role: 'Channel card title', recipe: 'text-2xl font-semibold tracking-tightish', note: '24px' },
-  { rank: 4, role: 'Feature / callout title', recipe: 'text-xl font-semibold tracking-tight2', note: '20px — never tightish' },
-  { rank: 5, role: 'Step title / aside phone', recipe: 'text-lg font-semibold tracking-tightish', note: '18px; steps = pattern-steps only' },
-  { rank: 6, role: 'Article / Body intro lead', recipe: 'text-lg … leading-relaxed', note: 'Light intros; Hero uses fluid-lead' },
-  { rank: 7, role: 'Body', recipe: 'text-base … leading-relaxed', note: '16px — not fluid-body' },
-  { rank: 8, role: 'Channel dense', recipe: 'text-sm … leading-relaxed', note: '14px' },
-  { rank: 9, role: 'Eyebrow', recipe: 'text-xs … tracking-[0.12em] uppercase', note: 'Mega may use fluid-eyebrow (chrome only)' },
+  { rank: 1, role: 'Page title', recipe: 'fluid-h1 font-semibold tracking-tight2', note: 'Fraunces · Hero + ArticleHeader · LH 1.4 · mobile clamp max 2rem; ≥768 → clamp(2.25rem…3.25rem)' },
+  { rank: 2, role: 'Section / FinalStrip', recipe: 'text-3xl md:text-4xl font-semibold tracking-tight2', note: 'Fraunces · 30→36px · LH 1.4' },
+  { rank: 3, role: 'Channel card title', recipe: 'text-2xl font-semibold tracking-tightish font-heading', note: 'Fraunces · 24px; .font-heading if not an h* · LH 1.4' },
+  { rank: 4, role: 'Feature / callout title', recipe: 'text-xl font-semibold tracking-tight2 font-heading', note: 'Fraunces · 20px — never tightish · LH 1.4' },
+  { rank: 5, role: 'Step title / aside phone', recipe: 'text-lg font-semibold tracking-tightish font-heading', note: 'Fraunces · 18px; steps = pattern-steps only · LH 1.4' },
+  { rank: 6, role: 'Article / Body intro lead', recipe: 'text-lg … leading-relaxed', note: 'Plex · Light intros; Hero uses fluid-lead' },
+  { rank: 7, role: 'Body', recipe: 'text-base … leading-relaxed', note: 'Plex · 16px — not fluid-body' },
+  { rank: 8, role: 'Channel dense', recipe: 'text-sm … leading-relaxed', note: 'Plex · 14px' },
+  { rank: 9, role: 'Eyebrow', recipe: 'text-xs … tracking-[0.12em] uppercase', note: 'Plex · Mega may use fluid-eyebrow (chrome only)' },
 ] as const
 
 export const typeRoles = [
@@ -745,7 +748,7 @@ export const typeRoles = [
     role: 'Section title',
     classes: 'text-3xl md:text-4xl font-semibold tracking-tight2',
     size: '30→36px @768',
-    sample: 'What to do now',
+    sample: 'Useful Information',
     dark: false,
   },
   {
@@ -777,7 +780,7 @@ export const typeRoles = [
     role: 'Hero support line',
     classes: 'fluid-lead',
     size: '~17→21px',
-    sample: 'Operating across London, Birmingham, Manchester and other UK cities.',
+    sample: 'Facing an investigation or prosecution can be daunting. Astons Law Chambers puts nearly 20 years of criminal defence experience behind you, whether at a police station or in the Crown Court.',
     dark: true,
   },
   {
@@ -835,14 +838,14 @@ export const spaceScale = [
 ] as const
 
 export const containers = [
-  { name: 'Page width', value: 'max-w-wide (1360px)' },
+  { name: 'Page width', value: 'max-w-wide (1280px)' },
   { name: 'Page gutter', value: 'px-6 (24px)' },
   { name: 'Prose', value: 'max-w-prose (70ch)' },
   { name: 'FinalStrip column', value: 'max-w-2xl inside wide' },
 ] as const
 
 export const sectionShells = [
-  { name: 'Body', classes: 'max-w-wide mx-auto px-6 py-16 md:py-20' },
+  { name: 'Body', classes: 'max-w-wide mx-auto px-6 py-8 md:py-20' },
   { name: 'ArticleHeader', classes: 'max-w-wide mx-auto px-6 pt-14 pb-10 md:pt-20 md:pb-12' },
   { name: 'FinalStrip inner', classes: 'relative max-w-wide mx-auto px-6 py-16 md:py-24' },
   {
@@ -913,12 +916,12 @@ export const components: ComponentDoc[] = [
     status: 'Stable',
     modelFile: '.project/ui-model/Hero.md',
     summary:
-      'Light lead hero (white | photo). Desktop Book + “Or call [number]” line; mobile Speak with someone (tel:) + Book. Charm bar under hero. All lead heroes 80vh @≥1024.',
+      'Light lead hero (white | photo). Desktop Book + “Or call [number]” line; mobile Speak to a Legal Professional (tel:, phone icon) + “Or book a free consultation for a time that suits you.” text link. Charm bar under hero. All lead heroes 80vh @≥1024.',
     guidelines: [
       'Classes: hero hero--image hero--lead (+ hero--page on non-home).',
       'h1 = fluid-h1 font-semibold tracking-tight2 text-navy-950; lead = fluid-lead text-navy-700.',
       'Desktop ≥1024 CTAs: Book btn-primary (.hero-cta-book) + .hero-cta-or-call line (text-base text-navy-700 leading-relaxed, number = link style underline).',
-      'Mobile ≤1023 CTAs: .hero-cta-call btn-primary (tel:) + .hero-cta-book-mobile btn-secondary (same href as Book). WA / Send a Message live in the sticky bar + contact sheet, not the hero.',
+      'Mobile ≤1023 CTAs: .hero-cta-call btn-emergency (tel:, #i-phone + “Call Now”) + .hero-cta-book-text (“Or [book a free consultation]…”). Home FABs stacked always; home hides #stickyBar.',
       'Police-station: urgency banner + Call Now + WhatsApp only.',
       'Charm: .home-charm-bar sitewide; slides via getCharmSlidesForPath (CRO fallback).',
       'Home: data-home-hero, 80vh; pages: hero--page, same 80vh floor. Sticky bar shows sitewide on phones.',
@@ -928,7 +931,7 @@ export const components: ComponentDoc[] = [
       { label: 'Title', value: 'fluid-h1 font-semibold tracking-tight2 text-navy-950' },
       { label: 'Lead', value: 'fluid-lead text-navy-700 max-w-prose' },
       { label: 'Primary CTA', value: 'btn btn-lg btn-primary btn-full hero-cta-book' },
-      { label: 'Mobile CTAs', value: '.hero-cta-call btn-primary + .hero-cta-book-mobile btn-secondary (≤1023)' },
+      { label: 'Mobile CTAs', value: '.hero-cta-call btn-emergency “Call Now” (+ #i-phone) + .hero-cta-book-text (≤1023)' },
       { label: 'Or-call line', value: '.hero-cta-or-call — desktop only' },
       { label: 'Height', value: 'calc(80vh-72px) @≥1024 for home and hero--page' },
     ],
@@ -971,13 +974,14 @@ export const components: ComponentDoc[] = [
     modelFile: '.project/ui-model/Body.md',
     summary: 'Content wrapper under the header. Section heading scale is site-wide.',
     guidelines: [
-      'Wrapper: max-w-wide mx-auto px-6 py-16 md:py-20.',
+      'Wrapper: max-w-wide mx-auto px-6 py-8 md:py-20 (shim: 2rem mobile / 4rem ≥768).',
       'Grid: grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16; main lg:col-span-2.',
       'Section h2: text-3xl md:text-4xl font-semibold tracking-tight2 — one scale only.',
       'Intra: heading→para mt-3, para→para mt-3, para↔list mt-4.',
+      'Home: every section uses the same wrapper.',
     ],
     specs: [
-      { label: 'Wrapper', value: 'max-w-wide mx-auto px-6 py-16 md:py-20' },
+      { label: 'Wrapper', value: 'max-w-wide mx-auto px-6 py-8 md:py-20' },
       { label: 'Grid', value: 'grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16' },
       { label: 'Section title', value: 'text-3xl md:text-4xl font-semibold tracking-tight2' },
     ],
@@ -1099,10 +1103,10 @@ export const components: ComponentDoc[] = [
     status: 'Stable',
     modelFile: '.project/ui-model/Hero.md',
     summary:
-      'Homepage Hero: urgency banner + 40/60 content | media. Mobile: banner → media 20vh → content.',
+      'Homepage Hero: urgency banner + 50/50 content | media. Content panel centre-aligned. Mobile: banner → media 20vh → content.',
     guidelines: [
-      'Full-width .hero-urgency-banner (emergency-500) on every .hero--lead — HeroUrgencyBanner / WithCharmBar inject; desktop leadSupportDesktop (with number); mobile leadSupportMobile; tel: link.',
-      'Desktop: minmax(22rem, 2fr) / minmax(0, 3fr) — ~40/60 wide; content floor wins when shrinking.',
+      'Full-width .hero-urgency-banner (emergency-500, height 4rem, type clamp≥1rem) on every .hero--lead — HeroUrgencyBanner / WithCharmBar inject; desktop leadSupportDesktop; mobile leadSupportMobile; tel: link. Home eyebrow h1 = 0.8rem; brand .fluid-h1 mobile max 2rem, desktop clamp(…, 3rem).',
+      'Desktop: 1fr 1fr — 50/50 content | media. Sitewide media = real <img.hero__media-img> → hero-home-london.avif (Tower 42 / Gherkin; alt in lib/hero-media.ts). Legacy bg_main.avif removed.',
       'Desktop content: bg-offwhite; heading + brand + geography lead. Media yields first.',
       'Mobile ≤1023: banner → media max 20vh → content.',
       'Desktop CTAs: Book btn-lg btn-primary + “Or call [number] to speak with someone directly.” line. Send a Message opens from the desktop FAB / contact sheet.',
@@ -1110,19 +1114,19 @@ export const components: ComponentDoc[] = [
       'Desktop ≥1024: dock bottom-left of #desktopFab (aligned bottoms); grows upward; fields scroll; sticky submit stays visible. No backdrop. Close + Minimize. FAB file-plus opens modal; re-click → .is-flash.',
       'Mobile ≤1023: fullscreen below #siteHeader; bar = formHeading + Close × + separator; form below. No minimize.',
       'Modal type (open): navy-950 headings/labels/inputs; navy-700 intro/hint.',
-      'Mobile panel: Speak with someone today (tel:, primary) + Book secondary; header icon = Call; home Book/Call FABs hidden <768 (sticky bar replaces).',
+      'Home H1 = brand (large fluid-h1); eyebrow = .hero-eyebrow <p>. Mobile panel: Call Now + book text link. FABs: More + Call after media scrolls past; desktop FAB WhatsApp | More. Consent: FABs sit above sheet then snap to bottom (no anim).',
       'Copy from lib/home-hero.ts — read-only.',
       'Trust badges → .home-charm-bar under every hero (sitewide).',
-      'Charm: edge-to-edge; BSB+Google = 2fr; ticker = 3fr. Soft 8s fade. Slides = getCharmSlidesForPath (CRO fallback). Desktop “Learn more” underline on hover; mobile #i-arrow-right; mobile BSB/Google height 4rem (64px).',
+      'Charm: edge-to-edge; BSB+Google share left 50% (1fr+1fr); ticker = right 50% (2fr). Soft 8s fade. Slides = getCharmSlidesForPath (CRO fallback). Desktop “Learn more” underline on hover; mobile #i-arrow-right; mobile BSB/Google height 4rem (64px).',
       'Desktop: nav + .hero--lead / .hero--page ≥ 80vh → calc(80vh - 72px).',
     ],
     specs: [
       { label: 'Shell', value: 'hero hero--image hero--lead' },
       { label: 'Urgency', value: '.hero-urgency-banner (emergency-500)' },
-      { label: 'Content', value: '.hero__panel--content 40%' },
-      { label: 'Media', value: '.hero__panel--media 60%' },
+      { label: 'Content', value: '.hero__panel--content 50%' },
+      { label: 'Media', value: '.hero__panel--media 50%' },
       { label: 'Primary CTA', value: 'btn btn-lg btn-primary btn-full' },
-      { label: 'Mobile CTAs', value: '.hero-cta-call + .hero-cta-book-mobile' },
+      { label: 'Mobile CTAs', value: '.hero-cta-call (+ #i-phone) + .hero-cta-book-text text line' },
       { label: 'Or-call line', value: '.hero-cta-or-call (desktop only)' },
       { label: 'Modal', value: '.hero-lead-form-modal / .is-minimized (home-only)' },
       { label: 'Charm bar', value: '.home-charm-bar — BSB | Google | ticker' },
@@ -1171,11 +1175,14 @@ export const components: ComponentDoc[] = [
     summary: 'Analytics cookie consent banner. Site-wide; hidden on /styleguide.',
     guidelines: [
       'Site chrome — not a Body Card.',
+      'Mobile: fixed full-width bottom modal (sheet). Desktop: fixed bottom-left card.',
       'Do not invent alternate consent UIs or marketing cookie walls.',
       'Hidden with other chrome on /styleguide.',
     ],
     specs: [
       { label: 'Mount', value: 'app/layout.tsx when !isStyleguide' },
+      { label: 'Mobile', value: 'position:fixed; bottom:0; full width; z-index 46' },
+      { label: 'Desktop ≥768', value: 'bottom-left card 320px; z-index 35' },
     ],
     code: [
       { label: 'TSX', path: 'components/site/ConsentBanner.tsx', note: 'Accept / decline' },
@@ -1192,7 +1199,7 @@ export const chromeDocs = [
     summary: 'Sticky site nav + mega menu + mobile menu. Not a Body Card.',
     guidelines: [
       'Chrome is not Body Card chrome — do not reuse mega/Cal facade skins as page cards.',
-      'Desktop ≥md CTA: Book a call (btn-sm btn-primary) only. No Call / Message in the nav bar.',
+      'Desktop ≥md CTA: Book a Free Consultation (btn-sm btn-primary) only. No Call / Message in the nav bar.',
       'Mobile header icon = Call (tel:, #i-phone); icons allowed in header only among in-chrome patterns; not in-page buttons.',
       'Hidden on /styleguide via middleware x-pathname + layout conditional.',
       'Copy in header.html is read-only unless user supplies exact new text.',
@@ -1221,18 +1228,18 @@ export const chromeDocs = [
   {
     id: 'sticky-fab',
     name: 'Sticky bar & FAB',
-    summary: 'Only allowed icon contact patterns. Mobile sticky bar (WhatsApp + ⋮) and bottom contact sheet sitewide <768; desktop FAB ≥768.',
+    summary: 'Only allowed icon contact patterns. Mobile stacked contact bubbles (⋮ + Call now, bottom centre, always) and contact sheet <768; desktop navy FAB ≥768.',
     guidelines: [
-      'Only place (with header WA) where icon-in-button contact UI is allowed.',
-      'Mobile <768: #stickyBar on every page = WhatsApp (icon + label) + ⋮ (#contactSheetToggle). ⋮ opens #contactSheet — a Card in a bottom sheet with Call (primary), WhatsApp, Book a consultation (cal.com popup), Send a Message (modal). Esc / backdrop / × close.',
-      'Home mobile Book/Call FABs (.hero-mobile-fabs) are hidden <768; still available 768–1023.',
-      'Desktop FAB: WhatsApp + file-plus (message). Book is header/hero only. Home intercepts [data-open-home-message] → modal (flash if already open); else /contact.',
+      'Only place (with header WA) where icon-in-button contact UI is allowed. Hero mobile primary Call also carries #i-phone (see Hero).',
+      'Mobile <768: #stickyBar on every page = two stacked Secondary Buttons (.btn btn-md btn-secondary .contact-bubble) bottom-centre: round ⋮ (#contactSheetToggle) then pill "Call now" (tel:). Always visible. ⋮ opens #contactSheet — Card full width flush bottom: Call, WhatsApp, Book (cal.com), Send a Message. With cookie banner: body.has-consent-banner + --consent-banner-offset (ConsentBanner) keeps 1rem gap above banner; instant when dismissed.',
+      'Home mobile FABs (.hero-mobile-fabs): stacked More + Call Now ≤1023 always; More → Send a Message, Book, WhatsApp, Email; home hides #stickyBar. Same cookie offset as #stickyBar.',
+      'Desktop FAB ≥768: More + WhatsApp pills (both Astons navy; WhatsApp is label only). More expands — Send a Message, Book, Email, separator, Call line. Home ≤1023 uses hero-mobile-fabs instead.',
       'Do not invent new FAB colours or icon buttons on product pages.',
     ],
     code: [
-      { label: 'Mobile sticky', path: 'content/chrome/sticky-bar.html', note: 'WhatsApp + ⋮, all routes <768' },
-      { label: 'Contact sheet', path: 'content/chrome/contact-sheet.html', note: 'Bottom sheet; logic in SiteBehaviour.tsx' },
-      { label: 'Desktop FAB', path: 'content/chrome/desktop-fab.html', note: 'WA + message (file-plus)' },
+      { label: 'Mobile sticky', path: 'content/chrome/sticky-bar.html', note: 'Stacked ⋮ + Call now bottom-centre, always, <768' },
+      { label: 'Contact sheet', path: 'content/chrome/contact-sheet.html', note: 'Full-width bottom sheet; logic in SiteBehaviour.tsx' },
+      { label: 'Desktop FAB', path: 'content/chrome/desktop-fab.html', note: 'More + WhatsApp pills; More → message / book / email / call line' },
       { label: 'Home FABs', path: 'components/sections/HomeHero.tsx', note: '.hero-mobile-fabs + modal FAB listen' },
       { label: 'Mount', path: 'components/site/chrome.tsx', note: 'StickyBar + DesktopFab' },
       { label: 'Sprite', path: 'content/chrome/sprite.html', note: 'i-file-plus, i-more-vertical (Lucide)' },
@@ -1247,6 +1254,7 @@ export const chromeDocs = [
       'Do not move tracking into page components without unlock.',
       'Journey + analytics helpers live in lib/ — this file wires them to the DOM.',
       'Cal embed events stay here; server truth is app/api/webhooks/cal.',
+      'ConsentBanner: sets body.has-consent-banner and --consent-banner-offset for mobile FAB/sticky lift (no transition on bottom).',
     ],
     code: [
       { label: 'TSX', path: 'components/site/SiteBehaviour.tsx', note: 'Client behaviours' },
@@ -1296,7 +1304,7 @@ export const driftForbidden = [
   { drift: 'text-2xl md:text-3xl titles', migrate: 'Channel text-2xl only' },
   { drift: 'fluid-h2 / fluid-h3 / fluid-body in product', migrate: 'typeLadder roles' },
   { drift: 'Card grid gap-4', migrate: 'gap-6' },
-  { drift: 'Body section md:py-24 or lg:py-24', migrate: 'Body py-16 md:py-20' },
+  { drift: 'Body section md:py-24 or lg:py-24', migrate: 'Body py-8 md:py-20' },
   { drift: 'mt-5 / mt-7 / mb-14 / random mt-10 on CTAs', migrate: 'mt-2|3|4|8|12 only' },
   { drift: 'btn-lg on light Card/Body/tool', migrate: 'btn-md' },
   { drift: 'New tracking tokens', migrate: 'tight2 / tightish / 0.12em' },

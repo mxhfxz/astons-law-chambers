@@ -11,6 +11,10 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
+import {
+  CLIENT_REVIEW_PREVIEW_STATUS,
+  includeClientReviewInsightsInBuild,
+} from '@/lib/insight-client-review'
 
 export interface Insight {
   slug: string
@@ -24,6 +28,8 @@ export interface Insight {
   description: string
   /** Visible byline. Defaults to the principal. */
   author: string
+  /** Show the "Written by" byline. Defaults to true; `byline: false` in frontmatter hides it. */
+  byline: boolean
   datePublished: string
   dateModified: string
   /** Optional hero image path under /insights/. null when absent. */
@@ -129,6 +135,63 @@ function warn(file: string, msg: string): void {
   console.warn(`[insights] skipped content/insights/${file}: ${msg}`)
 }
 
+function isClientReviewFrontmatter(data: Record<string, unknown>): boolean {
+  return data.previewStatus === CLIENT_REVIEW_PREVIEW_STATUS
+}
+
+function parseInsightFromFile(
+  file: string,
+  opts: { allowClientReview: boolean },
+): Insight | null {
+  const slug = file.replace(/\.md$/, '')
+  try {
+    const { data, content } = matter(fs.readFileSync(path.join(DIR, file), 'utf-8'))
+
+    if (data.draft === true) return null
+    if (!opts.allowClientReview && isClientReviewFrontmatter(data)) return null
+    if (!SLUG_RE.test(slug)) {
+      warn(file, `invalid slug "${slug}"`)
+      return null
+    }
+    if (typeof data.title !== 'string' || !data.title.trim()) {
+      warn(file, 'missing title')
+      return null
+    }
+    if (!isValidISODate(data.datePublished)) {
+      warn(file, 'missing/invalid datePublished')
+      return null
+    }
+    if (typeof content !== 'string' || !content.trim()) {
+      warn(file, 'empty body')
+      return null
+    }
+
+    const title = data.title.trim()
+    const description = strOr(data.description, excerpt(content))
+
+    return {
+      slug,
+      title,
+      metaTitle: strOr(data.metaTitle, title),
+      metaDescription: strOr(data.metaDescription, description).slice(0, 200),
+      description,
+      author: strOr(data.author, DEFAULT_AUTHOR),
+      byline: data.byline !== false,
+      datePublished: data.datePublished,
+      dateModified: isValidISODate(data.dateModified) ? data.dateModified : data.datePublished,
+      heroImage: strOr(data.heroImage, '') || null,
+      heroAlt: strOr(data.heroAlt, ''),
+      asideCta: parseAsideCta(data.asideCta),
+      related: parseRelated(data.related),
+      faqs: parseFaqs(data.faqs),
+      body: content,
+    }
+  } catch (err) {
+    warn(file, `parse error: ${(err as Error).message}`)
+    return null
+  }
+}
+
 function loadAll(): Insight[] {
   let files: string[]
   try {
@@ -141,41 +204,16 @@ function loadAll(): Insight[] {
   const seen = new Set<string>()
 
   for (const file of files) {
-    const slug = file.replace(/\.md$/, '')
-    try {
-      const { data, content } = matter(fs.readFileSync(path.join(DIR, file), 'utf-8'))
-
-      // --- validation: skip-and-log, never throw (airtight §7) ---
-      if (data.draft === true) continue
-      if (!SLUG_RE.test(slug)) { warn(file, `invalid slug "${slug}"`); continue }
-      if (seen.has(slug)) { warn(file, `duplicate slug "${slug}"`); continue }
-      if (typeof data.title !== 'string' || !data.title.trim()) { warn(file, 'missing title'); continue }
-      if (!isValidISODate(data.datePublished)) { warn(file, 'missing/invalid datePublished'); continue }
-      if (typeof content !== 'string' || !content.trim()) { warn(file, 'empty body'); continue }
-
-      seen.add(slug)
-      const title = data.title.trim()
-      const description = strOr(data.description, excerpt(content))
-
-      out.push({
-        slug,
-        title,
-        metaTitle: strOr(data.metaTitle, title),
-        metaDescription: strOr(data.metaDescription, description).slice(0, 200),
-        description,
-        author: strOr(data.author, DEFAULT_AUTHOR),
-        datePublished: data.datePublished,
-        dateModified: isValidISODate(data.dateModified) ? data.dateModified : data.datePublished,
-        heroImage: strOr(data.heroImage, '') || null,
-        heroAlt: strOr(data.heroAlt, ''),
-        asideCta: parseAsideCta(data.asideCta),
-        related: parseRelated(data.related),
-        faqs: parseFaqs(data.faqs),
-        body: content,
-      })
-    } catch (err) {
-      warn(file, `parse error: ${(err as Error).message}`)
+    const parsed = parseInsightFromFile(file, {
+      allowClientReview: includeClientReviewInsightsInBuild(),
+    })
+    if (!parsed) continue
+    if (seen.has(parsed.slug)) {
+      warn(file, `duplicate slug "${parsed.slug}"`)
+      continue
     }
+    seen.add(parsed.slug)
+    out.push(parsed)
   }
 
   // newest first

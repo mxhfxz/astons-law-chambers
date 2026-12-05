@@ -1,6 +1,6 @@
 // Server-side render for Insights article bodies. Converts client-authored
 // Markdown to a sanitised, semantically-normalised HTML string and emits
-// Article + BreadcrumbList JSON-LD. Build-time only; ships zero client JS.
+// Article JSON-LD. Build-time only; ships zero client JS.
 //
 // AIRTIGHT PIPELINE — see .project/insights-cms-2026-05-22/airtight-design.md:
 //   parse -> gfm -> rehype(raw HTML parsed) -> NORMALISE HEADINGS (§3)
@@ -142,7 +142,7 @@ export function imageDimensions(src: string): { width: number; height: number } 
   return null
 }
 
-/** Article + BreadcrumbList JSON-LD for an article page. */
+/** Article JSON-LD (plus FAQPage when the article has visible FAQs) for an article page. */
 // authorIsOrganization: TEMPORARY PREVIEW — attribute the Article to the firm node, not the principal.
 export function insightJsonLd(insight: Insight, authorIsOrganization = false): string {
   const url = `${BASE}/insights/${insight.slug}`
@@ -163,16 +163,8 @@ export function insightJsonLd(insight: Insight, authorIsOrganization = false): s
       ? insight.heroImage
       : `${BASE}${insight.heroImage}`
   }
-  const crumbs = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
-      { '@type': 'ListItem', position: 2, name: 'Insights', item: `${BASE}/insights` },
-      { '@type': 'ListItem', position: 3, name: insight.title, item: url },
-    ],
-  }
-  const graph: Record<string, unknown>[] = [article, crumbs]
+  // No BreadcrumbList: article pages render no visible breadcrumb, so schema would not match the page.
+  const graph: Record<string, unknown>[] = [article]
   if (insight.faqs && insight.faqs.length) {
     graph.push({
       '@context': 'https://schema.org',
