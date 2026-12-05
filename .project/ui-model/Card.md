@@ -30,7 +30,7 @@ class Card {
 | Contact channel cards (WA / Book) | `contact.html` | `chromeComfortable` + channelTitle/Body (eyebrow when present) |
 | Home mobile “Ways to get in touch” | `HomeHero.tsx` | same channel recipe; section label = Body.sectionHeading |
 | “What to do now” situation cards | `home.html` | `chromeComfortable` + `title`/`body` (text-xl / text-base) |
-| Defence / PA / sub grid tiles | `home.html`, `lib/render-practice-area.ts` | `asLink` |
+| Defence / PA detail sub grid tiles | `home.html`, `lib/render-practice-area.ts` (`subPageGridHtml`) | `asLink` — PA **index** hub uses HomeTrustBand 50/50, not Card |
 | Guides hub / Insights hub tiles | `lib/render-guide.ts`, `app/insights/page.tsx` | `asLink` |
 | PA context callout | `lib/render-practice-area.ts` | `chromeComfortable` |
 | Get-in-touch banner | PA body | `chrome` / `chromeComfortable` |

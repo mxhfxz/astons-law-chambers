@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { HomeCharmBar } from '@/components/sections/HomeCharmBar'
+import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
 import { HeroUrgencyBanner } from '@/components/sections/HeroUrgencyBanner'
 import { insights, formatInsightDate } from '@/lib/insights'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
@@ -21,19 +21,20 @@ export default function InsightsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: insightsHubJsonLd() }}
       />
-      <section className="hero hero--image hero--lead hero--page">
-        <HeroUrgencyBanner />
-        <div className="hero__panel hero__panel--content">
-          <div className="hero__panel-inner">
-            <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">
-              Legal Insights
-            </h1>
-            <LeadHeroCtas trackLocation="insights_hub_hero" />
+      <LeadHeroCharmStack slides={getCharmSlidesForPath('/insights')}>
+        <section className="hero hero--image hero--lead hero--page">
+          <HeroUrgencyBanner />
+          <div className="hero__panel hero__panel--content">
+            <div className="hero__panel-inner">
+              <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">
+                Legal Insights
+              </h1>
+              <LeadHeroCtas trackLocation="insights_hub_hero" />
+            </div>
           </div>
-        </div>
-        <LeadHeroMediaPanel fetchPriority="high" />
-      </section>
-      <HomeCharmBar slides={getCharmSlidesForPath('/insights')} />
+          <LeadHeroMediaPanel fetchPriority="high" />
+        </section>
+      </LeadHeroCharmStack>
 
       <article className="bg-white">
         {/* Article cards */}

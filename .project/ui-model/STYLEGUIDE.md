@@ -36,7 +36,7 @@ CHANGE → tandem; never rewrite neighbours unless asked
 | **Body** | [Body.md](Body.md) | Content wrapper + section heading scale |
 | **Aside** | [Aside.md](Aside.md) | Sticky right card; ContactAside / PracticeAside |
 | **FinalStrip** | [FinalStrip.md](FinalStrip.md) | Dark closing CTA strip |
-| **HomeTrustBand** | [HomeTrustBand.md](HomeTrustBand.md) | Home-only white 50/50 trust section (max-w-wide 1280) |
+| **HomeTrustBand** | [HomeTrustBand.md](HomeTrustBand.md) | White 50/50 title | body (home Who We Are; practice-areas Cases We Handle; max-w-wide 1280) |
 
 ### Primitives
 | Component | File | Role |

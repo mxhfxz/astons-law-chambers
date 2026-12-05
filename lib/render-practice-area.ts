@@ -23,17 +23,6 @@ function resolveAreaTitle(slug: string): string {
   return getAreaTitle(slug)
 }
 
-function cardHtml(a: PracticeArea, headingTag: 'h2' | 'h3'): string {
-  return `<li><a href="/practice-areas/${a.slug}" class="block bg-offwhite border border-grey-300 rounded p-6 md:p-8 h-full hover:bg-white transition-colors group">
-        <${headingTag} class="text-xl font-semibold tracking-tight2">${esc(a.title)}</${headingTag}>
-        <p class="mt-3 text-base text-navy-700 leading-relaxed">${esc(a.cardSummary)}</p>
-        <span class="mt-4 inline-flex items-center gap-2 text-base font-medium text-navy-950">
-          <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2">Learn more</span>
-          <span aria-hidden="true" class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:transform-none">→</span>
-        </span>
-      </a></li>`
-}
-
 /** Consequence callout for a practice area. Renders the context block as a
  *  bordered card (single-column IA replacement for the old sidebar). Returns an
  *  empty string when the area has no `context`, so the template placeholder
@@ -171,28 +160,89 @@ function asideGuidesHtml(slug: string): string {
         </div>`
 }
 
-/** Card for police-station representation. It is a top-level page, not a
- *  PracticeArea, but appears in the practice-area grids — and as a primary
- *  conversion (KPI) page it sits second, right after Criminal Defence. */
-function policeStationCardHtml(headingTag: 'h2' | 'h3'): string {
-  return `<li><a href="/police-station-representation" class="block bg-offwhite border border-grey-300 rounded p-6 md:p-8 h-full hover:bg-white transition-colors group">
-        <span class="block text-xs font-semibold tracking-[0.12em] uppercase text-emergency-600 mb-3">24 hours</span>
-        <${headingTag} class="text-xl font-semibold tracking-tight2">Police Station Representation</${headingTag}>
-        <p class="mt-3 text-base text-navy-700 leading-relaxed">Attendance at the station, before the interview begins.</p>
-        <span class="mt-4 inline-flex items-center gap-2 text-base font-medium text-navy-950">
-          <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2">Learn more</span>
-          <span aria-hidden="true" class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:transform-none">→</span>
-        </span>
-      </a></li>`
+/** One parent row on the practice-areas hub: HomeTrustBand 50/50.
+ *  Left = H2 (Body.sectionHeading) + cardSummary; right = child H4 + summary
+ *  with #i-arrow-right after the name (user 2026-12-05). */
+function indexParentSectionHtml(opts: {
+  id: string
+  href: string
+  title: string
+  summary: string
+  children: Array<{ href: string; title: string; summary: string }>
+}): string {
+  const childrenHtml =
+    opts.children.length === 0
+      ? '<div class="pa-index-children"></div>'
+      : `<div class="pa-index-children">${opts.children
+          .map(
+            (c) => `<a href="${c.href}" class="pa-index-child block group" data-track="practice_area_click" data-track-location="practice_areas_index_sub">
+            <h4 class="flex items-center justify-between gap-3 text-lg font-semibold tracking-tightish text-navy-950">
+              <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2">${esc(c.title)}</span>
+              <svg class="w-4 h-4 shrink-0 text-navy-950" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+            </h4>
+            <p class="mt-3 text-base text-navy-700 leading-relaxed">${esc(c.summary)}</p>
+          </a>`,
+          )
+          .join('')}</div>`
+
+  return `<section class="bg-white pa-index-parent" aria-labelledby="${esc(opts.id)}">
+        <div class="home-trust-band max-w-wide mx-auto px-6 py-16 md:py-20">
+          <div class="home-trust-band__grid pa-index-parent__grid">
+            <div>
+              <h2 id="${esc(opts.id)}" class="text-3xl md:text-4xl font-semibold tracking-tight2"><a href="${opts.href}" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">${esc(opts.title)}</a></h2>
+              <p class="mt-3 text-base text-navy-700 leading-relaxed">${esc(opts.summary)}</p>
+            </div>
+            ${childrenHtml}
+          </div>
+        </div>
+      </section>`
 }
 
-/** Practice-areas index page with the grid populated from data, plus the
- *  police-station card inserted second. */
+/** Police red card for the PA hub. Chrome = PracticeAside red box. Sits in the
+ *  right half of the Cases We Handle 50/50 row (test, user 2026-12-05). */
+function indexPoliceStationCardHtml(): string {
+  // Div shell (not wrapping <a>) so mobile Call Now can sit under Learn more without nested links.
+  return `<div id="pa-index-police-station" class="bg-emergency-500 text-white rounded p-6 md:p-8 h-full">
+            <span class="pa-index-police-pill">Available 24 hours</span>
+            <h3 class="mt-2 text-xl font-semibold tracking-tight2">Police Station Representation</h3>
+            <p class="mt-3 text-base leading-relaxed text-white/90">Attendance at the station, before the interview begins.</p>
+            <a href="tel:+447922247999" aria-label="Call Astons Law Chambers on 07922 247 999" data-track="call_click" data-track-location="practice_areas_index_police" class="btn btn-md btn-inverse-emergency w-full mt-4 md:hidden">
+              Call Now
+            </a>
+            <a href="tel:+447922247999" aria-label="Call Astons Law Chambers on 07922 247 999" data-track="call_click" data-track-location="practice_areas_index_police_desktop" class="btn btn-md btn-inverse-emergency w-full mt-4 hidden md:inline-flex">
+              Call 07922 247 999 for immediate support
+            </a>
+            <a href="/police-station-representation" data-track="practice_area_click" data-track-location="practice_areas_index_police_more" class="btn btn-md btn-on-dark w-full mt-3">
+              Learn more
+            </a>
+          </div>`
+}
+
+/** Practice-areas index: 50/50 parent sections (not Card grid). Criminal Defence
+ *  omitted. Police red card injected into Cases We Handle 50/50 right column. */
 export function renderPracticeAreaIndex(): string {
-  const html = readSection('practice-areas')
-  const cards = practiceAreas.map((a) => cardHtml(a, 'h2'))
-  cards.splice(1, 0, policeStationCardHtml('h2'))
-  return html.replace('<!-- Populated by JS from PRACTICE_AREAS -->', cards.join(''))
+  const html = readSection('practice-areas').replace(
+    '<!-- PA_INDEX_POLICE_CARD -->',
+    indexPoliceStationCardHtml(),
+  )
+  const sections = practiceAreas
+    .filter((a) => a.slug !== 'criminal-defence')
+    .map((a) =>
+      indexParentSectionHtml({
+        id: `pa-index-${a.slug}`,
+        href: `/practice-areas/${a.slug}`,
+        title: a.title,
+        summary: a.cardSummary,
+        children: subPracticeAreas
+          .filter((s) => s.parentSlug === a.slug)
+          .map((s) => ({
+            href: `/practice-areas/${s.parentSlug}/${s.slug}`,
+            title: s.title,
+            summary: s.cardSummary,
+          })),
+      }),
+    )
+  return html.replace('<!-- Populated by JS from PRACTICE_AREAS -->', sections.join('\n'))
 }
 
 /** Get-in-touch CTA banner. Placed just below the intro when the page has no
@@ -219,6 +269,15 @@ function getInTouchBannerHtml(): string {
               </div>`
 }
 
+/** Optional hero support line under H1 (Hero.copy). All Violent Crimes pages
+ *  (parent + subs) — user unlock 2026-12-05. 🚩 24/7 + legal aid claim. */
+function heroLeadHtml(slug: string, parentSlug?: string): string {
+  const isViolentCrimes =
+    slug === 'violent-crimes' || parentSlug === 'violent-crimes'
+  if (!isViolentCrimes) return ''
+  return `<p class="mt-6 fluid-lead text-navy-700 max-w-prose">Emergency defence and 24/7 police station representation available. <a href="/legal-aid" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Legal Aid</a> can be arranged*, call <a href="tel:+447922247999" aria-label="Call Astons Law Chambers on 07922 247 999" data-track="call_click" data-track-location="practice_area_hero_lead" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">07922 247 999</a> to discuss your case</p>`
+}
+
 /** Internal: builds the detail page HTML from the pa-detail template.
  *  Accepts an optional parentInfo for sub-pages that need a 4-level breadcrumb. */
 function buildDetailHtml(
@@ -238,6 +297,12 @@ function buildDetailHtml(
   setVal('kicker', area.kicker)
   setVal('definition', area.definition)
   setVal('situation', area.situation)
+
+  // Hero lead under H1 — Violent Crimes parent + all subs (user 2026-12-05).
+  html = html.replace(
+    '<!-- data-bind="hero-lead" -->',
+    heroLeadHtml(area.slug, parentInfo?.slug),
+  )
 
   // Consequence callout: conditional — collapses to '' when the area has no
   // context, so context-less pages show nothing rather than literal "—" binds.
@@ -429,6 +494,7 @@ function serviceTypeFor(slug: string): string {
     'drink-driving': 'Criminal defence barrister for drink driving charges, London',
     'drug-driving': 'Criminal defence barrister for drug driving charges, London',
     'totting-up': 'Criminal defence barrister for totting-up disqualification, London',
+    'abh': 'Criminal defence for ABH charges, London',
     'gbh': 'Criminal defence barrister for GBH charges, London',
     'knife-crime': 'Criminal defence barrister for knife and bladed article offences, London',
     'domestic-abuse': 'Criminal defence barrister for domestic abuse allegations, London',

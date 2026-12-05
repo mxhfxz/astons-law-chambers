@@ -6,7 +6,7 @@ import { HomeLeadForm } from '@/components/sections/HomeLeadForm'
 
 /**
  * Sitewide message modal dock — same shell/CSS as HomeHero modal.
- * Opens via [data-open-home-message] (hero Message + desktop FAB file-plus).
+ * Opens via [data-open-home-message] when that control exists on the page.
  */
 export function HeroMessageDock() {
   const closeRef = useRef<HTMLButtonElement>(null)

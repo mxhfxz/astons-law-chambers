@@ -3,6 +3,8 @@ import { homeHero } from '@/lib/home-hero'
 
 const CAL_CONFIG = '{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
 
+const HERO_CTA_CHIP_HTML = `<span class="hero-cta__chip" aria-hidden="true"><svg class="hero-cta__chip-icon" focusable="false" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>`
+
 /** Sitewide lead-hero media panel markup (HTML fragments in content/sections/). */
 function escapeHtmlAttr(s: string): string {
   return s
@@ -43,12 +45,13 @@ export function leadHeroCtaStackHtml(
   const orCallLoc = `${trackLocation}_inline`
 
   return `              <div class="mt-8 btn-row hero-cta-stack">
-                <a href="${callHref}" aria-label="${callAriaLabel}" data-track="call_click" data-track-location="${trackLocation}" class="btn btn-lg btn-emergency btn-full hero-cta-call">
-                  <svg class="w-[18px] h-[18px] shrink-0" aria-hidden="true"><use href="#i-phone"/></svg>
-                  ${callLabel}
+                <a href="${callHref}" aria-label="${callAriaLabel}" data-track="call_click" data-track-location="${trackLocation}" class="btn btn-lg btn-primary hero-cta--mobile-call hero-cta-call">
+                  <span class="hero-cta__label">${callLabel}</span>
+                  ${HERO_CTA_CHIP_HTML}
                 </a>
-                <a href="${bookingHref}" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='${CAL_CONFIG}' aria-label="${bookingAriaLabel}" data-track="book_click" data-track-location="${trackLocation}" class="btn btn-lg btn-primary btn-full hero-cta-book">
-                  ${bookingLabel}
+                <a href="${bookingHref}" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='${CAL_CONFIG}' aria-label="${bookingAriaLabel}" data-track="book_click" data-track-location="${trackLocation}" class="btn btn-lg btn-primary hero-cta--with-chip hero-cta-book">
+                  <span class="hero-cta__label">${bookingLabel}</span>
+                  ${HERO_CTA_CHIP_HTML}
                 </a>
                 <p class="hero-cta-book-text text-base text-navy-700 leading-relaxed">
                   ${bookInline.before}<a href="${bookingHref}" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='${CAL_CONFIG}' aria-label="${bookingAriaLabel}" data-track="book_click" data-track-location="${inlineLoc}" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">${bookInline.label}</a>${bookInline.after}
@@ -70,8 +73,8 @@ function normalizeTrackLocation(block: string): string {
 
 function bookingLabelFromBlock(block: string): string {
   const m = block.match(
-    /class="[^"]*hero-cta-book[^"]*"[^>]*>\s*([^<]+)/,
-  )
+    /class="[^"]*hero-cta-book[^"]*"[^>]*>[\s\S]*?<span class="hero-cta__label">([^<]+)<\/span>/,
+  ) ?? block.match(/class="[^"]*hero-cta-book[^"]*"[^>]*>\s*([^<]+)/)
   return m?.[1]?.trim() || homeHero.bookingLabel
 }
 

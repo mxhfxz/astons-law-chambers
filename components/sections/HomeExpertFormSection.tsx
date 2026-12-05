@@ -16,8 +16,8 @@ export function HomeExpertFormSection() {
           Speak to an Expert
         </h2>
 
-        <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <div className="lg:col-span-4 pa-aside">
+        <div className="home-expert-form__grid mt-8 md:mt-10 grid grid-cols-1 gap-10 lg:gap-16 items-start">
+          <div className="pa-aside">
             <p className="text-base text-navy-700 max-w-prose">
               With the prevalence of AI, legal information found online can be
               confusing. Speaking to a professional can clear a lot of
@@ -97,7 +97,7 @@ export function HomeExpertFormSection() {
             </p>
           </div>
 
-          <div className="lg:col-span-8 home-expert-form-col">
+          <div className="home-expert-form-col home-body-split__rail">
             <div className="preview-lead-form">
               <HomeLeadForm />
             </div>

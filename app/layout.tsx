@@ -6,12 +6,10 @@ import {
   IconSprite,
   SiteHeader,
   SiteFooter,
-  StickyBar,
-  ContactSheet,
-  DesktopFab,
 } from '@/components/site/chrome'
 import { SiteBehaviour } from '@/components/site/SiteBehaviour'
 import { ConsentBanner } from '@/components/site/ConsentBanner'
+import { MobileHeroCallPill } from '@/components/site/MobileHeroCallPill'
 import { HeroMessageDock } from '@/components/sections/HeroMessageDock'
 import './preview-tailwind.css'
 import './preview-styles.css'
@@ -127,7 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           />
         )}
       </head>
-      <body className={isStyleguide ? undefined : 'has-sticky-bar'}>
+      <body>
         {!isStyleguide && (
           <a
             href="#main"
@@ -142,10 +140,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {!isStyleguide && <ConsentBanner />}
         <main id="main">{children}</main>
         {!isStyleguide && <SiteFooter />}
-        {!isStyleguide && <StickyBar />}
-        {!isStyleguide && <ContactSheet />}
-        {!isStyleguide && <DesktopFab />}
         {!isStyleguide && <HeroMessageDock />}
+        {!isStyleguide && <MobileHeroCallPill />}
         {!isStyleguide && <SiteBehaviour />}
         {!isStyleguide && <Analytics />}
 

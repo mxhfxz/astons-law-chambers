@@ -1,13 +1,13 @@
 export const homeHero = {
-  heading: 'Criminal Defence Barrister • Astons Law Chambers',
+  heading: 'Astons Law Chambers',
   brand: 'Emergency Criminal Defence and Legal Support',
   lead: 'Facing an investigation or prosecution can be daunting. Astons Law Chambers puts nearly 20 years of criminal defence experience behind you, whether at a police station or in the Crown Court.',
   /** Desktop ≥1024 — includes phone number. */
   leadSupportDesktop:
     'For emergency support or police station representation? Call us on 07922 247 999',
-  /** Mobile ≤1023 — no “emergency” (user 2026-11-21). */
+  /** Mobile ≤1023 — urgency banner (tel: link). */
   leadSupportMobile:
-    'Press for Emergency or Police Station Representation',
+    'Press to call for Emergency or Police Station Representation',
   bookingLabel: 'Book a Consultation',
   bookingAriaLabel: 'Book a consultation with Astons Law Chambers',
   bookingHref: 'https://cal.com/astonslaw/callback?overlayCalendar=true',
@@ -24,7 +24,7 @@ export const homeHero = {
   orCall: {
     before: 'Or call ',
     number: '07922 247 999',
-    after: ' to speak with someone directly.',
+    after: ' to speak now',
   },
   callAriaLabel: 'Call Astons Law Chambers on 07922 247 999',
   callHref: 'tel:+447922247999',

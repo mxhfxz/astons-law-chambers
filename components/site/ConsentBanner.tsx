@@ -15,7 +15,7 @@ export function ConsentBanner() {
     }
   }, [])
 
-  /** Lift #stickyBar / .hero-mobile-fabs by banner height on mobile; instant when dismissed. */
+  /** Expose banner height via CSS variable while visible (reserved for future chrome). */
   useEffect(() => {
     const root = document.documentElement
     const body = document.body

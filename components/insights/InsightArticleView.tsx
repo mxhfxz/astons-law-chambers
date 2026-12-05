@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { HomeCharmBar } from '@/components/sections/HomeCharmBar'
+import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
 import { HeroUrgencyBanner } from '@/components/sections/HeroUrgencyBanner'
 import { HomeLeadForm } from '@/components/sections/HomeLeadForm'
 import type { Insight } from '@/lib/insights'
@@ -103,22 +103,23 @@ export async function InsightArticleView({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: insightJsonLd(insight, isPreviewCompact) }}
       />
-      <section className={`hero hero--image hero--lead hero--page${isPreviewCompact ? ' hero--compact-preview' : ''}`}>
-        <HeroUrgencyBanner />
-        <div className="hero__panel hero__panel--content">
-          <div className="hero__panel-inner">
-            <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">
-              {insight.title}
-            </h1>
-            <p className="mt-6 fluid-lead text-navy-700 max-w-prose">
-              {insight.description}
-            </p>
-            <LeadHeroCtas trackLocation="insight_hero" />
+      <LeadHeroCharmStack slides={getCharmSlidesForPath(`/insights/${insight.slug}`)}>
+        <section className={`hero hero--image hero--lead hero--page${isPreviewCompact ? ' hero--compact-preview' : ''}`}>
+          <HeroUrgencyBanner />
+          <div className="hero__panel hero__panel--content">
+            <div className="hero__panel-inner">
+              <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">
+                {insight.title}
+              </h1>
+              <p className="mt-6 fluid-lead text-navy-700 max-w-prose">
+                {insight.description}
+              </p>
+              <LeadHeroCtas trackLocation="insight_hero" />
+            </div>
           </div>
-        </div>
-        <LeadHeroMediaPanel fetchPriority="high" />
-      </section>
-      <HomeCharmBar slides={getCharmSlidesForPath(`/insights/${insight.slug}`)} />
+          <LeadHeroMediaPanel fetchPriority="high" />
+        </section>
+      </LeadHeroCharmStack>
 
       <article className="bg-white">
         <div className="max-w-wide mx-auto px-6 py-8 md:py-20">

@@ -28,6 +28,7 @@
   --color-grey-600: #4B5563;
   --color-grey-300: #D1D5DB;
   --color-grey-100: #F3F4F6;
+  --color-hero-mint: #F1F8FE;
 
   /* --- Primitive: Spacing --- */
   --space-1: 0.25rem;
@@ -89,6 +90,7 @@
   --color-bg-subtle: var(--color-off-white);
   --color-bg-dark: var(--color-navy-900);
   --color-bg-footer: var(--color-navy-800);
+  --color-bg-hero-lead: var(--color-hero-mint);
   --color-bg-leave-site: var(--color-grey-900);
   --color-border-default: var(--color-grey-300);
   --color-border-strong: var(--color-navy-700);

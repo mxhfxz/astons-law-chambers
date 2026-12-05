@@ -33,6 +33,9 @@ class PracticeAside extends Aside {
     // built by lib/render-practice-area.ts; red box/guides omitted on appeals, inquests, totting-up
     // Aside CTA boxes (red + navy) are text-only, NO button icons (Invariant 6; PA red-box phone
     //   icon removed 2026-07-03 to match the guide/police red boxes).
+    // Same red chrome reused on practice-areas hub (indexPoliceStationCardHtml) — linked card in Cases We Handle 50/50 right column (test).
+    // Hub pill: .pa-index-police-pill (white on emergency; “Available 24 hours”).
+    // Hub CTAs: Call Now (btn-inverse-emergency, md:hidden); desktop Call 07922 247 999 for immediate support (hidden md:inline-flex); then Learn more (btn-on-dark).
 }
 ```
 

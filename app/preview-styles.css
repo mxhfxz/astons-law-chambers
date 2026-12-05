@@ -81,6 +81,15 @@
       /* Floating contact bubbles. Same value as --sticky-pill-shadow in
          styles/tokens.css; declared here because this bundle is what loads. */
       --sticky-pill-shadow: 0 10px 30px rgba(14, 22, 40, 0.18);
+      --color-hero-mint: #F1F8FE;
+      --color-bg-hero-lead: var(--color-hero-mint);
+      --home-charm-bar-height-desktop: 5.5rem;
+      --site-header-height-mobile: 4rem; /* header h-16 ≤1023 */
+      --site-header-height-desktop: 4.5rem; /* 72px ≥1024 */
+      /* Mobile fold: logos only on viewport bottom; ticker below fold */
+      --home-charm-bar-logos-height-mobile: 4rem;
+      --home-charm-bar-ticker-height-mobile: 4.5rem;
+      --home-charm-bar-height-mobile: var(--home-charm-bar-logos-height-mobile);
     }
     html { scroll-behavior: smooth; }
     body {
@@ -221,6 +230,86 @@
 
     .btn-full { display: flex; width: 100%; }
     @media (min-width: 640px) { .btn-full { display: inline-flex; width: auto; } }
+
+    /* Lead hero primary CTA — equal inset: text←edge = text→chip (label padding-inline) */
+    .hero-cta--with-chip {
+      display: inline-flex;
+      align-items: stretch;
+      width: auto;
+      max-width: 100%;
+      min-width: 0;
+      padding: 0.25rem;
+    }
+    .hero-cta--with-chip .hero-cta__label {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      --hero-cta-text-inset: 1rem;
+      padding-inline-start: calc(var(--hero-cta-text-inset) + 0.5rem);
+      padding-inline-end: var(--hero-cta-text-inset);
+      white-space: nowrap;
+    }
+    .hero-cta--with-chip .hero-cta__chip {
+      flex: 0 0 auto;
+      align-self: stretch;
+    }
+
+    /* Mobile in-hero Call only — symmetric chip track; label centred on full button */
+    .hero-cta--mobile-call {
+      --hero-cta-mobile-chip-track: 2.5rem;
+      display: flex;
+      align-items: stretch;
+      width: auto;
+      max-width: 100%;
+      min-width: 0;
+      padding: 0.25rem;
+    }
+    .hero-cta--mobile-call::before {
+      content: '';
+      flex: 0 0 var(--hero-cta-mobile-chip-track);
+      width: var(--hero-cta-mobile-chip-track);
+    }
+    .hero-cta--mobile-call .hero-cta__label {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-width: 0;
+      white-space: nowrap;
+    }
+    .hero-cta--mobile-call .hero-cta__chip {
+      flex: 0 0 var(--hero-cta-mobile-chip-track);
+      width: var(--hero-cta-mobile-chip-track);
+      align-self: stretch;
+    }
+    .hero-cta--mobile-call.btn-lg .hero-cta__label {
+      padding-block: 0.625rem;
+    }
+
+    .hero-cta--with-chip.btn-lg .hero-cta__label {
+      padding-block: 0.625rem;
+    }
+    .hero-cta--with-chip.btn-md .hero-cta__label {
+      padding-block: 0.5rem;
+    }
+    .hero-cta__chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      min-width: 2.5rem;
+      background: #fff;
+      color: var(--color-navy-900);
+      border-radius: 4px;
+    }
+    .hero-cta__chip-icon {
+      width: 1.125rem;
+      height: 1.125rem;
+      flex-shrink: 0;
+    }
 
     /* Stack CTAs vertically on portrait mobile, row at ≥ sm */
     .btn-row { display: flex; flex-direction: column; gap: 0.75rem; }
@@ -700,6 +789,51 @@
   #stickyBar { display: none; }
 }
 
+/* Mobile ≤1023: fixed scroll call pill — own recipe (not in-hero CTA). */
+.mobile-hero-call-pill {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 1.25rem;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background: var(--color-navy-900);
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.mobile-hero-call-pill:hover {
+  background: var(--color-navy-800);
+}
+.mobile-hero-call-pill__label {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 1023px) {
+  /* --fab-footer-lift: pushes pill up so it parks above <footer> (user 2026-12-05) */
+  #mobileHeroCallPill.mobile-hero-call-pill {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(
+      1rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-offset, 0px) +
+        var(--fab-footer-lift, 0px)
+    );
+    z-index: 47;
+    box-shadow: var(--sticky-pill-shadow);
+  }
+}
+@media (min-width: 1024px) {
+  #mobileHeroCallPill.mobile-hero-call-pill {
+    display: none !important;
+  }
+}
+
 /* Call button — takes 3/5 of the bar, navy fill */
 .sticky-bar-call {
   flex: 3;
@@ -1048,8 +1182,8 @@
   padding-bottom: 3.5rem;
 }
 
-/* Homepage hero — urgency banner full-bleed, then content | media.
-   Desktop ≥1024: 50/50 content|media. Mobile: banner → media ~28vh (top-anchored) → content. */
+/* Homepage hero — urgency banner full-bleed, then content.
+   Desktop ≥1024: full-width hero blue panel (--color-bg-hero-lead), no media. Mobile: banner → content (no media). */
 .hero--lead {
   display: grid;
   grid-template-columns: 1fr;
@@ -1276,21 +1410,15 @@
 }
 /* Mobile hero content — centred; Book hidden; Call only; 2rem to trust */
 @media (max-width: 1023px) {
-  /* Banner → image strip → content (Old Bailey: taller strip, image anchored top) */
+  /* Banner → content only (hero image ≥1024 only) */
   .hero--lead .hero-urgency-banner {
     order: 0;
   }
   .hero--lead .hero__panel--media {
-    order: 1;
-    height: 28vh;
-    min-height: 0;
-    max-height: 28vh;
-  }
-  .hero--lead .hero__media-img {
-    object-position: top center;
+    display: none;
   }
   .hero--lead .hero__panel--content {
-    order: 2;
+    order: 1;
   }
   .hero--lead .hero__panel-inner {
     text-align: center;
@@ -1306,8 +1434,14 @@
   .hero--lead .hero-cta-stack {
     align-items: center;
     flex-direction: column;
+    width: 100%;
   }
-  /* Mobile: Call Now (emergency tel:) + "Or book a free consultation" text link; desktop Book + "Or call" line hidden */
+  .hero--lead .hero-cta-stack .hero-cta-call.hero-cta--mobile-call {
+    width: 100%;
+    max-width: 100%;
+    align-self: stretch;
+  }
+  /* Mobile: Call Now (btn-primary + arrow chip) + book text link; desktop Book + "Or call" line hidden */
   .hero--lead .btn.hero-cta-book,
   .hero--lead .hero-cta-or-call {
     display: none;
@@ -2114,7 +2248,8 @@ textarea.hero-lead-form__control {
 }
 @media (max-width: 1023px) {
   body.message-modal-open .hero-mobile-fabs,
-  body.message-modal-open #stickyBar {
+  body.message-modal-open #stickyBar,
+  body.message-modal-open #mobileHeroCallPill {
     display: none !important;
   }
 }
@@ -2168,16 +2303,14 @@ textarea.hero-lead-form__control {
     border-color: var(--color-navy-100);
   }
   .hero.hero--lead {
-    /* 50/50 content | media @≥1024 (user 2026-12-03) */
-    grid-template-columns: 1fr 1fr;
-    /* Row 1 = banner (content height only). Row 2 = panels fill remaining. */
+    grid-template-columns: 1fr;
     grid-template-rows: max-content 1fr;
-    /* Nav (72px) + banner + panels ≥ 80vh (home) */
-    min-height: calc(80vh - 72px);
+    /* Nav (72px) + hero + charm bar (--home-charm-bar-height-desktop) = 100vh */
+    min-height: calc(100vh - 72px - var(--home-charm-bar-height-desktop));
+    background-color: var(--color-bg-hero-lead);
   }
-  /* Non-home lead heroes — same height floor as home (user 2026-11-22) */
   .hero.hero--lead.hero--page {
-    min-height: calc(80vh - 72px);
+    min-height: calc(100vh - 72px - var(--home-charm-bar-height-desktop));
   }
   .hero--lead .hero-urgency-banner {
     order: 0;
@@ -2191,28 +2324,19 @@ textarea.hero-lead-form__control {
   }
   .hero--lead .hero__panel--content {
     order: 0;
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 2;
     padding: 2rem 3rem;
+    background-color: var(--color-bg-hero-lead);
   }
   .hero--lead .hero__panel--media {
-    order: 0;
-    grid-column: 2;
-    grid-row: 2;
-    height: auto;
-    min-height: 100%;
-    max-height: none;
+    display: none;
   }
   /* Desktop: Book primary; "Or call [number]…" line beneath; mobile-only Call + Book hidden */
   .hero--lead .hero-cta-stack {
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     flex-wrap: nowrap;
-    width: 100%;
-  }
-  /* .btn-full is width:auto ≥640px — keep hero Book full column width (unchanged intent before centre stack tweak) */
-  .hero--lead .btn.hero-cta-book {
-    display: flex;
     width: 100%;
   }
   .hero--lead .hero__panel-inner {
@@ -2348,9 +2472,93 @@ textarea.hero-lead-form__control {
 @media (orientation: portrait) {
   .hero { min-height: 80vh; }
 }
-/* Home lead hero height is owned by the ≥1024 rule (nav + hero ≥ 80vh). */
+/* Mobile lead fold: nav + urgency + hero + logos = 100dvh; ticker in document flow after */
 @media (max-width: 1023px) {
-  .hero.hero--lead { min-height: 0; }
+  .home-charm-bar--desktop {
+    display: none !important;
+  }
+  .hero-lead-fold {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - var(--site-header-height-mobile));
+    background-color: var(--color-bg-hero-lead);
+  }
+  /* 2026-12-05: Named Hero fold slot. Fills under urgency / above logos.
+     Do not replace with :not() or “any direct child” selectors. */
+  .hero-lead-fold__hero {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  /* 2026-12-05: WithCharmBar HTML mount — real flex slot (not display:contents).
+     contents left .hero--lead content-sized and restored the pale band. Do not
+     switch this back to contents. */
+  .hero-lead-fold__html {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  /* 2026-12-05: pa-detail / guides / police-station open <article> before the
+     hero and put the charm marker inside it, so __html’s only child is that
+     article (hero only). It must flex-fill or the pale band returns. Do not
+     drop this without moving those markers outside the article. */
+  .hero-lead-fold__html > article {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+  }
+  .hero-lead-fold__hero .hero.hero--lead,
+  .hero-lead-fold__html .hero.hero--lead {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    grid-template-rows: none;
+    background-color: transparent;
+  }
+  .hero-lead-fold__hero .hero-urgency-banner,
+  .hero-lead-fold__html .hero-urgency-banner {
+    flex-shrink: 0;
+  }
+  /* 2026-12-05: words + CTA centred in the filled hero panel. Do not set
+     justify-content back to flex-start — that restores the pale empty band. */
+  .hero-lead-fold__hero .hero__panel--content,
+  .hero-lead-fold__html .hero__panel--content {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: transparent;
+  }
+  .hero-lead-fold__logos {
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+  .hero-lead-fold__ticker {
+    display: flex;
+    margin: 0;
+  }
+}
+@media (min-width: 1024px) {
+  /* 2026-12-05: __hero must be contents too, or desktop layout gains a wrapper box. */
+  .hero-lead-fold,
+  .hero-lead-fold__hero {
+    display: contents;
+  }
+  .hero-lead-fold__logos,
+  .hero-lead-fold__ticker {
+    display: none !important;
+  }
 }
 @media (min-width: 1024px) {
   .hero__inner { padding-top: 4rem; padding-bottom: 4rem; }
@@ -2463,24 +2671,89 @@ textarea.hero-lead-form__control {
   margin-inline: auto;
   border-top: 1px solid var(--color-grey-300);
 }
-
-/* Home trust band — white 50/50; Body padding py-8 md:py-20 → 2rem / 4rem. */
+/* PA hub intro — no hairline before first parent on mobile only; desktop keeps it (user 2026-12-05). */
+@media (max-width: 767px) {
+  .pa-index-intro + .bg-white::before {
+    content: none;
+    display: none;
+    border-top: 0;
+  }
+}
+/* Home trust band — mobile stacked; desktop 50/50 title | body. */
 .home-trust-band__grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.5rem;
 }
+/* PA hub intro — 2rem between Cases We Handle and red card on mobile (user 2026-12-05). */
+.pa-index-intro__grid {
+  gap: 2rem;
+}
 .home-trust-band__lead {
-  margin-top: 1rem; /* matches stacked mobile title → body */
+  margin-top: 1rem;
 }
 @media (min-width: 768px) {
   .home-trust-band__grid {
     grid-template-columns: 1fr 1fr;
-    gap: 1rem 1.5rem; /* tighter title | body (user 2026-12-03) */
+    gap: 1rem 1.5rem;
     align-items: start;
   }
+  .pa-index-intro__grid {
+    gap: 1rem 1.5rem;
+  }
   .home-trust-band__lead {
-    margin-top: 0; /* align with title baseline column */
+    margin-top: 0;
+  }
+  /* Cases We Handle | police card 50/50 test — lead keeps mt-3 under H2 in left stack */
+  .home-trust-band__grid > div:first-child .home-trust-band__lead--measure {
+    margin-top: 0.75rem;
+  }
+}
+/* Practice-areas Cases We Handle lead — ≤75 characters/line (user). CSS `ch` ≠
+   character count in IBM Plex: 75ch ≈ 720px ≈ 97 chars; 34.5rem ≈ 552px ≈ 75 chars. */
+.home-trust-band__lead--measure {
+  max-width: 34.5rem;
+}
+
+/* PA index parent — padding before subsections (user 2026-12-05). */
+.pa-index-parent__grid {
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .pa-index-parent__grid {
+    gap: 1rem 2.5rem;
+  }
+}
+
+/* PA index children — separators only as wide as the right column (user 2026-12-05). */
+.pa-index-child + .pa-index-child {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-grey-300);
+}
+
+/* PA hub police red card — white availability pill (user 2026-12-05). */
+.pa-index-police-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: var(--color-white);
+  color: var(--color-emergency-600);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Homepage 40/60 two-column bands — fees signpost + Speak to an Expert (md+). */
+@media (min-width: 768px) {
+  .home-fees-signpost__grid,
+  .home-expert-form__grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  /* Vertical rule: gap on grid handles gutter; border on rail column only */
+  .home-body-split__rail {
+    border-inline-start: 1px solid var(--color-grey-300);
   }
 }
 
@@ -2494,11 +2767,17 @@ textarea.hero-lead-form__control {
   /* Mirror hero 1fr | 1fr: BSB+Google share the left 50%; ticker = right 50% */
   grid-template-columns: 1fr 1fr 2fr;
   align-items: stretch;
-  min-height: 5.5rem;
+  min-height: var(--home-charm-bar-height-desktop, 5.5rem);
   width: 100%;
   max-width: none;
   margin: 0;
   padding: 0;
+}
+/* Desktop: BSB + Google participate in the 3-col grid */
+@media (min-width: 1024px) {
+  .home-charm-bar__logos {
+    display: contents;
+  }
 }
 .home-charm-bar__cell {
   display: flex;
@@ -2634,22 +2913,29 @@ textarea.hero-lead-form__control {
 }
 @media (max-width: 1023px) {
   .home-charm-bar__inner {
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: column;
     min-height: 0;
+  }
+  .home-charm-bar__logos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: var(--home-charm-bar-logos-height-mobile);
+    max-height: var(--home-charm-bar-logos-height-mobile);
   }
   .home-charm-bar__bsb,
   .home-charm-bar__reviews {
-    min-height: 4rem; /* 64px */
-    max-height: 4rem;
+    min-height: var(--home-charm-bar-logos-height-mobile);
+    max-height: var(--home-charm-bar-logos-height-mobile);
     overflow: hidden;
   }
   .home-charm-bar__bsb {
     border-right: 1px solid var(--color-grey-300);
-    border-bottom: 1px solid var(--color-grey-300);
+    border-bottom: 0;
   }
   .home-charm-bar__reviews {
     border-right: 0;
-    border-bottom: 1px solid var(--color-grey-300);
+    border-bottom: 0;
     gap: 0.5rem;
   }
   .home-charm-bar__bsb img {
@@ -2670,13 +2956,30 @@ textarea.hero-lead-form__control {
     font-size: 0.6875rem;
   }
   .home-charm-bar__ticker {
-    grid-column: 1 / -1;
-    /* Fixed band for 2-line title clamp; shorter copy centres vertically */
-    height: 4.5rem;
-    min-height: 4.5rem;
-    max-height: 4.5rem;
-    padding: 0 1.25rem;
+    /* 2026-12-05: .home-charm-bar__cta is position:absolute. Without this,
+       the arrow’s containing block was the viewport and it floated in the hero.
+       Do not remove. */
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    border-top: 1px solid var(--color-grey-300);
+    height: var(--home-charm-bar-ticker-height-mobile);
+    min-height: var(--home-charm-bar-ticker-height-mobile);
+    max-height: var(--home-charm-bar-ticker-height-mobile);
+    padding: 0 3rem;
     align-items: center;
+    justify-content: center;
+  }
+  .home-charm-bar__ticker .home-charm-bar__ticker-title {
+    text-align: center;
+    flex: 0 1 auto;
+    max-width: 100%;
+  }
+  .home-charm-bar__ticker .home-charm-bar__cta {
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
   }
   /* Mobile: arrow only — hide “Learn more” label */
   .home-charm-bar__cta-label {
@@ -3106,7 +3409,7 @@ body:has([data-page="styleguide"]) #consentBanner {
    NOT FOR MERGE. Scoped to .hero--compact-preview, which app/insights/[slug]/page.tsx
    adds only for PREVIEW_COMPACT_SLUGS. Source: article-presentation-evidence-review.md
    (decision rows 8, gaps 1–2, unlocks S2/S3).
-   1. Compact hero: media panel hidden below 1024px only; the sitewide hero height floor is untouched.
+   1. Compact hero: same mobile layout as all .hero--lead (media hidden ≤1023).
    2. scroll-padding so the mobile #stickyBar never covers a focused control (WCAG 2.2 SC 2.4.11).
    ═══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 1023px) {
@@ -3224,23 +3527,6 @@ body:has([data-page="styleguide"]) #consentBanner {
   font-size: 1rem;
   line-height: 1.625;
   color: var(--color-navy-700);
-}
-.home-expert-form-col {
-  position: relative;
-}
-@media (min-width: 1024px) {
-  .home-expert-form-col {
-    padding-left: 4rem;
-  }
-  .home-expert-form-col::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--color-grey-300);
-  }
 }
 /* Useful Information — desktop measure = width of
    "You have the right to legal representation and the right to stay silent."

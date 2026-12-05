@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { HomeCharmBar } from '@/components/sections/HomeCharmBar'
 import { HomeExpertFormSection } from '@/components/sections/HomeExpertFormSection'
 import { HomeHero } from '@/components/sections/HomeHero'
+import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
 import { readSection } from '@/lib/content'
 
 const HOME_EXPERT_FORM_MARKER = '<!-- data-bind="home-expert-form" -->'
@@ -23,8 +23,9 @@ export default function HomePage() {
       {/* Preload the hero background photo. Homepage-only — keeping this in the
           root layout made every other route fetch an unused image. */}
       <link rel="preload" as="image" href="/images/hero-old-bailey.webp" type="image/webp" />
-      <HomeHero />
-      <HomeCharmBar />
+      <LeadHeroCharmStack>
+        <HomeHero />
+      </LeadHeroCharmStack>
       <div dangerouslySetInnerHTML={{ __html: before }} />
       <HomeExpertFormSection />
       {after.trim() ? <div dangerouslySetInnerHTML={{ __html: after }} /> : null}
