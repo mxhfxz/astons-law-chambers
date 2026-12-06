@@ -143,7 +143,7 @@ export function imageDimensions(src: string): { width: number; height: number } 
 }
 
 /** Article JSON-LD (plus FAQPage when the article has visible FAQs) for an article page. */
-// authorIsOrganization: TEMPORARY PREVIEW — attribute the Article to the firm node, not the principal.
+// authorIsOrganization: compact articles attribute authorship to the firm node.
 export function insightJsonLd(insight: Insight, authorIsOrganization = false): string {
   const url = `${BASE}/insights/${insight.slug}`
   const article: Record<string, unknown> = {

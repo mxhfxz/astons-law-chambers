@@ -11,10 +11,6 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import {
-  CLIENT_REVIEW_PREVIEW_STATUS,
-  includeClientReviewInsightsInBuild,
-} from '@/lib/insight-client-review'
 
 export interface Insight {
   slug: string
@@ -135,20 +131,12 @@ function warn(file: string, msg: string): void {
   console.warn(`[insights] skipped content/insights/${file}: ${msg}`)
 }
 
-function isClientReviewFrontmatter(data: Record<string, unknown>): boolean {
-  return data.previewStatus === CLIENT_REVIEW_PREVIEW_STATUS
-}
-
-function parseInsightFromFile(
-  file: string,
-  opts: { allowClientReview: boolean },
-): Insight | null {
+function parseInsightFromFile(file: string): Insight | null {
   const slug = file.replace(/\.md$/, '')
   try {
     const { data, content } = matter(fs.readFileSync(path.join(DIR, file), 'utf-8'))
 
     if (data.draft === true) return null
-    if (!opts.allowClientReview && isClientReviewFrontmatter(data)) return null
     if (!SLUG_RE.test(slug)) {
       warn(file, `invalid slug "${slug}"`)
       return null
@@ -204,9 +192,7 @@ function loadAll(): Insight[] {
   const seen = new Set<string>()
 
   for (const file of files) {
-    const parsed = parseInsightFromFile(file, {
-      allowClientReview: includeClientReviewInsightsInBuild(),
-    })
+    const parsed = parseInsightFromFile(file)
     if (!parsed) continue
     if (seen.has(parsed.slug)) {
       warn(file, `duplicate slug "${parsed.slug}"`)

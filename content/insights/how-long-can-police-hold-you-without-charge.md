@@ -1,16 +1,10 @@
 ---
-# TEMPORARY PREVIEW (branch preview/article-page-evidence) — DRAFT, NOT FOR PUBLISHING.
-# Built from the evidence review (article-presentation-evidence-review.md). All visible strings are
-# proposals pending the user's exact-text approval (CLAUDE.md copy + SERP hard rules).
-# Do not merge, push or list this file. `draft: true` is not used because it would stop the
-# local preview route from rendering.
 title: How long can the police hold you without charge?
 metaTitle: How Long Can Police Hold You Without Charge?
 metaDescription: Police can hold someone for 24 hours without charge, with extensions in some cases. What the limits are, and what release, bail or release under investigation means.
 description: Police can usually hold someone for up to 24 hours without charge. That is a maximum, not a normal release time. A senior officer can extend it to 36 hours, and a court to 96.
-datePublished: '2026-11-29'
-dateModified: '2026-11-29'
-previewStatus: draft-preview-not-for-publishing
+datePublished: '2026-12-06'
+dateModified: '2026-12-06'
 asideCta:
   eyebrow: Someone held, or just released
   headline: Give the police station and the time of arrest, if known. Astons Law Chambers will explain where the clock or the bail dates stand.

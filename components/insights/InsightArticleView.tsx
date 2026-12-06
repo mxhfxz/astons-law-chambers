@@ -81,24 +81,16 @@ function PreviewLeadForm() {
 export async function InsightArticleView({
   insight,
   isPreviewCompact,
-  showClientReviewBanner = false,
 }: {
   insight: Insight
   isPreviewCompact: boolean
-  showClientReviewBanner?: boolean
 }) {
   const bodyHtml = await renderInsightBody(insight.body)
   const heroDims = insight.heroImage ? imageDimensions(insight.heroImage) : null
-  const reviewed = insight.dateModified !== insight.datePublished
   const segments: PreviewSegment[] = isPreviewCompact ? previewSegments(bodyHtml) : [{ html: bodyHtml }]
 
   return (
     <>
-      {showClientReviewBanner ? (
-        <p className="client-review-banner" role="status">
-          Client preview only — this article is not published on the public site.
-        </p>
-      ) : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: insightJsonLd(insight, isPreviewCompact) }}
@@ -174,20 +166,10 @@ export async function InsightArticleView({
               )}
 
               <p className="mt-12 text-sm text-grey-600 leading-relaxed border-t border-grey-300 pt-6">
-                {insight.byline && (
-                  <>
-                    Written by {insight.author}, criminal barrister at Astons Law Chambers. Regulated by
-                    the Bar Standards Board · Direct Access · Litigation Certificate.{' '}
-                  </>
-                )}
-                <time dateTime={insight.datePublished}>Published {formatInsightDate(insight.datePublished)}</time>
-                {reviewed && (
-                  <>
-                    {' · '}
-                    <time dateTime={insight.dateModified}>last reviewed {formatInsightDate(insight.dateModified)}</time>
-                  </>
-                )}
-                . This article is general information, not legal advice for a specific case.
+                Written and published{' '}
+                <time dateTime={insight.datePublished}>{formatInsightDate(insight.datePublished)}</time>
+                . Information is accurate to November 2026. None of this is legal advice; it is for
+                information purposes only. Speak to a legal professional.
               </p>
             </div>
 
