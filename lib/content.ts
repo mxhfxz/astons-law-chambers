@@ -4,6 +4,7 @@
 // the statically generated routes.
 import fs from 'fs'
 import path from 'path'
+import { patchLeadHeroHtml } from '@/lib/lead-hero-chrome'
 
 function read(rel: string): string {
   return fs.readFileSync(path.join(process.cwd(), 'content', rel), 'utf-8')
@@ -19,5 +20,8 @@ export function readSection(name: string): string {
   // a hero declares the placeholder. One source of truth: content/chrome/
   // hero-trust.html. Function replacer avoids `$`-pattern interpretation in the
   // injected markup. No placeholder → no-op (utility/legal pages).
-  return html.replace('<!-- data-bind="hero-trust" -->', () => readChrome('hero-trust'))
+  const withTrust = html.replace('<!-- data-bind="hero-trust" -->', () =>
+    readChrome('hero-trust'),
+  )
+  return patchLeadHeroHtml(withTrust)
 }

@@ -30,5 +30,5 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", ".project", ".agents", "00_Design System", "banana-claude", "claude-ads"]
+  "exclude": ["node_modules", ".project", ".agents", "00_Design System", "banana-claude", "claude-ads", "canvases"]
 }

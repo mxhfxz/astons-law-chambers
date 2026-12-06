@@ -6,7 +6,7 @@ import { HomeLeadForm } from '@/components/sections/HomeLeadForm'
 
 /**
  * Sitewide message modal dock — same shell/CSS as HomeHero modal.
- * Opens via [data-open-home-message] (hero Message + desktop FAB file-plus).
+ * Opens via [data-open-home-message] when that control exists on the page.
  */
 export function HeroMessageDock() {
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -48,6 +48,14 @@ export function HeroMessageDock() {
     if (!messageOpen || messageMinimized) return
 
     const mobileQuery = window.matchMedia('(max-width: 1023px)')
+    const syncChrome = () => {
+      const hideMobileChrome =
+        mobileQuery.matches && messageOpen && !messageMinimized
+      document.body.classList.toggle('message-modal-open', hideMobileChrome)
+    }
+    syncChrome()
+    mobileQuery.addEventListener('change', syncChrome)
+
     const previousOverflow = document.body.style.overflow
     if (mobileQuery.matches) {
       document.body.style.overflow = 'hidden'
@@ -62,6 +70,8 @@ export function HeroMessageDock() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
+      mobileQuery.removeEventListener('change', syncChrome)
+      document.body.classList.remove('message-modal-open')
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
@@ -131,7 +141,10 @@ export function HeroMessageDock() {
                 closeMessage()
               }}
             >
-              <span aria-hidden="true">×</span>
+              <span className="hero-lead-form-modal__close-icon" aria-hidden="true">
+                ×
+              </span>
+              <span className="hero-lead-form-modal__close-label">Close</span>
             </button>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { HomeCharmBar } from '@/components/sections/HomeCharmBar'
+import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
 import { urgencyBannerHtml } from '@/components/sections/HeroUrgencyBanner'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
 
@@ -36,8 +36,14 @@ export function WithCharmBar({
 
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: before }} />
-      <HomeCharmBar slides={getCharmSlidesForPath(path)} />
+      <LeadHeroCharmStack slides={getCharmSlidesForPath(path)}>
+        {/* 2026-12-05: named HTML mount — flex-fills .hero-lead-fold__hero so
+            .hero--lead can grow. Anonymous wrapper = pale band. Do not drop. */}
+        <div
+          className="hero-lead-fold__html"
+          dangerouslySetInnerHTML={{ __html: before }}
+        />
+      </LeadHeroCharmStack>
       {after.trim() ? (
         <div dangerouslySetInnerHTML={{ __html: after }} />
       ) : null}

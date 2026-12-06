@@ -1,20 +1,31 @@
 export const homeHero = {
-  heading: 'Criminal Defence Barrister',
-  brand: 'Astons Law Chambers',
-  lead: 'Operating across London, Birmingham, Manchester and other UK cities.',
+  heading: 'Astons Law Chambers',
+  brand: 'Emergency Criminal Defence and Legal Support',
+  lead: 'Facing an investigation or prosecution can be daunting. Astons Law Chambers puts nearly 20 years of criminal defence experience behind you, whether at a police station or in the Crown Court.',
   /** Desktop ≥1024 — includes phone number. */
   leadSupportDesktop:
-    'Astons Law offers emergency police station support at all hours. Call us 24/7 on 07922 247 999.',
-  /** Mobile ≤1023 — no “emergency” (user 2026-11-21). */
+    'For emergency support or police station representation? Call us on 07922 247 999',
+  /** Mobile ≤1023 — urgency banner (tel: link). */
   leadSupportMobile:
-    'Call 24/7 for police station representation',
+    'Press to call for Emergency or Police Station Representation',
   bookingLabel: 'Book a Consultation',
   bookingAriaLabel: 'Book a consultation with Astons Law Chambers',
   bookingHref: 'https://cal.com/astonslaw/callback?overlayCalendar=true',
   messageLabel: 'Send a Message',
   messageAriaLabel: 'Send a message to Astons Law Chambers',
   messageHref: '/contact',
-  callLabel: 'Call now',
+  callLabel: 'Call Now',
+  /** Mobile ≤1023 — text link under the Call button. */
+  bookInline: {
+    before: 'Or ',
+    label: 'book a free consultation',
+    after: ' for a time that suits you.',
+  },
+  orCall: {
+    before: 'Or call ',
+    number: '07922 247 999',
+    after: ' to speak now',
+  },
   callAriaLabel: 'Call Astons Law Chambers on 07922 247 999',
   callHref: 'tel:+447922247999',
   form: {
@@ -74,6 +85,8 @@ export const homeHeroFormRules = {
 /** Digits for the editable part of the phone field (no +44). */
 export function nationalPhoneDigits(value: string): string {
   let digits = value.replace(/\D/g, '')
+  // Pasted E.164 / international: +447… or 447… → strip country code first
+  if (digits.startsWith('44') && digits.length >= 11) digits = digits.slice(2)
   if (digits.startsWith('0')) digits = digits.slice(1)
   return digits
 }

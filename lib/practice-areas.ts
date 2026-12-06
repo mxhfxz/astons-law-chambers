@@ -144,7 +144,7 @@ export const practiceAreas: PracticeArea[] = [
     policeStation: { title: 'In custody for assault, ABH or GBH — speak to the barrister before the interview.' },
     // Sibling links: youth ↔ violent (assault by under-18s); inquests ↔ violent
     // (death from violence); sub-pages for offence subtypes.
-    related: ['criminal-defence', 'youth-crimes', 'inquests', 'gbh', 'knife-crime', 'domestic-abuse', 'robbery'],
+    related: ['criminal-defence', 'youth-crimes', 'inquests', 'abh', 'gbh', 'knife-crime', 'domestic-abuse', 'robbery'],
   },
   {
     slug: 'youth-crimes',

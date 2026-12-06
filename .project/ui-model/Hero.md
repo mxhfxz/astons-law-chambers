@@ -5,15 +5,20 @@ Light lead hero (white content | photo media) for conversion/content pages — s
 ```
 class Hero extends Header {
     classes = "hero hero--image hero--lead" (+ "hero--page" on non-home)
-    layout  = content panel | media panel @ ≥1024; all lead heroes 80vh floor @≥1024
+    layout  = centred content @ ≥1024 on --color-bg-hero-lead; no media; nav+hero+charm = 100vh
 
     // content (.hero__panel--content) — white; light type (text-navy-950 / text-navy-700)
     h1       = <h1 fluid-h1 font-semibold tracking-tight2 text-navy-950>
     copy?    = <p mt-6 fluid-lead text-navy-700 max-w-prose>
-    ctaRow   = .btn-row.hero-cta-stack { Book btn-primary, WA square + Send a Message }
+               // Violent Crimes (parent + all subs): <!-- data-bind="hero-lead" --> via heroLeadHtml
+    ctaRow   = .btn-row.hero-cta-stack
+               desktop ≥1024: { Book btn-primary, .hero-cta-or-call "Or call [number] to speak now" }
+               mobile ≤1023 (home):  { .hero-cta-call.hero-cta--mobile-call (tel:, “Call Now” + chip), .hero-cta-book-text (“Or book a free consultation…” text link) }
     // Trust is NOT in the left column — .home-charm-bar under hero (BSB | Google | ticker)
 
-    // media (.hero__panel--media) — bg_main full-strength, no dark overlay
+    // media (.hero__panel--media) — real <img> in DOM; hidden all breakpoints (display:none)
+    //   sitewide: hero-home-london.avif (Tower 42 / Gherkin crop); alt from lib/hero-media.ts
+    //   Home H1 = brand (large); eyebrow = .hero-eyebrow <p> (sitewide home; visible mobile + desktop)
 
     // Sitewide message modal = HeroMessageDock (layout) via [data-open-home-message]
     // Charm ticker = getCharmSlidesForPath(pathname); CRO default if no page-relevant slides
@@ -22,20 +27,16 @@ class Hero extends Header {
     urgencyBanner = .hero-urgency-banner — leadSupportDesktop / leadSupportMobile (lib/home-hero.ts)
 
     // OVERRIDE — home only
-    Home.classes     = hero--lead (+ data-home-hero); sticky off; mobile FABs
+    Home.classes     = hero--lead (+ data-home-hero); sticky bar sitewide <768; home FABs hidden <768
     Home.height      = min-height calc(80vh - 72px) @≥1024
     Home.primaryCTA  = "Book a Consultation"
-    Home.mobileCTA   = Call in panel; Book via FAB
+    Home.mobileCTA   = Call Now (tel:, .hero-cta--mobile-call) + “Or book a free consultation for a time that suits you.” text link
 
     // Non-home
     Page.classes     = hero--lead hero--page
     Page.height      = min-height calc(80vh - 72px) @≥1024 (same as home)
     Page.primaryCTA  = keep each page’s existing Book label (e.g. "Book a Free Consultation")
-    Page.sticky      = sticky hidden (hero CTAs cover contact; no home FABs)
-
-    // OVERRIDE — police-station only (Call + WhatsApp; no Book/Message)
-    PoliceStation.primaryCTA   = btn-lg btn-emergency -> "Call Now"
-    PoliceStation.secondaryCTA = WhatsApp
+    Page.sticky      = mobile stacked bubbles bottom-centre, always (⋮ then Call now → contact sheet)
 
     // Legal/utility (ex-ArticleHeader): breadcrumb stays in white panel above H1
 }
@@ -55,16 +56,19 @@ distribution is NOT applied (auto margins would collapse with no free height).
 On phones, **Call is the primary action**. For heroes whose `.btn-row` holds a Book (`.btn-inverse`) +
 Call (`.btn-on-dark`) pair, a `:has()`-guarded rule reverses the stack (Call on top) and swaps the fills
 (Call solid white = primary, Book ghost = secondary). Desktop is unchanged (Book primary-left, Call
-ghost-right). **police-station is auto-excluded** — its hero pair is Call (`.btn-emergency`) + WhatsApp
+ghost-right). **police-station is auto-excluded** — its hero pair is Call (`.btn-primary`) + WhatsApp
 (`.btn-on-dark`), with no `.btn-inverse`, and Call is already its prominent first CTA.
 
 ## No button icons (2026-06-16)
 Hero CTAs are text-only. Inline channel icons were removed from every contact button site-wide; icons
 remain ONLY in the mobile charm/sticky bar and the desktop FAB.
 
+**Lead primary CTAs:** Desktop book — `.hero-cta--with-chip` (inline-flex; asymmetric label inset). Mobile in-hero call — `.hero-cta--mobile-call` (flex + `::before` chip track; label centred on full button). **Scroll pill** — `#mobileHeroCallPill.mobile-hero-call-pill` text only (no icon). Chip (`#i-arrow-right`) is in-hero CTAs only.
+No other hero CTA gets an icon.
+
 ## Per-page notes
-- **home**: HomeHero TSX — media | light content panel; eyebrow + brand fluid-h1 + leads; Call primary /
-  Book secondary; no form. Sticky bar off; mobile FABs remain.
+- **home**: HomeHero TSX — media | light content panel (centre-aligned); .hero-eyebrow + H1 brand fluid-h1 + leads; Desktop Book +
+  “Or call” line; mobile Call Now (red) + book text link; More + Call FABs after hero image (WhatsApp inside More). Desktop FAB: WhatsApp | More. No form. Sticky bar hidden on home.
 - **insights hub** (TSX): h1 "Legal Insights"; NO copy line (h1 + CTA + BSB only).
 - **insights article** (TSX): h1 = article title; copy = article description.
 - **pa-detail / sub**: h1 is data-bound; NO copy line.
@@ -75,6 +79,19 @@ remain ONLY in the mobile charm/sticky bar and the desktop FAB.
   (mobile) / `5rem 3rem 4rem` (≥768px).
 - `.hero-split-left` @≥1024px: `justify-content: flex-start; padding: 3rem` + the distribution child rules.
 - Mobile CTA flip lives in a `@media (max-width: 639px)` block (the `:has()` rules above).
+
+## Sitewide chrome (2026-12-05)
+- HTML heroes: `lib/lead-hero-chrome.ts` via `readSection()` — media panel + `LeadHeroCtas` stack.
+- TSX heroes: `LeadHeroCtas` + `LeadHeroMediaPanel` (same as HomeHero).
+- **Alignment + CTAs:** every `.hero--lead` uses the same centred copy column, fluid-h1 scale, and CTA stack behaviour as home (mobile Call + book line; desktop Book + “Or call”) — see `preview-styles.css` `.hero--lead .hero__panel-inner` / `.hero-cta-stack`.
+
+## Mobile fold layout (2026-12-05) — ≤1023 only
+- `LeadHeroCharmStack` mounts `.hero-lead-fold` → **`.hero-lead-fold__hero`** (always) → logos.
+- Home / insights: `__hero` wraps `<section.hero--lead>` directly.
+- HTML pages (`WithCharmBar`): child is **`.hero-lead-fold__html`** (flex column that fills `__hero`; not `display: contents` — contents left heroes short).
+- Some HTML (pa-detail, guides, police-station) leaves an **`<article>`** as `__html`’s only child (charm marker inside the article). That article flex-fills too.
+- `__hero` / `__html` fill under urgency / above logos; `.hero__panel--content` centres words + CTA (`justify-content: safe center`).
+- **Do not** use `:not()` / “any fold child” selectors — that is what left PA pages with a pale empty band.
 
 ## Renderer note (pa-detail)
 `render-practice-area.ts` still calls `setVal('kicker')`, but the kicker markup (the old hero eyebrow)

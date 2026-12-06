@@ -36,6 +36,7 @@ CHANGE → tandem; never rewrite neighbours unless asked
 | **Body** | [Body.md](Body.md) | Content wrapper + section heading scale |
 | **Aside** | [Aside.md](Aside.md) | Sticky right card; ContactAside / PracticeAside |
 | **FinalStrip** | [FinalStrip.md](FinalStrip.md) | Dark closing CTA strip |
+| **HomeTrustBand** | [HomeTrustBand.md](HomeTrustBand.md) | White 50/50 title | body (home Who We Are; practice-areas Cases We Handle; max-w-wide 1280) |
 
 ### Primitives
 | Component | File | Role |
@@ -87,7 +88,7 @@ h2: text-3xl md:text-4xl font-semibold tracking-tight2
 
 ### Body wrapper
 ```
-max-w-wide mx-auto px-6 py-16 md:py-20
+max-w-wide mx-auto px-6 py-8 md:py-20
 ```
 
 ### Buttons (surface rule)
@@ -104,7 +105,9 @@ Sizes: `btn-sm` / `btn-md` / `btn-lg` / `btn-xl`. Full width: `btn-full` or `w-f
 |---|---|---|
 | Mobile sticky bar | `content/chrome/sticky-bar.html` | Icons allowed |
 | Desktop FAB | `content/chrome/desktop-fab.html` | Icons allowed |
-| Home mobile FABs | `HomeHero` `.hero-mobile-fabs` | Icons allowed; homepage sticky disabled |
+| Home mobile FABs | `HomeHero` `.hero-mobile-fabs` | More + Call after hero image; `#stickyBar` hidden on home |
+| Desktop FAB | `content/chrome/desktop-fab.html` | WhatsApp \| More; menu = Message / Book / Email / Call line |
+| Hero media | `.hero__media-img` + `lib/hero-media.ts` | Sitewide London crop; real `<img>` with alt (not CSS background) |
 | Header WA icon | `content/chrome/header.html` | Mobile header only |
 
 Do not invent a fourth floating/sticky contact pattern.

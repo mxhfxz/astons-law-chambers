@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
-import { HomeCharmBar } from '@/components/sections/HomeCharmBar'
+import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
 import { HeroUrgencyBanner } from '@/components/sections/HeroUrgencyBanner'
 import { insights, formatInsightDate } from '@/lib/insights'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
 import { insightsHubJsonLd } from '@/lib/render-insight'
+import { LeadHeroCtas } from '@/components/sections/LeadHeroCtas'
+import { LeadHeroMediaPanel } from '@/components/sections/LeadHeroMediaPanel'
 
 export const metadata: Metadata = {
   title: { absolute: 'Criminal Law Insights & Articles | Astons Law Chambers' },
@@ -19,68 +21,24 @@ export default function InsightsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: insightsHubJsonLd() }}
       />
-      <section className="hero hero--image hero--lead hero--page">
-        <HeroUrgencyBanner />
-        <div className="hero__panel hero__panel--content">
-          <div className="hero__panel-inner">
-            <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">
-              Legal Insights
-            </h1>
-            <div className="mt-8 btn-row hero-cta-stack">
-              <a
-                href="tel:+447922247999"
-                aria-label="Call Astons Law Chambers"
-                data-track="call_click"
-                data-track-location="insights_hub_hero"
-                className="btn btn-lg btn-primary btn-full hero-cta-call"
-              >
-                Call 07922 247 999
-              </a>
-              <a
-                href="https://cal.com/astonslaw/callback?overlayCalendar=true"
-                data-cal-link="astonslaw/callback"
-                data-cal-namespace="callback"
-                data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
-                aria-label="Book a consultation with Astons Law Chambers"
-                data-track="book_click"
-                data-track-location="insights_hub_hero"
-                className="btn btn-lg btn-primary btn-full hero-cta-book"
-              >
-                Book a Free Consultation
-              </a>
-              <div className="hero-cta-message-row">
-                <a
-                  href="https://wa.me/447922247999?text=I%20need%20legal%20support%20for..."
-                  aria-label="Message Astons Law Chambers on WhatsApp"
-                  data-track="whatsapp_click"
-                  data-track-location="insights_hub_hero"
-                  className="btn btn-lg btn-secondary hero-cta-whatsapp"
-                >
-                  <svg aria-hidden="true" focusable="false">
-                    <use href="#i-whatsapp" />
-                  </svg>
-                </a>
-                <button
-                  type="button"
-                  aria-label="Send a message to Astons Law Chambers"
-                  aria-haspopup="dialog"
-                  data-open-home-message
-                  data-track-location="insights_hub_hero"
-                  className="btn btn-lg btn-secondary btn-full hero-cta-message"
-                >
-                  Send a Message
-                </button>
-              </div>
+      <LeadHeroCharmStack slides={getCharmSlidesForPath('/insights')}>
+        <section className="hero hero--image hero--lead hero--page">
+          <HeroUrgencyBanner />
+          <div className="hero__panel hero__panel--content">
+            <div className="hero__panel-inner">
+              <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">
+                Legal Insights
+              </h1>
+              <LeadHeroCtas trackLocation="insights_hub_hero" />
             </div>
           </div>
-        </div>
-        <div className="hero__panel hero__panel--media" aria-hidden="true" />
-      </section>
-      <HomeCharmBar slides={getCharmSlidesForPath('/insights')} />
+          <LeadHeroMediaPanel fetchPriority="high" />
+        </section>
+      </LeadHeroCharmStack>
 
       <article className="bg-white">
         {/* Article cards */}
-        <div className="max-w-wide mx-auto px-6 py-16 md:py-20">
+        <div className="max-w-wide mx-auto px-6 py-8 md:py-20">
           {insights.length === 0 ? (
             <p className="text-base text-navy-700 leading-relaxed max-w-prose">
               There are no articles yet. In the meantime, the{' '}

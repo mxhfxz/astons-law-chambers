@@ -4,7 +4,7 @@ Two-column content container below the header.
 
 ```
 class Body {
-    wrapper = "max-w-wide mx-auto px-6 py-16 md:py-20"     // top+bottom padding (CANONICAL)
+    wrapper = "max-w-wide mx-auto px-6 py-16 md:py-20"     // max-w-wide = 1280px; py CANONICAL on every page section — never invent alternate section padding
     grid    = "grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16"
     main    = "lg:col-span-2 space-y-12"                   // or per-section mt-12 (== 3rem, same gap)
     sectionHeading = <h2 text-3xl md:text-4xl font-semibold tracking-tight2>   // CANONICAL (30px / 36px ≥768px)

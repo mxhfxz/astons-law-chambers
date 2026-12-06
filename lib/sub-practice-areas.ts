@@ -205,8 +205,78 @@ export const subPracticeAreas: SubPracticeArea[] = [
 
   {
     parentSlug: 'violent-crimes',
+    slug: 'abh',
+    title: 'Actual Bodily Harm',
+    metaTitle: 'ABH Defence | Actual Bodily Harm | Criminal Defence London',
+    metaDescription:
+      'Criminal defence for ABH charges in London. Magistrates’ Court and Crown Court representation, police station support. Call 07922 247 999.',
+    kicker: 'Violent Crimes',
+    cardSummary: 'Actual bodily harm charge. Injury threshold, self-defence, Magistrates’ or Crown Court.',
+    definition:
+      'Actual bodily harm is an assault that causes injury more than fleeting or trivial — bruising, cuts, or lasting pain that goes beyond a simple battery, but falls short of the really serious harm required for GBH. The charge is either-way: less serious cases stay in the Magistrates’ Court; more serious ones can go to the Crown Court.',
+    situation:
+      'An ABH charge turns on whether the injury meets the threshold and whether the force used was unlawful. Self-defence, accident, and the reliability of the medical and witness evidence are often the live issues. Those points are best tested before any plea is entered.',
+    actions: [
+      'Police station representation at arrest.',
+      'Bail applications and contested remand hearings.',
+      'Injury-threshold arguments — whether the harm meets the ABH standard.',
+      'Self-defence and accident arguments.',
+      'Identification and CCTV evidence challenges.',
+      'Magistrates’ Court or Crown Court trial and sentencing mitigation.',
+    ],
+    process: [
+      'A short call to identify the allegation, the injury, the circumstances of the arrest, and any next court date.',
+      'A written client-care letter setting out scope and fee.',
+      'Disclosure review — the medical evidence, the witness accounts, and any CCTV. A view on plea, venue, and trial strategy.',
+      'Representation at every hearing through to verdict.',
+    ],
+    processHeading: 'How an ABH case proceeds',
+    processProse: [
+      'An ABH allegation usually begins with an arrest and an interview under caution. Your first account — including any claim of self-defence — is recorded there and often shapes what follows.',
+      'If charged, the first hearing decides bail and whether the case stays in the Magistrates’ Court or is sent to the Crown Court. The prosecution typically relies on medical notes or photographs of the injury, witness statements, and any CCTV.',
+    ],
+    actionsHeading: 'How the defence is built',
+    actionsProse: [
+      'The defence tests whether the injury truly crosses the line into actual bodily harm, and whether the force used was unlawful. Where self-defence arises, the question is whether the force was honestly thought necessary and was reasonable in the circumstances as you saw them.',
+      'Identification, CCTV context, and inconsistencies in the complainant’s account are examined too. Where the evidence supports a lesser offence, or no offence at all, that is put early — before plea locks the case onto a track that is harder to reverse.',
+    ],
+    faqs: [
+      {
+        q: 'What is the difference between ABH and GBH?',
+        a: 'Both involve injury, but GBH requires really serious harm. ABH covers injury that is more than trivial but does not reach that higher threshold. Which charge fits the facts affects the court and the sentencing range.',
+      },
+      {
+        q: 'I was defending myself — can I still be charged with ABH?',
+        a: 'Yes. You can be charged even where you say you acted in self-defence; the question is then whether the prosecution can disprove it. Self-defence succeeds where the force was honestly thought necessary and was reasonable in the circumstances as you saw them.',
+      },
+      {
+        q: 'Will an ABH case go to the Crown Court?',
+        a: 'Not always. ABH is either-way. Less serious cases can be tried in the Magistrates’ Court; more serious ones may be sent to the Crown Court. Allocation turns on the injury, the circumstances, and how the court assesses seriousness.',
+      },
+      {
+        q: 'Will I go to prison for ABH?',
+        a: 'ABH can attract a custodial sentence, but it depends on the level of harm, the circumstances, and mitigation. Some cases result in community orders or other non-custodial outcomes. What applies to your facts is covered on the first call.',
+      },
+      {
+        q: 'Can I get bail?',
+        a: 'Bail is decided at the first hearing. The court weighs the seriousness, any risk to witnesses, and your circumstances. There is still an argument to be made, and how it is put matters.',
+      },
+    ],
+    context: {
+      eyebrow: 'Injury threshold',
+      title: 'Whether the harm meets the ABH standard shapes the whole case.',
+      body: 'The charge, the court venue, and the defence approach all turn on the injury and how it was caused. Early instruction allows that to be framed before plea.',
+    },
+    policeStation: {
+      title: 'In custody for ABH — call before the interview begins.',
+    },
+    related: ['violent-crimes', 'gbh', 'knife-crime', 'robbery'],
+  },
+
+  {
+    parentSlug: 'violent-crimes',
     slug: 'gbh',
-    title: 'GBH Defence',
+    title: 'Grievous Bodily Harm',
     metaTitle: 'GBH Defence Barrister London | Section 18 & 20 Specialists',
     metaDescription:
       'Expert Crown Court defence for Grievous Bodily Harm (GBH) charges. We build robust self-defence and procedural challenges. Call for immediate advice.',
@@ -266,13 +336,13 @@ export const subPracticeAreas: SubPracticeArea[] = [
     policeStation: {
       title: 'In custody for GBH — call before the interview begins.',
     },
-    related: ['violent-crimes', 'knife-crime', 'robbery'],
+    related: ['violent-crimes', 'abh', 'knife-crime', 'robbery'],
   },
 
   {
     parentSlug: 'violent-crimes',
     slug: 'knife-crime',
-    title: 'Knife Crime Defence',
+    title: 'Knife Crime',
     metaTitle: 'Knife Crime Barrister London | Bladed Article Defence',
     metaDescription:
       'Specialist defence for possession of a bladed article and knife crime allegations. We explore lawful excuse and procedural flaws to protect your liberty.',
@@ -337,7 +407,7 @@ export const subPracticeAreas: SubPracticeArea[] = [
   {
     parentSlug: 'violent-crimes',
     slug: 'domestic-abuse',
-    title: 'Domestic Abuse & Coercive Control Defence',
+    title: 'Domestic Abuse & Coercive Control',
     metaTitle: 'Domestic Abuse Defence Barrister | Coercive Control London',
     metaDescription:
       'Highly confidential criminal defence for domestic abuse, assault, and coercive control allegations. Protect your reputation and liberty with expert counsel.',
@@ -404,7 +474,7 @@ export const subPracticeAreas: SubPracticeArea[] = [
   {
     parentSlug: 'violent-crimes',
     slug: 'robbery',
-    title: 'Robbery Defence',
+    title: 'Robbery',
     metaTitle: 'Robbery Defence Barrister London | Crown Court Counsel',
     metaDescription:
       'Serious defence for robbery and armed robbery charges. We challenge identification evidence and joint enterprise allegations in the Crown Court.',

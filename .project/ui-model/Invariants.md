@@ -11,6 +11,9 @@
    Never mix. Phone-only exception: in a hero Book+Call pair the fills swap so Call is primary
    (see [Hero.md](Hero.md)).
 3. **Banding is surgical**: dark Hero + one dark FinalStrip per page. No alternating bands.
+3b. **Section padding is one recipe**: Body sections use `max-w-wide mx-auto px-6 py-16 md:py-20`
+    everywhere (incl. HomeTrustBand). Do not invent tighter/looser section padding per page.
+    FinalStrip keeps its own `py-16 md:py-24`.
 4. **Hero composition**: `h1` + OPTIONAL short copy line + CTA row + BSB link, distributed
    (h1 at top / copy 1rem below / CTA pinned to the bottom, 3rem padding, ≥1024px). No eyebrow,
    no breadcrumb. Long TL;DR / summary copy goes in the BODY, not the hero. (This supersedes the
