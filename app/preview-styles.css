@@ -84,8 +84,9 @@
       --color-hero-mint: #F1F8FE;
       --color-bg-hero-lead: var(--color-hero-mint);
       --home-charm-bar-height-desktop: 5.5rem;
-      --site-header-height-mobile: 4rem; /* header h-16 ≤1023 */
-      --site-header-height-desktop: 4.5rem; /* 72px ≥1024 */
+      /* Sticky header = police banner + navbar (restored 2026-12-09). */
+      --site-header-height-mobile: 6.75rem; /* h-11 banner + h-16 nav */
+      --site-header-height-desktop: 7.5rem; /* md:h-12 banner + 72px nav */
       /* Mobile fold: logos only on viewport bottom; ticker below fold */
       --home-charm-bar-logos-height-mobile: 4rem;
       --home-charm-bar-ticker-height-mobile: 4.5rem;
@@ -449,9 +450,8 @@
     #mobileMenuToggle[aria-expanded="true"] .burger-bar:nth-child(3) { top: 7px; transform: rotate(-45deg); }
     @media (prefers-reduced-motion: reduce) { .burger-bar { transition: none; } }
 
-    /* Open menu fills below the sticky navbar only (h-16 = 64px = 4rem).
-       Was 6.75rem when the police banner sat above the navbar (removed 2026-11-14). */
-    #mobileMenu { position: fixed; inset: 4rem 0 0 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    /* Open menu fills below sticky header (banner + navbar). */
+    #mobileMenu { position: fixed; inset: var(--site-header-height-mobile) 0 0 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     /* Scroll lock — scoped to mobile so a mobile→desktop resize while the
        menu is open cannot strand the lock. */
     @media (max-width: 767px) { body.menu-open { overflow: hidden; } }
@@ -1973,7 +1973,7 @@ textarea.hero-lead-form__control {
    Mobile ≤1023: fullscreen under header. Desktop ≥1024: dock bottom-right, no dim. */
 .hero-lead-form-modal {
   position: fixed;
-  inset: 4rem 0 0; /* below #siteHeader h-16 */
+  inset: var(--site-header-height-mobile) 0 0; /* below sticky header (banner + nav) */
   z-index: 55; /* above #stickyBar / .hero-mobile-fabs (47) */
   display: flex;
   flex-direction: column;
@@ -2745,15 +2745,15 @@ textarea.hero-lead-form__control {
   line-height: 1.25;
 }
 
-/* Homepage 40/60 two-column bands — fees signpost + Speak to an Expert (md+). */
+/* Homepage Speak to an Expert — 40/60 + rail separator (md+). */
 @media (min-width: 768px) {
-  .home-fees-signpost__grid,
   .home-expert-form__grid {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
-  /* Vertical rule: gap on grid handles gutter; border on rail column only */
+  /* Vertical rule: gap on grid handles gutter; border on rail; 1rem inset (user 2026-12-09). */
   .home-body-split__rail {
     border-inline-start: 1px solid var(--color-grey-300);
+    padding-inline-start: 1rem;
   }
 }
 
@@ -3057,13 +3057,11 @@ textarea.hero-lead-form__control {
 }
 
 /* ── Practice-area body: sticky aside + get-in-touch banner (2026-06-09) ───── */
-/* Desktop: the right aside pins below the sticky navbar (md:h-[72px] = 4.5rem)
-   with a 1rem gap (top: 5.5rem). Was 8.5rem when the police banner added 3rem
-   above the navbar (removed 2026-11-14). Below lg the aside is in normal flow. */
+/* Desktop: aside pins below sticky header (banner 3rem + nav 4.5rem) + 1rem gap. */
 @media (min-width: 1024px) {
   .pa-aside {
     position: sticky;
-    top: 5.5rem;
+    top: 8.5rem;
   }
 }
 
@@ -3254,13 +3252,11 @@ textarea.hero-lead-form__control {
    ========================================================================== */
 .scroll-mt-28 { scroll-margin-top: 7rem; }
 
-/* Full-viewport panel: intro + calculator fill the screen below the sticky
-   navbar (h-16 = 4rem mobile / md:h-[72px] = 4.5rem desktop). Was 6.75rem /
-   7.5rem when the police banner was present (removed 2026-11-14). */
+/* Full-viewport panel: fills the screen below sticky header (banner + nav). */
 .la-elig-screen {
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - 4rem);
+  min-height: calc(100svh - var(--site-header-height-mobile));
   background: #fff;
 }
 /* Top-aligned (not centred) so the accordion doesn't shift as questions
@@ -3268,7 +3264,7 @@ textarea.hero-lead-form__control {
 .la-elig-screen__tool { flex: 1 1 auto; display: flex; align-items: flex-start; justify-content: center; padding: 1rem 0 2.75rem; }
 .la-elig-screen__tool > div { width: 100%; }
 @media (min-width: 768px) {
-  .la-elig-screen { min-height: calc(100svh - 4.5rem); }
+  .la-elig-screen { min-height: calc(100svh - var(--site-header-height-desktop)); }
 }
 
 .la-elig {

@@ -1,22 +1,19 @@
 import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
-import { urgencyBannerHtml } from '@/components/sections/HeroUrgencyBanner'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
 
 const CHARM_MARKER = '<!-- data-bind="charm-bar" -->'
 
-/** Insert shared urgency banner as first child of the first .hero--lead if missing. */
-function ensureUrgencyBanner(html: string): string {
-  if (html.includes('hero-urgency-banner')) return html
+/** Strip legacy under-nav hero urgency strip — sticky #policeBanner replaced it (2026-12-09). */
+function stripHeroUrgencyBanner(html: string): string {
   return html.replace(
-    /(<section\b[^>]*\bhero--lead\b[^>]*>)/i,
-    `$1${urgencyBannerHtml()}`,
+    /<a\b[^>]*\bhero-urgency-banner\b[^>]*>[\s\S]*?<\/a>/gi,
+    '',
   )
 }
 
 /**
  * Split HTML on the charm-bar marker and mount HomeCharmBar between halves.
- * Ensures every lead hero has the sitewide urgency banner.
- * If the marker is absent, still injects the banner and renders the HTML.
+ * If the marker is absent, renders the HTML as-is (after stripping legacy urgency strip).
  */
 export function WithCharmBar({
   html,
@@ -25,14 +22,14 @@ export function WithCharmBar({
   html: string
   path: string
 }) {
-  const withBanner = ensureUrgencyBanner(html)
-  const idx = withBanner.indexOf(CHARM_MARKER)
+  const cleaned = stripHeroUrgencyBanner(html)
+  const idx = cleaned.indexOf(CHARM_MARKER)
   if (idx === -1) {
-    return <div dangerouslySetInnerHTML={{ __html: withBanner }} />
+    return <div dangerouslySetInnerHTML={{ __html: cleaned }} />
   }
 
-  const before = withBanner.slice(0, idx)
-  const after = withBanner.slice(idx + CHARM_MARKER.length)
+  const before = cleaned.slice(0, idx)
+  const after = cleaned.slice(idx + CHARM_MARKER.length)
 
   return (
     <>

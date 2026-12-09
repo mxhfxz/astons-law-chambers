@@ -202,6 +202,51 @@ export function SiteBehaviour() {
     }
     document.addEventListener('keydown', onMobileKey)
 
+    // --- Contact sheet (mobile bottom sheet opened from the sticky bar) -----
+    const sheet = document.getElementById('contactSheet')
+    const sheetToggle = document.getElementById('contactSheetToggle')
+    const sheetPanel = sheet?.querySelector<HTMLElement>('.contact-sheet__panel') ?? null
+    const setSheet = (open: boolean) => {
+      if (!sheet || !sheetToggle) return
+      sheet.hidden = !open
+      sheetToggle.setAttribute('aria-expanded', String(open))
+      document.body.classList.toggle('sheet-open', open)
+      if (open) sheetPanel?.focus()
+      else sheetToggle.focus()
+    }
+    const onSheetToggle = () => setSheet(!!sheet?.hidden)
+    sheetToggle?.addEventListener('click', onSheetToggle)
+    const onSheetClick = (e: MouseEvent) => {
+      if (!sheet || sheet.hidden) return
+      const t = e.target as HTMLElement | null
+      if (!t) return
+      if (t.closest('[data-contact-sheet-close]')) {
+        setSheet(false)
+        return
+      }
+      if (t.closest('#contactSheet a, #contactSheet [data-open-home-message]')) {
+        sheet.hidden = true
+        sheetToggle?.setAttribute('aria-expanded', 'false')
+        document.body.classList.remove('sheet-open')
+      }
+    }
+    document.addEventListener('click', onSheetClick)
+    const onSheetKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && sheet && !sheet.hidden) setSheet(false)
+    }
+    document.addEventListener('keydown', onSheetKey)
+    const onSheetResize = () => {
+      if (window.innerWidth >= 768 && sheet && !sheet.hidden) setSheet(false)
+    }
+    window.addEventListener('resize', onSheetResize)
+    cleanups.push(() => {
+      sheetToggle?.removeEventListener('click', onSheetToggle)
+      document.removeEventListener('click', onSheetClick)
+      document.removeEventListener('keydown', onSheetKey)
+      window.removeEventListener('resize', onSheetResize)
+      document.body.classList.remove('sheet-open')
+    })
+
     // --- GA4 delegated click tracking -------------------------------------
     const track = (name: string, params: Record<string, unknown>) => {
       if (typeof window.gtag !== 'function') return

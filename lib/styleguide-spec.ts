@@ -176,7 +176,7 @@ export const codeInventory: {
     group: 'Lib — content & render',
     files: [
       { path: 'lib/content.ts', role: 'readSection / readChrome / withHeroTrust', connects: 'Page / Hero / Chrome', status: 'active' },
-      { path: 'lib/render-practice-area.ts', role: 'PA index/detail HTML binds, asides, cards, callouts', connects: 'Body / Aside / Card / FinalStrip', status: 'active' },
+      { path: 'lib/render-practice-area.ts', role: 'PA index/detail HTML binds, asides, cards, callouts, optional detailSections', connects: 'Body / Aside / Card / FinalStrip', status: 'active' },
       { path: 'lib/render-guide.ts', role: 'Guide detail + guides hub tiles', connects: 'Body / Card / Aside', status: 'active' },
       { path: 'lib/render-insight.ts', role: 'Insight Markdown→HTML + JSON-LD helpers', connects: 'Body / Hero (insights)', status: 'active' },
       { path: 'lib/home-hero.ts', role: 'Homepage hero + form copy/validation strings', connects: 'HomeHero', status: 'active' },
@@ -920,7 +920,7 @@ export const components: ComponentDoc[] = [
     guidelines: [
       'Classes: hero hero--image hero--lead (+ hero--page on non-home).',
       'h1 = fluid-h1 font-semibold tracking-tight2 text-navy-950; lead = fluid-lead text-navy-700.',
-      'Desktop ≥1024 CTAs: Book btn-primary (.hero-cta-book) + .hero-cta-or-call line (text-base text-navy-700 leading-relaxed, number = link style underline).',
+      'Desktop ≥1024 CTAs: Book a Free Initial Call (.hero-cta-book btn-primary) + .hero-cta-or-call line (text-base text-navy-700 leading-relaxed, number = link style underline).',
       'Lead CTAs: desktop .hero-cta-book.hero-cta--with-chip; mobile in-hero .hero-cta-call.hero-cta--mobile-call. Scroll pill #mobileHeroCallPill.mobile-hero-call-pill is label only — no icon.',
       'Mobile ≤1023 fold: .hero-lead-fold__hero fills under urgency / above logos; .hero__panel--content centres words+CTA. HTML pages: .hero-lead-fold__html (flex fill). No :not() fold shortcuts.',
       'Police-station: urgency banner + Call Now + WhatsApp only.',
@@ -1106,9 +1106,9 @@ export const components: ComponentDoc[] = [
     status: 'Stable',
     modelFile: '.project/ui-model/Hero.md',
     summary:
-      'Homepage Hero: urgency banner + centred content on --color-bg-hero-lead (#F1F8FE). Desktop + mobile: no hero media image.',
+      'Homepage Hero: centred content on --color-bg-hero-lead (#F1F8FE). Desktop + mobile: no hero media image. Red strip = sticky #policeBanner only.',
     guidelines: [
-      'Full-width .hero-urgency-banner (emergency-500, height 4rem, type clamp≥1rem) on every .hero--lead — HeroUrgencyBanner / WithCharmBar inject; desktop leadSupportDesktop; mobile leadSupportMobile; tel: link. Home eyebrow h1 = 0.8rem; brand .fluid-h1 mobile max 2rem, desktop clamp(…, 3rem).',
+      'Under-nav .hero-urgency-banner retired 2026-12-09 — sticky #policeBanner in site header is the only red emergency strip. Home eyebrow h1 = 0.8rem; brand .fluid-h1 mobile max 2rem, desktop clamp(…, 3rem).',
       'Desktop ≥1024: single full-width content column on --color-bg-hero-lead; .hero__panel--media display:none (img remains in DOM for SSR/SEO).',
       'Desktop content: centred copy + Book + Or-call line on mint field.',
       'Mobile ≤1023: LeadHeroCharmStack — .hero-lead-fold → .hero-lead-fold__hero (fills under urgency / above logos; content centred) + logos; WithCharmBar HTML uses .hero-lead-fold__html (flex fill, not display:contents). No :not() fold-child shortcuts. Tickers in flow below fold; desktop .home-charm-bar--desktop only.',
@@ -1125,7 +1125,7 @@ export const components: ComponentDoc[] = [
     ],
     specs: [
       { label: 'Shell', value: 'hero hero--image hero--lead' },
-      { label: 'Urgency', value: '.hero-urgency-banner (emergency-500)' },
+      { label: 'Urgency', value: '#policeBanner in site header (not under-nav)' },
       { label: 'Content', value: '.hero__panel--content 50%' },
       { label: 'Media', value: '.hero__panel--media hidden (desktop + mobile); token --color-bg-hero-lead' },
       { label: 'Primary CTA', value: 'btn btn-lg btn-primary btn-full' },
@@ -1200,11 +1200,13 @@ export const chromeDocs = [
   {
     id: 'site-header',
     name: 'Site header',
-    summary: 'Sticky site nav + mega menu + mobile menu. Not a Body Card.',
+    summary: 'Sticky site nav + red police banner + mega menu + mobile menu. Not a Body Card.',
     guidelines: [
       'Chrome is not Body Card chrome — do not reuse mega/Cal facade skins as page cards.',
-      'Desktop ≥md CTA: Book a Free Consultation (btn-sm btn-primary) only. No Call / Message in the nav bar.',
+      '#policeBanner is the first row of #siteHeader (sticky with the nav). Copy locked; tel:+447922247999; track police_banner_desktop / police_banner_mobile.',
+      'Desktop ≥md CTA: Book a Free Initial Call (btn-sm btn-primary) only. No Call / Message in the nav bar.',
       'Mobile header icon = Call (tel:, #i-phone); icons allowed in header only among in-chrome patterns; not in-page buttons.',
+      'Mobile Offences = plain link to /practice-areas (no accordion). Desktop mega: parent PAs in two md:col-span-4 columns (baked utilities only — no md:col-span-8); right = police CTA + eligibility.',
       'Hidden on /styleguide via middleware x-pathname + layout conditional.',
       'Copy in header.html is read-only unless user supplies exact new text.',
     ],
@@ -1232,14 +1234,16 @@ export const chromeDocs = [
   {
     id: 'sticky-fab',
     name: 'Sticky bar & FAB',
-    summary: 'Removed from product 2026-12-05 — no #stickyBar, #desktopFab, or .hero-mobile-fabs. Conversion via header + hero CTAs only. HTML recipes kept for reference.',
+    summary: 'Sticky Call remounted 2026-12-09 — #stickyBar + #contactSheet in layout. Desktop FAB still unmounted. Home still hides #stickyBar via body:has([data-home-hero]).',
     guidelines: [
-      'Do not remount sticky bar, desktop FAB, home mobile FAB stack, or contact sheet without user unlock.',
+      'Sticky bar + contact sheet are live product chrome again (user unlock 2026-12-09).',
+      'Do not remount desktop FAB or home mobile FAB stack without a further unlock.',
       'Hero mobile primary Call may still carry #i-phone (see Hero). Header call icon remains.',
-      'Legacy markup: content/chrome/sticky-bar.html, desktop-fab.html, contact-sheet.html — not wired in app/layout.tsx.',
+      'MobileHeroCallPill remains for late-scroll Call where sticky is hidden (home).',
+      'Markup: content/chrome/sticky-bar.html + contact-sheet.html via components/site/chrome.tsx.',
     ],
     code: [
-      { label: 'Mobile sticky (legacy)', path: 'content/chrome/sticky-bar.html', note: 'Unmounted' },
+      { label: 'Mobile sticky', path: 'content/chrome/sticky-bar.html', note: 'Mounted in app/layout.tsx' },
       { label: 'Contact sheet (legacy)', path: 'content/chrome/contact-sheet.html', note: 'Unmounted' },
       { label: 'Desktop FAB (legacy)', path: 'content/chrome/desktop-fab.html', note: 'Unmounted' },
     ],

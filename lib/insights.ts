@@ -48,6 +48,13 @@ export interface Insight {
    * they are not rendered as a separate on-page block.
    */
   faqs: { question: string; answer: string }[] | null
+  /**
+   * Schema profile. `cms` (default) keeps the minimal Article graph used for
+   * Pages CMS articles. `hand` unlocks Article + FAQPage + BreadcrumbList for
+   * in-repo hand-authored articles (FAQ only when `faqs` is set and matches
+   * visible copy character-for-character).
+   */
+  schemaProfile: 'cms' | 'hand'
   /** Raw Markdown body — rendered to sanitised HTML by lib/render-insight.ts. */
   body: string
 }
@@ -156,6 +163,7 @@ function parseInsightFromFile(file: string): Insight | null {
 
     const title = data.title.trim()
     const description = strOr(data.description, excerpt(content))
+    const schemaProfile = data.schemaProfile === 'hand' ? 'hand' : 'cms'
 
     return {
       slug,
@@ -172,6 +180,7 @@ function parseInsightFromFile(file: string): Insight | null {
       asideCta: parseAsideCta(data.asideCta),
       related: parseRelated(data.related),
       faqs: parseFaqs(data.faqs),
+      schemaProfile,
       body: content,
     }
   } catch (err) {

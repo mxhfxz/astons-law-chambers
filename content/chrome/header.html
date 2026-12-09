@@ -1,7 +1,38 @@
   <header class="sticky top-0 z-30 bg-white" id="siteHeader">
-    <!-- Police-station red banner removed 2026-11-14 (Week 1 conversion test).
-         Prior: #policeBanner above this navbar. If contact proxies drop, restore
-         with: git show 9e92476:content/chrome/header.html (last prod with banner). -->
+    <!-- Police-station banner — first row of the sticky header, above the
+         navbar. In normal flow, so navbar + banner pin as one unit.
+         Restored 2026-12-09 (was removed 2026-11-14 for a timed test). -->
+    <div
+      id="policeBanner"
+      class="bg-emergency-500 text-white"
+      role="region"
+      aria-label="Police station support"
+    >
+      <div class="max-w-wide mx-auto px-6 h-11 md:h-12 flex items-center justify-center gap-4 text-sm md:text-[15px] font-medium">
+        <!-- Desktop / tablet: one cohesive sentence, the whole bar is tappable -->
+        <a
+          href="tel:+447922247999"
+          data-track="call_click"
+          data-track-location="police_banner_desktop"
+          class="hidden sm:inline-flex items-center gap-3 tracking-tightish hover:underline underline-offset-4 decoration-1"
+        >
+          <span>Available 24/7 for police station support — <span class="font-semibold">Call 07922 247 999 now</span></span>
+          <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+
+        <!-- Mobile: single tap-to-call, fills the bar -->
+        <a
+          href="tel:+447922247999"
+          data-track="call_click"
+          data-track-location="police_banner_mobile"
+          class="sm:hidden flex-1 inline-flex items-center justify-center gap-2 font-semibold tracking-tightish"
+          aria-label="Press to call for police station representation"
+        >
+          Press to call for police station representation
+          <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
+    </div>
 
     <div class="max-w-wide mx-auto px-6 h-16 md:h-[72px] flex items-center justify-between gap-6">
       <a href="/" class="flex items-center group" aria-label="Astons Law Chambers — Home">
@@ -35,17 +66,17 @@
             aria-expanded="false"
             aria-controls="servicesMega"
           >
-            Services
+            Offences
             <svg class="w-3.5 h-3.5 mt-0.5" aria-hidden="true"><use href="#i-chevron-down"/></svg>
           </a>
         </div>
 
-        <a href="/insights" class="nav-link text-grey-600 hover:text-navy-950 pb-1">Insights</a>
+        <a href="/insights" class="nav-link text-grey-600 hover:text-navy-950 pb-1">Advice</a>
         <a href="/contact" class="nav-link text-grey-600 hover:text-navy-950 pb-1">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2 md:gap-3">
-        <!-- Desktop ≥md: Book a call only. No Call (desktop can't dial). -->
+        <!-- Desktop ≥md: Book CTA only. No Call (desktop can't dial). -->
         <a
           href="https://cal.com/astonslaw/callback?overlayCalendar=true"
           data-track="book_click"
@@ -53,7 +84,7 @@
           aria-label="Book a consultation with Astons Law Chambers"
           class="btn btn-sm btn-primary hidden md:inline-flex"
         >
-          Book a call
+          Book a Free Initial Call
         </a>
         <a
           href="tel:+447922247999"
@@ -82,36 +113,34 @@
 
     <!-- =========================================================
          DEFENCE WORK MEGA MENU
-         Criminal-only practice. Three columns: case type, stage of
-         proceedings, and the 24/7 police-station CTA panel.
-         Opens on hover/focus/click; closes on Escape, outside-click,
-         and on hover of any sibling nav item.
+         Left: all parent practice areas (2-col). Right: 24/7 CTA +
+         eligibility. Opens on hover/focus/click.
          ========================================================= -->
     <div
       id="servicesMega"
       class="mega absolute left-0 right-0 top-full bg-white border-t border-grey-300 shadow-[0_24px_48px_-24px_rgba(14,22,40,0.16)]"
       role="region"
-      aria-label="Services"
+      aria-label="Offences"
       data-open="false"
     >
       <div class="max-w-wide mx-auto px-6 py-10">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <!-- md:col-span-8 / gap-x-10 are NOT in preview-tailwind.css — use 3× md:col-span-4 only. -->
         <div class="md:col-span-4">
           <p class="fluid-eyebrow font-semibold uppercase text-grey-600">By case type</p>
           <ul class="mt-4 text-base">
+            <li><a href="/practice-areas/criminal-defence" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Criminal Defence</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Magistrates’ Court and Crown Court trial work.</span></a></li>
             <li><a href="/practice-areas/violent-crimes" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Violent Crimes</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Assault, ABH, GBH, public order.</span></a></li>
-            <li><a href="/practice-areas/drug-offences" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Drug Offences</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Possession, supply, importation.</span></a></li>
-            <li><a href="/practice-areas/driving-offences" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Driving Offences</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Drink driving, totting-up, exceptional hardship.</span></a></li>
             <li><a href="/practice-areas/youth-crimes" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Youth Crimes</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Youth Court representation for under-18s.</span></a></li>
-            <li><a href="/practice-areas/fraud" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Fraud &amp; Financial Crime</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Fraud, false representation, money laundering.</span></a></li>
-            <li><a href="/practice-areas/sexual-offences" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Sexual Offences</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Pre-charge to Crown Court. Highly sensitive.</span></a></li>
+            <li><a href="/practice-areas/driving-offences" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Driving Offences</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Drink driving, totting-up, exceptional hardship.</span></a></li>
           </ul>
         </div>
         <div class="md:col-span-4">
-          <p class="fluid-eyebrow font-semibold uppercase text-grey-600">By stage of proceedings</p>
+          <p class="fluid-eyebrow font-semibold uppercase text-grey-600" aria-hidden="true">&nbsp;</p>
           <ul class="mt-4 text-base">
-            <li><a href="/police-station-representation" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Police Station Representation</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Attendance at the station, 24/7.</span></a></li>
-            <li><a href="/practice-areas/criminal-defence" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Criminal Defence</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Magistrates’ Court and Crown Court trial work.</span></a></li>
+            <li><a href="/practice-areas/drug-offences" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Drug Offences</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Possession, supply, importation.</span></a></li>
+            <li><a href="/practice-areas/fraud" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Fraud &amp; Financial Crime</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Fraud, false representation, money laundering.</span></a></li>
+            <li><a href="/practice-areas/sexual-offences" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Sexual Offences</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Pre-charge to Crown Court. Highly sensitive.</span></a></li>
             <li><a href="/practice-areas/inquests" class="mega-link group block py-2"><span class="block font-semibold text-navy-950 group-hover:underline underline-offset-4 decoration-1">Inquests</span><span class="block text-base text-grey-600 mt-1 group-hover:text-navy-950">Coroner’s Court representation.</span></a></li>
           </ul>
         </div>
@@ -141,25 +170,8 @@
       <nav class="px-6 py-4 flex flex-col gap-1 text-base" aria-label="Mobile">
         <a href="/" class="py-3 text-navy-950 border-b border-grey-300">Home</a>
         <a href="/about" class="py-3 text-navy-950 border-b border-grey-300">About</a>
-        <details class="group border-b border-grey-300">
-          <summary class="py-3 text-navy-950 flex items-center justify-between cursor-pointer list-none">
-            <span>Services</span>
-            <svg class="w-4 h-4 transition-transform group-open:rotate-180" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-          </summary>
-          <ul class="pb-3 pl-2 grid grid-cols-1 gap-2 text-base text-grey-600">
-            <li><a href="/police-station-representation" class="block py-1.5 text-emergency-600 font-semibold">Police station — 24/7</a></li>
-            <li><a href="/practice-areas/criminal-defence" class="block py-1.5">Criminal Defence</a></li>
-            <li><a href="/practice-areas/violent-crimes" class="block py-1.5">Violent Crimes</a></li>
-            <li><a href="/practice-areas/drug-offences" class="block py-1.5">Drug Offences</a></li>
-            <li><a href="/practice-areas/driving-offences" class="block py-1.5">Driving Offences</a></li>
-            <li><a href="/practice-areas/youth-crimes" class="block py-1.5">Youth Crimes</a></li>
-            <li><a href="/practice-areas/fraud" class="block py-1.5">Fraud &amp; Financial Crime</a></li>
-            <li><a href="/practice-areas/sexual-offences" class="block py-1.5">Sexual Offences</a></li>
-            <li><a href="/practice-areas/inquests" class="block py-1.5">Inquests</a></li>
-            <li><a href="/legal-aid/eligibility" class="block py-1.5">Legal aid eligibility</a></li>
-          </ul>
-        </details>
-        <a href="/insights" class="py-3 text-navy-950 border-b border-grey-300">Insights</a>
+        <a href="/practice-areas" class="py-3 text-navy-950 border-b border-grey-300">Offences</a>
+        <a href="/insights" class="py-3 text-navy-950 border-b border-grey-300">Advice</a>
         <a href="/contact" class="py-3 text-navy-950">Contact</a>
         <div class="mt-4 flex flex-col gap-2">
           <a href="tel:+447922247999" data-track="call_click" data-track-location="header_mobile" class="btn btn-sm btn-primary w-full" aria-label="Call Astons Law Chambers">

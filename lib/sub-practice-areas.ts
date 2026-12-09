@@ -4,201 +4,338 @@ export interface SubPracticeArea extends PracticeArea {
   parentSlug: string
 }
 
+/** Shared Related-aside links for driving sub-pages (existing titles only). */
+const DRIVING_ASIDE_ARTICLES: { href: string; label: string }[] = [
+  {
+    href: '/insights/do-i-need-a-solicitor-for-magistrates-court',
+    label: "Do I need a solicitor for Magistrates' Court?",
+  },
+  {
+    href: '/insights/first-hearing-magistrates-court',
+    label: "What happens at a first hearing in the Magistrates' Court",
+  },
+  {
+    href: '/insights/why-instruct-a-litigation-authorised-barrister-instead-of-a-solicitor',
+    label: 'Why Instruct a Litigation-Authorised Barrister Instead of a Solicitor',
+  },
+  {
+    href: '/insights/criminal-defence-solicitor-vs-barrister-uk',
+    label:
+      'What is the difference between a criminal defence solicitor and barrister in the UK',
+  },
+  {
+    href: '/private-criminal-defence',
+    label: 'Private Criminal Defence',
+  },
+]
+
 export const subPracticeAreas: SubPracticeArea[] = [
   // ── DRIVING OFFENCES ──────────────────────────────────────────────────────
 
   {
     parentSlug: 'driving-offences',
     slug: 'drink-driving',
-    title: 'Drink Driving Defence',
-    metaTitle: 'Drink Driving Barrister London | Breath Test Defence',
+    title: 'Drink Driving & Failure to Provide',
+    metaTitle: 'Drink Driving & Failure to Provide',
     metaDescription:
-      'Charged with drink driving? A specialist motoring barrister can challenge breath test procedures and build procedural defences to save your licence.',
+      'Defence for drink driving and failing to provide a specimen in England and Wales. Procedure, reasonable excuse, disqualification, and Magistrates’ Court representation.',
     kicker: 'Driving Offences',
-    cardSummary: 'Drink driving charge. Breath test procedure, disqualification, special reasons.',
+    cardSummary: 'Drink driving or failure to provide. Specimen procedure, reasonable excuse, disqualification.',
+    heroLead:
+      'A drink driving or failure to provide charge usually puts the licence at risk before any plea is entered. On a suitable private case, Astons Law Chambers can take the instruction directly.',
     definition:
-      "Drink driving is the offence of driving, or attempting to drive, with alcohol above the prescribed limit in breath, blood, or urine. The limit applies regardless of impairment. The offence is tried in the Magistrates' Court. Disqualification is mandatory on conviction.",
+      'Drink driving is driving or attempting to drive over the alcohol limit (35 μg/100 ml breath, 80 mg/100 ml blood, or 107 mg/100 ml urine in England and Wales). Failure to provide a breath, blood, or urine specimen without a reasonable excuse is a separate offence. Both are heard in the [Magistrates’ Court](/insights/first-hearing-magistrates-court). A conviction normally means a driving ban of at least 12 months.',
     situation:
-      'For most people charged with drink driving, the real worry is the licence, and often the job that depends on it. A conviction brings a ban, but a charge is not the end of the matter: the reading and the procedure used to obtain it can both be examined. That is worth doing before any plea is entered.',
+      'The licence — and often the job that depends on it — is usually what is at stake. Call before you enter a plea. The reading, the station procedure, and any reasonable excuse can still be examined.',
     actions: [
-      'Breath, blood, and urine procedure challenges.',
-      'Calibration and device-reliability challenges.',
-      'Hip flask and post-driving alcohol arguments.',
-      'Special reasons hearings — avoiding disqualification where the offence is made out.',
-      'Medical conditions and prescribed medication arguments.',
-      "Magistrates' Court trial representation.",
+      'Breath, blood, and urine procedure — was the station process followed correctly?',
+      'Device calibration and reliability.',
+      'Alcohol taken after driving had ended (hip flask).',
+      'Failure to provide — reasonable excuse and medical inability.',
+      '[Special reasons](/practice-areas/driving-offences/exceptional-hardship-special-reasons) — asking the court not to disqualify in exceptional cases.',
+      'Sentencing mitigation and drink-drive rehabilitation course where offered.',
+      'Magistrates’ Court trial and sentence.',
     ],
     process: [
-      'A short call to go through the reading, the procedure at the roadside and station, and the hearing date.',
-      'A written client-care letter setting out scope and fee.',
-      'Disclosure review — calibration records, the breath testing procedure, and any gaps in it.',
-      "Representation at the Magistrates' Court.",
+      'Roadside breath test, then arrest and evidential specimens at the station where required.',
+      'Charge or postal requisition. [First hearing in the Magistrates’ Court](/insights/first-hearing-magistrates-court).',
+      'Before plea: reading, device records, and any reasonable excuse for failure to provide can still be examined.',
+      'On conviction, a ban of at least 12 months is the normal outcome. A rehabilitation course, if offered, can shorten an eligible ban — it does not remove it.',
     ],
-    processHeading: 'How a drink driving case proceeds',
-    processProse: [
-      'It usually starts with a roadside breath test. A positive test leads to arrest and a further, formal specimen at the police station, taken on approved equipment. If that reading is unreliable, a blood or urine sample may be taken instead.',
-      'You are normally charged before leaving the station and given a date at the Magistrates’ Court, where these cases are heard. A conviction brings a disqualification, so for most people the licence is what the case is really about.',
-    ],
-    actionsHeading: 'How the defence is built',
-    actionsProse: [
-      'Because the offence does not depend on whether you felt impaired, a defence usually turns on procedure and science rather than on how you were driving. The question is whether the station followed the correct steps and whether the reading can be relied on.',
-      'There are recognised arguments in the right case: that alcohol was taken after driving had ended, that the equipment was not working properly, or that a medical condition affected the result. Where the offence is made out but the circumstances were genuinely exceptional, a special reasons argument can ask the court not to disqualify.',
-    ],
+    processHeading: 'How a drink driving case usually proceeds',
+    actionsHeading: 'What the defence looks at',
     faqs: [
       {
         q: 'My reading was over the limit — is there any point getting advice?',
-        a: 'Yes. The offence depends on the reading and on the procedure used to obtain it, and both can be examined. A reading over the limit does not always mean the case is unanswerable.',
+        a: 'Yes. The reading and the procedure used to get it can both be examined. Over the limit does not always mean the case is finished.',
+      },
+      {
+        q: 'Is failure to provide treated as seriously as drink driving?',
+        a: 'Yes. The headline maximums match driving over the limit: up to six months’ imprisonment, an unlimited fine, and a ban of at least 12 months (at least three years if convicted twice in 10 years).',
+      },
+      {
+        q: 'What counts as a reasonable excuse?',
+        a: 'A genuine reason that made providing impossible or unreasonable — often medical. Preference or wanting a solicitor first is not usually enough.',
       },
       {
         q: 'Can I avoid a disqualification?',
-        a: 'On conviction a disqualification is the normal outcome and usually cannot be avoided. The exception is a special reasons argument, which asks the court not to disqualify where the circumstances of the offence are genuinely exceptional. Whether it is realistic depends on the facts.',
-      },
-      {
-        q: 'What if I refused to give a sample?',
-        a: 'Failing to provide a specimen without a reasonable excuse is a separate offence, treated as seriously as driving over the limit and sometimes more so. Whether there was a reasonable excuse is itself something that can be argued.',
-      },
-      {
-        q: 'What happens at the police station?',
-        a: 'After a positive roadside test you are taken to the station for a formal specimen on approved equipment. How that procedure is carried out is often central to the case, which is why advice at that stage matters.',
+        a: 'A ban is the normal outcome. [Special reasons](/practice-areas/driving-offences/exceptional-hardship-special-reasons) can ask the court not to disqualify in exceptional cases. A rehabilitation course, if offered, can shorten a ban of 12 months or more — it does not remove it.',
       },
     ],
     context: {
-      eyebrow: 'Disqualification',
-      title: 'For most people, the licence is what the case is about.',
-      body: 'Whether there is anything to argue usually comes down to the reading and how the procedure was followed at the station.',
+      eyebrow: 'Act before plea',
+      title: 'The licence is usually what this case is about.',
+      body: 'Excess alcohol: check the reading and the station procedure. Failure to provide: check whether there was a reasonable excuse. Call before you plead.',
     },
     policeStation: {
-      title: 'Held for drink driving — call before the breath specimen process is complete.',
+      title: 'At the station for drink driving or failure to provide — call before the specimen process finishes.',
     },
-    related: ['driving-offences', 'drug-driving', 'totting-up'],
+    showInstructBlock: true,
+    asideArticles: [
+      ...DRIVING_ASIDE_ARTICLES,
+      {
+        href: '/insights/pre-charge-representations',
+        label: 'What are pre-charge representations?',
+      },
+      {
+        href: '/insights/how-to-get-police-to-drop-charges',
+        label: 'How to get the police to drop charges',
+      },
+    ],
+    related: ['driving-offences', 'totting-up', 'exceptional-hardship-special-reasons'],
   },
 
   {
     parentSlug: 'driving-offences',
     slug: 'drug-driving',
-    title: 'Drug Driving Defence',
-    metaTitle: 'Drug Driving Defence Barrister | London Motoring Lawyer',
+    title: 'Drug Driving (Section 5A)',
+    metaTitle: 'Drug Driving (Section 5A)',
     metaDescription:
-      "Expert defence for drug driving charges. We challenge blood test procedures and raise prescribed medication defences in the Magistrates' Court.",
+      'Defence for section 5A drug driving in England and Wales. Specified drug limits, prescribed medication defence, blood specimen procedure, and Magistrates’ Court representation.',
     kicker: 'Driving Offences',
-    cardSummary: "Drug driving charge. Prescribed medication, procedure challenge, Magistrates' Court.",
+    cardSummary: 'Section 5A drug driving. Specified limits, prescribed medication defence, blood specimen procedure.',
+    heroLead:
+      'Section 5A does not require proof that driving was impaired, only that a specified drug was above the limit in blood. On a suitable private case, Astons Law Chambers can take the instruction directly.',
     definition:
-      'Drug driving covers two distinct offences: driving while impaired by drugs, and driving with a specified controlled drug above a legal limit in blood. The second offence can catch drivers on prescribed medication even where they were not impaired.',
+      'Section 5A of the Road Traffic Act 1988 makes it an offence to drive, attempt to drive, or be in charge of a vehicle with a specified controlled drug in blood above the limit set for that drug. The prosecution does not have to prove that driving was impaired. A separate offence covers driving while unfit through drugs. Both are heard in the [Magistrates’ Court](/insights/first-hearing-magistrates-court). A conviction for driving over the limit normally means a ban of at least 12 months.',
     situation:
-      'The offence increasingly catches drivers on prescribed medication who had no reason to suspect they were breaking the law. Whether the drug was recreational or prescribed, the procedure used to obtain the blood specimen is the starting point for any defence.',
+      'The licence — and often the job that depends on it — is usually what is at stake. Call before you enter a plea. The blood result, the station procedure, and any prescribed medication defence can still be examined.',
     actions: [
-      'Prescribed medication statutory defence — where a doctor or dentist prescribed the drug and it was taken in accordance with advice given.',
-      'Blood specimen procedure challenges — consent, delay, continuity of sample.',
-      'Roadside drug swipe test reliability challenges.',
-      'Impairment-based offence: challenging the evidence that the driver was unfit through drugs.',
-      "Magistrates' Court representation and sentencing mitigation.",
+      'Whether the drug is a specified controlled drug and the reading exceeds the limit for that drug.',
+      'Blood specimen procedure — how the sample was taken, stored, transported, and analysed.',
+      'Roadside drug wipe versus the evidential blood result.',
+      'Prescribed medication medical defence — prescribed or supplied for medical or dental purposes, taken as directed, and not contrary to advice about driving.',
+      'Margin of uncertainty in laboratory readings.',
+      '[Special reasons](/practice-areas/driving-offences/exceptional-hardship-special-reasons) — asking the court not to disqualify in exceptional cases connected with the offence.',
+      'Sentencing mitigation at the Magistrates’ Court.',
     ],
     process: [
-      'A short call to identify the drug alleged, whether it was prescribed, and the procedure followed at the roadside and station.',
-      'A written client-care letter setting out scope and fee.',
-      'Disclosure review — the roadside test record, the blood specimen procedure, and the laboratory result.',
-      "Representation at the Magistrates' Court.",
+      'Roadside drug wipe — commonly screens for cannabis and cocaine.',
+      'Positive screen usually leads to arrest and a blood sample at the station, taken by a healthcare professional.',
+      'The sample goes to a laboratory. Results can take weeks or months, so many people are released while waiting before any charge. See [Released Under Investigation: What Happens Next?](/insights/released-under-investigation-what-happens-next).',
+      'If charged, the case is heard in the [Magistrates’ Court](/insights/first-hearing-magistrates-court). Conviction for driving over the limit normally means a ban of at least 12 months.',
     ],
-    processHeading: 'How a drug driving case proceeds',
-    processProse: [
-      'It begins with a roadside swab that screens for common drugs. A positive screen leads to arrest and a blood sample taken at the station by a healthcare professional. The sample goes to a laboratory, and results can take months, so you are often released to wait before any charge is brought.',
-      'These cases are heard at the Magistrates’ Court. The limits for illegal drugs are set very low, and the offence does not require proof that your driving was actually affected. A conviction brings a disqualification.',
-    ],
-    actionsHeading: 'How the defence is built',
-    actionsProse: [
-      'A defence centres on the science and the procedure. How the blood sample was taken, stored, and transported all bear on whether the result can be relied on, and a sample that was mishandled can degrade before it is analysed.',
-      'Where the drug was lawfully prescribed and taken as directed, there is a defence open to drivers who were not actually impaired. Whether it applies depends on the medication, the dose, and the advice that was given.',
-    ],
+    processHeading: 'How a drug driving case usually proceeds',
+    actionsHeading: 'What the defence looks at',
     faqs: [
       {
         q: 'I was taking prescribed medication — is that still drug driving?',
-        a: 'It can be. The offence can catch drivers on prescription medicine, but there is a defence where the drug was prescribed and taken in line with the advice given, provided your driving was not impaired. Whether it applies depends on the medication and the dose.',
-      },
-      {
-        q: 'Can a blood test result be challenged?',
-        a: 'Yes. How the sample was taken, stored, and analysed all affect how much weight the result carries, and delay or poor handling can undermine it.',
+        a: 'It can be. Section 5A can catch drivers on prescription medicine above the limit for that drug. There is a medical defence where the drug was prescribed or supplied for medical or dental purposes, taken in line with the directions and instructions, and possession was lawful. The defence is not available if driving was contrary to advice about how long to wait after taking the drug.',
       },
       {
         q: 'Do the police have to prove I was impaired?',
-        a: 'For the limit-based offence, no. The prosecution only has to show the drug was in your blood above the set limit, not that your driving was affected. Impairment matters for a separate, older offence.',
+        a: 'Not for section 5A. The prosecution has to show a specified drug in blood above the set limit. Impairment is for a separate offence of driving while unfit through drugs.',
       },
       {
-        q: 'How long do drugs stay in the system?',
-        a: 'Traces of some drugs, cannabis in particular, can remain in the blood for days after any effect has worn off, which is part of why these cases are contested.',
+        q: 'Can a blood test result be challenged?',
+        a: 'Yes. How the sample was taken, stored, transported, and analysed all affect how much weight the result carries. Delay or poor handling can undermine it.',
+      },
+      {
+        q: 'Can a drug driving ban be shortened by a rehabilitation course?',
+        a: 'No. The drink-drive rehabilitation course that can shorten some [drink driving](/practice-areas/driving-offences/drink-driving) bans does not apply to section 5A drug driving. A ban is the normal outcome. [Special reasons](/practice-areas/driving-offences/exceptional-hardship-special-reasons) can ask the court not to disqualify, or to impose a shorter ban, only in exceptional cases connected with the offence.',
       },
     ],
     context: {
-      eyebrow: 'Prescribed medication',
-      title: 'A prescription is not an automatic defence.',
-      body: 'Whether the medical defence applies depends on the prescription, the dose, and the advice you were given.',
+      eyebrow: 'Act before plea',
+      title: 'The reading is not the whole case.',
+      body: 'Illegal drugs: limits are set very low. Prescribed medication: a medical defence may apply if the drug was taken as directed and driving was not against advice. Call before you plead.',
     },
     policeStation: {
-      title: 'Held for drug driving — call before the blood specimen is taken where possible.',
+      title: 'At the station for drug driving — call before the blood specimen is taken where possible.',
     },
-    related: ['driving-offences', 'drink-driving', 'totting-up'],
+    showInstructBlock: true,
+    asideArticles: [
+      ...DRIVING_ASIDE_ARTICLES,
+      {
+        href: '/insights/pre-charge-representations',
+        label: 'What are pre-charge representations?',
+      },
+      {
+        href: '/insights/released-under-investigation-what-happens-next',
+        label: 'Released Under Investigation: What Happens Next?',
+      },
+    ],
+    related: ['driving-offences', 'totting-up', 'exceptional-hardship-special-reasons'],
   },
 
   {
     parentSlug: 'driving-offences',
     slug: 'totting-up',
-    title: 'Totting Up & Licence Disqualification',
-    metaTitle: 'Totting Up Ban Defence | Exceptional Hardship Barrister London',
+    title: 'Speeding & Totting-Up Bans',
+    metaTitle: 'Speeding & Totting-Up Bans',
     metaDescription:
-      'Facing a 12-point totting-up disqualification? Instruct a specialist driving barrister to present an Exceptional Hardship argument and keep you on the road.',
+      'Defence for speeding and totting-up bans in England and Wales. Penalty points, exceptional hardship, new-driver revocation, and Magistrates’ Court representation.',
     kicker: 'Driving Offences',
-    cardSummary: 'Twelve or more penalty points. Exceptional hardship. New driver revocation.',
+    cardSummary: 'Speeding points or a totting-up ban. Exceptional hardship. New-driver revocation.',
+    heroLead:
+      'Twelve points within three years usually means a mandatory ban, even when the latest matter is a single speeding ticket. On a suitable private case, Astons Law Chambers can take the instruction directly.',
     definition:
-      'Totting up is the accumulation of 12 or more penalty points within three years, which triggers a mandatory disqualification. A driver at the threshold can argue exceptional hardship to avoid the ban. The threshold and the argument are distinct steps; the offence is not contested at the exceptional hardship hearing.',
+      'Speeding is driving above the limit for the road or vehicle. Many cases start with a fixed penalty of £100 and 3 points, or a speed awareness course where offered. Higher speeds go to the [Magistrates’ Court](/insights/first-hearing-magistrates-court), where the Sentencing Council bands point to a fine and either points or a short discretionary ban. Totting up is separate: once 12 or more penalty points fall to be taken into account within three years, the court must impose a minimum ban unless it finds [exceptional hardship](/practice-areas/driving-offences/exceptional-hardship-special-reasons). For new drivers, 6 or more points within two years of passing leads to licence revocation by the Secretary of State.',
     situation:
-      'The points have accumulated and a disqualification is now automatic unless the court accepts an exceptional hardship argument. The strength of that argument depends on the consequences for others — not just the driver.',
+      'The licence is usually what is at stake, whether the live issue is the speeding itself or the points total it would create. Call before you accept a fixed penalty or enter a plea. The reading, the notice process, and any exceptional hardship argument can still be examined.',
     actions: [
-      'Exceptional hardship hearings — representing drivers at the 12-point threshold.',
-      'Evidence gathering for exceptional hardship: employment, dependants, third-party consequences.',
-      'New driver licence revocation: 6 points in the first two years removes the licence and requires a retest.',
-      'Disqualification review and early termination applications.',
-      'Points-eligible offences: contesting the underlying offence before the points are imposed.',
+      'Whether the speed alleged is proved — device type, calibration, and notice timing.',
+      'Fixed penalty versus court: points risk if the licence is already close to twelve.',
+      'Speed awareness course eligibility where the police offer it.',
+      'Sentencing band at court — points, a short discretionary ban, or both considerations under the guideline.',
+      'Whether the current offence tips the licence into totting up.',
+      '[Exceptional hardship](/practice-areas/driving-offences/exceptional-hardship-special-reasons) — sworn evidence of consequences beyond ordinary inconvenience, often the effect on others.',
+      'Repeat use of the same hardship grounds within three years is barred once they have already reduced or avoided a totting-up ban.',
+      'New-driver probation: six points in two years means revocation, not a court exceptional-hardship hearing.',
     ],
     process: [
-      'A short call to go through the current points total, the offence that triggers the threshold, and the court date.',
-      'A written client-care letter setting out scope and fee.',
-      'Preparation of the exceptional hardship argument with supporting evidence — employment, dependants, financial impact on third parties.',
-      "Representation at the Magistrates' Court hearing.",
+      'Camera or roadside detection. Within 14 days a Notice of Intended Prosecution is usually sent to the registered keeper for camera cases.',
+      'Many drivers are offered a fixed penalty (£100 and 3 points) or, where eligible, a speed awareness course instead of points.',
+      'If the matter goes to court, or if points would take the licence to twelve or more within three years, the hearing is in the [Magistrates’ Court](/insights/first-hearing-magistrates-court).',
+      'At totting-up, the minimum ban is normally six months (longer if earlier qualifying bans count). The court can shorten or avoid it only if [exceptional hardship](/practice-areas/driving-offences/exceptional-hardship-special-reasons) is proved.',
     ],
-    processHeading: 'How a totting-up case works',
-    processProse: [
-      'Totting up is triggered when a fresh offence takes your penalty points past the limit that forces a ban. The final offence is often a minor one, such as speeding, but once the points cross the threshold the court is obliged to disqualify.',
-      'The case is heard at the Magistrates’ Court. You are not contesting the latest offence at this stage; the hearing is about whether the ban must take effect. A separate hearing is set so the court can consider an exceptional hardship argument.',
-    ],
-    actionsHeading: 'How a ban is challenged',
-    actionsProse: [
-      'The argument here is not about guilt. It is exceptional hardship: showing the court that a ban would cause hardship well beyond the ordinary inconvenience of losing a licence.',
-      'What carries weight is the effect on other people — employees who would lose work, dependants who rely on the driver, a household that would lose its income. The argument has to be built on documents and evidence, not assertion, which is where careful preparation makes the difference.',
-    ],
+    processHeading: 'How speeding and totting-up usually proceed',
+    actionsHeading: 'What the defence looks at',
     faqs: [
       {
-        q: 'Can I avoid a ban once I reach the points limit?',
-        a: 'Sometimes. Once you reach the threshold a disqualification is the default, but the court can decide not to impose it if you prove exceptional hardship. Whether that argument is realistic depends on your circumstances.',
+        q: 'Will I automatically get a ban for speeding?',
+        a: 'No. Many first or lower-end cases are dealt with by fixed penalty or a speed awareness course. At court, the guideline uses speed bands: lower excess often means 3 points; higher excess can mean more points or a short discretionary ban. A longer ban can follow if the speed is treated as grossly excessive.',
+      },
+      {
+        q: 'What is a totting-up ban?',
+        a: 'When 12 or more penalty points are to be taken into account for offences within three years, the court must disqualify for at least six months unless it finds [exceptional hardship](/practice-areas/driving-offences/exceptional-hardship-special-reasons). One earlier qualifying ban in that window can raise the minimum to one year; two or more can raise it to two years.',
       },
       {
         q: 'What counts as exceptional hardship?',
-        a: 'Ordinary hardship — the inconvenience of not driving, or even losing your own job — is usually not enough on its own. The court looks for hardship that goes further, often the serious effect a ban would have on other people who depend on you.',
+        a: 'Almost every ban causes hardship. Losing your own job is not enough on its own. The court wants sworn evidence of exceptional consequences — often for people who depend on you — and whether other transport can avoid the harm. See [Exceptional Hardship & Special Reasons](/practice-areas/driving-offences/exceptional-hardship-special-reasons).',
       },
       {
-        q: 'Can I use the same hardship reasons again later?',
-        a: 'Generally not. If an argument succeeds, you usually cannot rely on the same grounds again within the following few years, so the reasons put forward need to be chosen carefully.',
-      },
-      {
-        q: 'What happens to new drivers?',
-        a: 'New drivers are treated more strictly. Passing a lower points threshold in the first couple of years after passing revokes the licence altogether, which means returning to a provisional licence and retaking the test.',
+        q: 'I passed my test less than two years ago — do the same rules apply?',
+        a: 'No. If you reach 6 or more points for offences in the two-year probationary period, the licence is revoked by the Secretary of State. That is not a totting-up hearing, and exceptional hardship does not stop the revocation. A provisional licence and a fresh theory and practical test are required to drive again.',
       },
     ],
     context: {
-      eyebrow: '12 points',
-      title: 'The argument turns on the effect on others.',
-      body: 'Courts consider dependants, employment, and those who rely on the driver. Personal inconvenience alone is not enough.',
+      eyebrow: 'Before you accept the points',
+      title: 'The ticket and the total are different problems.',
+      body: 'Accepting a fixed penalty adds points even when the speed itself looks minor. If those points tip you to twelve within three years, the next hearing is about a ban. Check the running total before you pay.',
     },
     policeStation: undefined,
-    related: ['driving-offences', 'drink-driving', 'drug-driving'],
+    showInstructBlock: true,
+    asideArticles: DRIVING_ASIDE_ARTICLES,
+    related: ['driving-offences', 'drink-driving', 'exceptional-hardship-special-reasons'],
+  },
+
+  {
+    parentSlug: 'driving-offences',
+    slug: 'exceptional-hardship-special-reasons',
+    title: 'Exceptional Hardship & Special Reasons',
+    metaTitle: 'Exceptional Hardship & Special Reasons',
+    metaDescription:
+      'Exceptional hardship for totting-up bans and special reasons to avoid obligatory disqualification or points. How the two arguments differ, and how Magistrates’ Court hearings usually run.',
+    kicker: 'Driving Offences',
+    cardSummary: 'Exceptional hardship or special reasons. Two different arguments. Magistrates’ Court.',
+    // Hero IA + no-lazy 2026-12-08: one woven sentence (anchor + Astons). Not law-then-DA paste.
+    // Law stamps: SC disqualification (EH restored 6 Aug 2026); RTOA s.34/s.35; CPS Jan 2026.
+    heroLead:
+      'Special reasons and exceptional hardship are different sentencing arguments — how the offence happened versus what a totting-up ban would mean for others — that Astons Law Chambers can take under Direct Access on a suitable private case.',
+    definition:
+      'Both are sentencing arguments after a guilty plea or conviction, not defences to the charge. They are heard in the [Magistrates’ Court](/insights/first-hearing-magistrates-court) when an obligatory ban, obligatory points, or a [totting-up](/practice-areas/driving-offences/totting-up) ban is in play.',
+    situation:
+      'Special reasons need offence-linked facts. Exceptional hardship needs sworn evidence of consequences beyond ordinary hardship — often the effect on others.',
+    detailSections: [
+      {
+        heading: 'Special reasons',
+        paragraphs: [
+          'Where conviction would normally bring an obligatory ban or obligatory penalty points, the court may shorten or avoid that penalty only if there are special reasons. Those reasons must be mitigating circumstances directly connected with the offence. Circumstances personal to the driver — job, family, or need for a licence — are not special reasons.',
+          'The driver has to prove the facts on the balance of probabilities. If the court finds special reasons, it still decides whether to use its discretion: avoid or shorten a ban, or withhold points. For points, that is usually all or none — not a reduced number.',
+        ],
+        bullets: [
+          'Connected to the offence — for example emergency or short distance where the evidence supports them.',
+          'Not a defence to the charge — guilt is already accepted or proved.',
+          'Not personal hardship — that belongs under exceptional hardship at totting-up, if it applies.',
+          'If the court withholds or shortens an obligatory ban, it must explain why.',
+        ],
+      },
+      {
+        heading: 'Exceptional hardship',
+        paragraphs: [
+          'When twelve or more penalty points fall to be taken into account, the court must impose a [totting-up](/practice-areas/driving-offences/totting-up) ban of at least the statutory minimum unless it is satisfied there are grounds to mitigate — and hardship other than exceptional hardship must be ignored.',
+          'Almost every ban causes hardship. Loss of the driver’s own job is common and not enough on its own. Other than very exceptionally, the driver must give sworn evidence. The court looks for exceptional consequences, often for people who depend on the driver, and whether other transport can avoid the harm.',
+        ],
+        bullets: [
+          'Totting-up only — not a substitute for special reasons on a [drink driving](/practice-areas/driving-offences/drink-driving) or [drug driving](/practice-areas/driving-offences/drug-driving) ban.',
+          'Minimum ban is normally six months (longer if earlier qualifying bans count).',
+          'Sworn evidence in almost every case, plus documents that show the consequences.',
+          'The same grounds cannot be reused within three years once they have already reduced or avoided a totting-up ban.',
+          'Offending after knowing the licence was at risk can weigh against the argument.',
+        ],
+      },
+    ],
+    process: [
+      'Guilty plea or conviction first. These arguments come at sentence, not as a not-guilty trial.',
+      'The court identifies which regime applies: obligatory ban, obligatory points, or totting-up.',
+      'Special reasons: prove the offence facts, then the court decides whether to withhold or shorten the mandatory penalty.',
+      'Exceptional hardship: prove exceptional consequences with sworn evidence. Ordinary hardship is shut out.',
+      'If the argument fails, the usual mandatory points or minimum ban follow.',
+      'If immediate custody is imposed with a ban, the ban is extended so it does not run down in prison — usually by one third of the custodial term from October 2026 for most standard determinate sentences. Suspended sentences do not attract the extension.',
+    ],
+    processHeading: 'What usually happens at the hearing',
+    actions: [
+      'Which penalty is actually in play — ban, points, or [totting-up](/practice-areas/driving-offences/totting-up).',
+      'For special reasons: distance driven, how it was driven, and whether any alternative was realistic.',
+      'For exceptional hardship: who else is affected, and whether other transport can cover the gap.',
+      'Documents ready for the hearing — employment, care responsibilities, medical needs of others where relevant.',
+      'Whether the same hardship grounds were used in the last three years.',
+      'Whether custody is also likely — that can stretch how long the ban lasts.',
+    ],
+    actionsHeading: 'What to have clear before the hearing',
+    faqs: [
+      {
+        q: 'Are special reasons and exceptional hardship the same thing?',
+        a: 'No. Special reasons go to the facts of the offence and can affect an obligatory ban or points. Exceptional hardship goes to the consequences of a [totting-up](/practice-areas/driving-offences/totting-up) ban only.',
+      },
+      {
+        q: 'Can I argue special reasons because I need my licence for work?',
+        a: 'No. Need for a licence is not a special reason. It may matter for exceptional hardship at totting-up, but it fails the special reasons test.',
+      },
+      {
+        q: 'If the court finds special reasons, do I keep my licence automatically?',
+        a: 'No. Finding special reasons only opens a discretion. For a ban the court may avoid or shorten it. For points it is usually all or none.',
+      },
+      {
+        q: 'What evidence does exceptional hardship usually need?',
+        a: 'Sworn evidence plus documents. Own job loss alone is not enough. The court looks at the effect on others and whether other transport can avoid the harm.',
+      },
+      {
+        q: 'If I get custody as well as a ban, how long am I off the road?',
+        a: 'The ban is extended so it does not run down in prison. From October 2026 that is usually one third of the custodial term for most standard determinate sentences. Suspended sentences do not attract the extension.',
+      },
+    ],
+    policeStation: undefined,
+    showInstructBlock: true,
+    asideArticles: [
+      ...DRIVING_ASIDE_ARTICLES,
+      {
+        href: '/insights/instructing-a-barrister-directly-for-crown-court-trial',
+        label: 'Instructing a barrister directly for Crown Court trial',
+      },
+    ],
+    related: ['driving-offences', 'drink-driving', 'totting-up'],
   },
 
   // ── VIOLENT CRIMES ───────────────────────────────────────────────────────

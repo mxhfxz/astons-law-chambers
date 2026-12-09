@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
-import { HeroUrgencyBanner } from '@/components/sections/HeroUrgencyBanner'
 import { HomeLeadForm } from '@/components/sections/HomeLeadForm'
 import type { Insight } from '@/lib/insights'
 import { formatInsightDate } from '@/lib/insights'
@@ -97,7 +96,6 @@ export async function InsightArticleView({
       />
       <LeadHeroCharmStack slides={getCharmSlidesForPath(`/insights/${insight.slug}`)}>
         <section className={`hero hero--image hero--lead hero--page${isPreviewCompact ? ' hero--compact-preview' : ''}`}>
-          <HeroUrgencyBanner />
           <div className="hero__panel hero__panel--content">
             <div className="hero__panel-inner">
               <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">
@@ -163,6 +161,20 @@ export async function InsightArticleView({
                     <PreviewLeadForm />
                   </div>
                 ),
+              )}
+
+              {insight.faqs && insight.faqs.length > 0 && (
+                <section className="mt-12">
+                  <h2 className="text-3xl md:text-4xl font-semibold tracking-tight2">Common questions</h2>
+                  <dl className="mt-6 space-y-4">
+                    {insight.faqs.map((f) => (
+                      <div key={f.question} className="border-t border-grey-300 pt-4">
+                        <dt className="font-semibold tracking-tightish">{f.question}</dt>
+                        <dd className="mt-2 text-navy-700 leading-relaxed">{f.answer}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
               )}
 
               <p className="mt-12 text-sm text-grey-600 leading-relaxed border-t border-grey-300 pt-6">

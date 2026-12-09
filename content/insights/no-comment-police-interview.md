@@ -1,12 +1,13 @@
 ---
 title: What "no comment" means in a police interview
-metaTitle: What Does "No Comment" Mean in a Police Interview?
-metaDescription: What "no comment" means in a police interview, when staying silent protects your defence and when it harms it, and why the right approach depends on the allegation.
+metaTitle: What does “no comment” mean in a police interview?
+metaDescription: How the right to silence works in England and Wales interviews — when “no comment” protects the defence, when it can harm it, and the prepared-statement option.
 description: What "no comment" actually means in a police interview, when silence is the right strategy and when it works against you, and the third option of a prepared statement.
 author: Ghulam Humayun
 datePublished: '2026-06-26'
 dateModified: '2026-06-26'
 draft: false
+schemaProfile: hand
 asideCta:
   headline: "Have you been invited to a police station interview? Or are you being held currently?"
   emphasis: true

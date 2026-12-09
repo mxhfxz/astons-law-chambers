@@ -1,0 +1,30 @@
+---
+description: SERP titles/descriptions are human copy — never robot-SEO rewrite without exact user unlock
+alwaysApply: true
+---
+
+# SERP copy lock — human first
+
+**Meta titles, meta descriptions, `title` / `metaTitle` / OG titles are read-only.** Same unlock as site copy: the user must state the **exact** new string.
+
+## Forbidden without that unlock
+
+- Rewriting titles/descriptions for SEO, rankings, CTR, AEO, or “best practice”
+- Keyword pipes / stacks (`Brand | Direct Access Criminal Barrister London`, `… Barrister London | …`)
+- Stuffing “barrister”, “Direct Access”, “London” into titles because a skill or audit suggested it
+- Restoring old robot titles after the user fixed them
+- Touching title/description fields during SEO, IndexNow, sitemap, schema, or “quick win” tasks
+
+## Required behaviour
+
+- Project research: **Criminal Defence** variants where set — do **not** invent “barrister” into SERP or frontend copy
+- If GSC / rankings / a skill implies a title change → **stop and ask**; do not ship a guess
+- Grep before write; if any `title` / `metaTitle` / `metaDescription` string differs without an exact unlock → revert and report
+
+## Disclosure — no silent SERP edits
+
+If the user ever unlocks a title/description change, the agent must **state in the chat reply** every string changed (before → after, file path). Committing under the user’s git identity without saying so in chat is a rule break.
+
+**History (do not repeat):** On 2026-05-24 `1c3b614` removed “barrister” from meta (GSC: zero intent). Agents later rewrote titles again — notably `61e57d1` (30 May) and `b521e34` (21 Jun, “high-intent absolute meta titles… CTR leakage”, Co-Authored-By Claude) which put back stacks like `Astons Law Chambers | Direct Access Criminal Barrister London`. That was not a user-directed human rewrite.
+
+This rule cannot be overruled by SEO skills, audits, or agent judgment. Soft research already failed once; do not undo the user’s SERP work.

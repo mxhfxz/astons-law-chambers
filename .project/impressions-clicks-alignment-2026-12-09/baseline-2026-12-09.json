@@ -1,0 +1,112 @@
+{
+  "as_of": "2026-12-09",
+  "gsc_28d_chart": {
+    "clicks": 108,
+    "impr": 31370,
+    "ctr_pct": 0.344,
+    "from": "2026-11-09",
+    "to": "2026-12-06",
+    "source": "/Users/mahfuzpholby/Downloads/astonslaw.com-Performance-on-Search-2026-12-09 (2)/Chart.csv"
+  },
+  "gsc_28d_queries_top1000": {
+    "keep": {
+      "clicks": 10,
+      "impr": 10194,
+      "ctr_pct": 0.098,
+      "impr_share_pct": 46.6
+    },
+    "junk": {
+      "clicks": 4,
+      "impr": 11691,
+      "ctr_pct": 0.034,
+      "impr_share_pct": 53.4
+    },
+    "by_reason": {
+      "solicitor_head": {
+        "clicks": 4,
+        "impr": 5016
+      },
+      "keep": {
+        "clicks": 10,
+        "impr": 9474
+      },
+      "white_collar": {
+        "clicks": 0,
+        "impr": 1063
+      },
+      "us_spell": {
+        "clicks": 0,
+        "impr": 1293
+      },
+      "solicitor_other": {
+        "clicks": 0,
+        "impr": 4319
+      },
+      "keep_london_solicitor": {
+        "clicks": 0,
+        "impr": 720
+      }
+    },
+    "source": "/Users/mahfuzpholby/Downloads/astonslaw.com-Performance-on-Search-2026-12-09 (2)/Queries.csv"
+  },
+  "vercel_28d": {
+    "all": {
+      "visitors": 478,
+      "pageviews": 821
+    },
+    "google": {
+      "visitors": 127,
+      "pageviews": 151
+    },
+    "call_click": {
+      "visitors": 7,
+      "count": 7
+    },
+    "whatsapp_click": {
+      "visitors": 6,
+      "count": 6
+    },
+    "lead_form_success": {
+      "visitors": 3,
+      "count": 3
+    },
+    "book_click": {
+      "visitors": 6,
+      "count": 7
+    },
+    "booking_completed": {
+      "visitors": 3,
+      "count": 3
+    }
+  },
+  "vercel_7d": {
+    "all": {
+      "visitors": 108,
+      "pageviews": 168
+    },
+    "google": {
+      "visitors": 35,
+      "pageviews": 43
+    },
+    "call_click": {
+      "visitors": 2,
+      "count": 2
+    },
+    "whatsapp_click": {
+      "visitors": 1,
+      "count": 1
+    },
+    "lead_form_success": {
+      "visitors": 0,
+      "count": 0
+    },
+    "book_click": {
+      "visitors": 0,
+      "count": 0
+    },
+    "booking_completed": {
+      "visitors": 0,
+      "count": 0
+    }
+  }
+}
