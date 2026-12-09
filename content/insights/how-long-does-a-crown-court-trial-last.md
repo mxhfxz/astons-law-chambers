@@ -1,10 +1,11 @@
 ---
 title: How long does a Crown Court trial last?
-metaTitle: How Long Does a Crown Court Trial Last?
-metaDescription: How long a Crown Court trial lasts, how long defendants wait for a trial date, and what changes the timetable in England and Wales.
+metaTitle: How long does a Crown Court trial last?
+metaDescription: Typical jury-trial court hours and waiting times in England and Wales — what the figures mean for a case, and what usually changes the timetable.
 description: A typical Crown Court jury trial takes about 11 hours of court time in total. The typical wait for the first main hearing is about 50 weeks.
 datePublished: '2026-12-06'
 dateModified: '2026-12-06'
+schemaProfile: hand
 asideCta:
   eyebrow: Crown Court case
   headline: Send your charge sheet and court dates. Astons Law Chambers will explain where your case sits on the timetable.

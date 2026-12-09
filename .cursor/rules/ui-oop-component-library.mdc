@@ -1,0 +1,48 @@
+---
+description: FLAT LAW — reuse only ui-model components; never invent UI without unlock
+alwaysApply: true
+---
+
+# OOP UI — Design system first
+
+**Every UI action starts at `/styleguide` + `lib/styleguide-spec.ts`.** That is the only SoT.
+
+- **Product site:** OOP only. Compose documented recipes. Never invent.
+- **`/styleguide` page itself:** may break OOP (docs chrome, tabs, serif titles). Do not copy docs-only patterns into product pages.
+
+## Before any product UI / layout / CSS / markup change
+
+1. Open **`/styleguide`** + **`lib/styleguide-spec.ts`**. If you know the file: use **Path → recipe** (`pathToRecipes` / `#path-index`). If you know the recipe: use **Related** + **Open first** (`recipeGraph`).
+2. Follow Code-tab / openFirst paths. Use **exact** class strings from the spec.
+3. Compose only listed Components / Patterns / Chrome.
+4. If missing → **stop and flag**. Unlock → update `lib/styleguide-spec.ts` + `/styleguide` **before or with** product code.
+5. Tandem diffs only. No drive-by refactor. Cleanup migrates **to** the styleguide only. Cleanup backlog items stay until unlocked.
+
+## Forbidden without explicit user unlock
+
+- New components, section templates, or visual systems
+- Parallel card skins (different radius/shadow/border/padding)
+- New button colours / icon-in-button variants (except documented sticky/FAB)
+- New hero structures (overlays, badges, stat strips, extra columns)
+- Re-implementing Card/Button with one-off CSS instead of composing them
+
+## Allowed
+
+- Inherit a class and override **only** hooks documented in that class file
+- Relocate existing copy (strings stay identical — copy is read-only)
+- Scoped layout rules in `preview-styles.css` for **documented** hooks only
+- Grep `preview-tailwind.css` before any utility; no JIT
+
+## Tandem change only — no drive-by refactor (FLAT LAW)
+
+Every edit **adds or adjusts the minimum** needed for the request. It sits **alongside** what already exists.
+
+- Do **not** rewrite surrounding markup, CSS, helpers, or file structure to “make room” for a new request
+- Do **not** unify, modernise, rename, extract, or reorganise unrelated code while shipping a feature
+- Do **not** replace a working pattern with a different approach when the library already has one — extend the existing recipe
+- Do **not** change MEASURE values or delete alternate recipes “to clean up” without an explicit unlock
+- Scope = the files/lines the request touches. Leave neighbours alone unless the user explicitly asks for a cleanup
+
+## After an approved new component
+
+Write `ClassName.md` + add it to `STYLEGUIDE.md` and `_index.md` **before** shipping code.

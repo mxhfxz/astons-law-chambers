@@ -13,7 +13,7 @@
                   Call Now
                 </a>
                 <a href="https://cal.com/astonslaw/callback?overlayCalendar=true" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' aria-label="Book a consultation with Astons Law Chambers" data-track="book_click" data-track-location="practice_area_top" class="btn btn-lg btn-primary btn-full hero-cta-book">
-                  Book a Free Consultation
+                  Book a Free Initial Call
                 </a>
                 <p class="hero-cta-book-text text-base text-navy-700 leading-relaxed">
                   Or <a href="https://cal.com/astonslaw/callback?overlayCalendar=true" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' aria-label="Book a consultation with Astons Law Chambers" data-track="book_click" data-track-location="practice_area_top_book_inline" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">book a free consultation</a> for a time that suits you.
@@ -55,6 +55,9 @@
               <!-- S1a: Context callout (injected only when the page has context) -->
               <!-- data-bind="context-callout" -->
 
+              <!-- Optional topic sections (same Body recipe as S4/S5). -->
+              <!-- data-bind="detail-sections" -->
+
               <!-- S1b: Sub-offence grid (injected only for parents with sub-pages) -->
               <!-- data-bind="subpages" -->
 
@@ -76,6 +79,11 @@
                 <div class="mt-6 space-y-4 text-navy-700 leading-relaxed max-w-3xl" data-bind="actions-body"></div>
               </section>
 
+              <!-- Why Astons Law Chambers / instruct — after educational stack,
+                   before CTA/FAQ (CRO unlock 2026-12-08). Injected only when
+                   showInstructBlock. -->
+              <!-- data-bind="instruct-block" -->
+
               <!-- Get-in-touch banner — injected here (between the defence
                    section and the FAQ) ONLY when the page has a context callout,
                    so the two grey boxes are not adjacent at the top. -->
@@ -91,16 +99,8 @@
                    No client-reviews section until Astons has 20+ verified reviews
                    (CLAUDE.md). Rebuild this section then. -->
 
-              <!-- S9: Direct Access (all PA pages) -->
-              <div class="pt-4 border-t border-grey-300">
-                <p class="text-navy-700 leading-relaxed">
-                  Astons Law Chambers is authorised under the Bar Standards Board's Public Access scheme to accept instructions directly from members of the public. The practice is also <a href="/authorised-to-conduct-litigation" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">authorised to conduct litigation</a>, so the case can be run end-to-end without a separate solicitor. Suitability is assessed during the first call; where a solicitor is needed, Astons Law Chambers will say so and refer where useful.
-                </p>
-                <p class="mt-3 text-navy-700 leading-relaxed">
-                  For matters that qualify for public funding, see <a href="/legal-aid" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">how legal aid works at Astons Law Chambers</a> &mdash; eligible cases are referred to a partner solicitor firm at no cost.
-                </p>
-                <a href="/direct-access" class="mt-3 inline-block text-base font-medium text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Learn more about Direct Access &rarr;</a>
-              </div>
+              <!-- S9: Direct Access footer — omitted when folded into instruct-block. -->
+              <!-- data-bind="direct-access-footer" -->
 
             </div>
 

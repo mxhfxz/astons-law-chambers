@@ -23,6 +23,10 @@ export interface PracticeArea {
    *  case citations (feedback_legal_specificity). 🚩 Ghulam sign-off pending. */
   definition: string
   situation: string
+  /** Optional support line under the H1 (Hero.copy / fluid-lead). When set,
+   *  rendered in the pa-detail hero-lead slot. Plain text — links stay in the
+   *  Violent Crimes hardcoded lead unless this field is used instead. */
+  heroLead?: string
   /** Legacy bullet fields. Retained for backward compatibility while pages are
    *  migrated to prose (Option B, 2026-06-06). Rendered only when the matching
    *  `*Prose` field is absent. */
@@ -39,6 +43,26 @@ export interface PracticeArea {
   processProse?: string[]
   actionsHeading?: string
   actionsProse?: string[]
+  /** Optional mid-page topic sections (same Body section recipe as process/
+   *  actions). Use when a page needs more than two H2 chunks for UX flow —
+   *  e.g. two distinct legal arguments. Rendered after the context callout.
+   *  Unlock 2026-12-08: length is fine when each section has one job. */
+  detailSections?: {
+    heading: string
+    paragraphs: string[]
+    bullets?: string[]
+  }[]
+  /**
+   * Optional aside "Related" article/guide links (insights, guides, product
+   * pages). Rendered as a separate card under Related areas. Unlock 2026-12-08.
+   */
+  asideArticles?: { href: string; label: string }[]
+  /**
+   * When true, inject the “Why Astons Law Chambers” instruct section after
+   * actions and before Get in touch / FAQ, and fold the long Direct Access
+   * footer into it. Unlock 2026-12-08 (driving CRO).
+   */
+  showInstructBlock?: boolean
   faqs: PracticeAreaFaq[]
   context?: { eyebrow: string; title: string; body: string }
   policeStation?: { title: string }
@@ -238,7 +262,14 @@ export const practiceAreas: PracticeArea[] = [
       body: 'After a short conversation you receive a client-care letter setting out the scope and the fee.',
     },
     policeStation: { title: 'Held for drink driving or failure to provide — call before the interview.' },
-    related: ['criminal-defence', 'drug-offences', 'drink-driving', 'drug-driving', 'totting-up'],
+    related: [
+      'criminal-defence',
+      'drug-offences',
+      'drink-driving',
+      'drug-driving',
+      'totting-up',
+      'exceptional-hardship-special-reasons',
+    ],
   },
   {
     slug: 'drug-offences',

@@ -1,0 +1,98 @@
+---
+description: H1 / hero lead / info-with-subtle-trust IA — never override unless user says so
+alwaysApply: true
+---
+
+# Page IA — H1, hero lead, information with subtle trust
+
+**Set 2026-12-08. Non-negotiable. Agents must not override, “improve,” or re-interpret this unless the user explicitly says so in the session.**
+
+This rule binds every product page that has an H1 and a hero support line (practice areas, subs, guides, insights heroes, HTML section pages). It sits alongside copy-lock, SERP-lock, schema-lock, OOP UI, and research-currency — it does not cancel them.
+
+---
+
+## H1
+
+The H1 **is what the page is**. Name the offence, argument, or topic. Do not use the H1 for slogans, CTAs, or firm branding.
+
+---
+
+## Hero sub (lead under the H1)
+
+**Always fewer than 3 sentences.** Prefer **1**. Use **2** only when absolutely necessary. Never 3 or more.
+
+The hero sub must do **both** of these, briefly, as **one coherent thought** (prefer a single sentence that already does both):
+
+1. **Anchor** — enough plain information that the visitor knows they are on the right page.
+2. **Astons** — how Astons Law Chambers can help with **this** type of matter (e.g. suitable Direct Access / instruction — BSB-safe, no solicitor false claim).
+
+**Woven, not bolted.** “Must do both” does **not** mean append a firm/CTA sentence onto an unrelated law definition. See `no-lazy-page-formulae` — bolting and invented page recipes are forbidden.
+
+Do **not**:
+
+- Turn the lead into a mini-article or a second definition section
+- Stack fear, urgency theatre, or “call before you lose X”
+- Omit the Astons help in favour of “pure education only” theories
+- Satisfy the Astons job by paste-formula second sentences
+- Repeat the same fork/definition again in the next body paragraph (GOV.UK: do not repeat the summary)
+
+Exact wording still requires copy unlock (user states the string, or approves a proposed string). This rule fixes **shape and jobs**, not a licence to invent copy or lazy formulae.
+
+
+---
+
+## Goal of every page
+
+Give **information** first. The page must also, **subtly**, convince the visitor that Astons Law Chambers is a firm worth trusting.
+
+**Subtle means:**
+
+- Showcase real knowledge (accurate, current, specific — see research-currency)
+- Occasional CTA only: a button group already in the hero/chrome, **or** a short text line under an important block, **or** the documented mid-page instruct / micro-CTA when unlocked
+- Trust through competence and clarity — not testimonials walls, ratings, scare cards, or sales essays
+
+**Not subtle / forbidden without explicit unlock:**
+
+- Alarmist callout cards that don’t convert (“wrong argument, wasted hearing” class)
+- Generic “Get in touch / legal support today” brochure blocks with no page context
+- Repeating the same educational point in hero + What is + situation + FAQ
+- Mixing a long legal lecture and a long sales pitch in the same paragraph
+
+---
+
+## Information vs conversion (working split)
+
+| Zone | Job |
+|---|---|
+| H1 | What the page is |
+| Hero sub | Anchor + how Astons helps (&lt; 3 sentences) |
+| Hero / header / FinalStrip buttons | Primary conversion chrome |
+| Body sections | Teach — one job per H2; depth that removes real uncertainty |
+| Occasional inline CTA | Short, contextual, after the user has enough info |
+| Why Astons / instruct (when used) | Named trust + Direct Access / litigation — not a re-teach of the offence |
+
+Body copy stays educational. Firm trust in the body comes from **accuracy and structure**, plus sparse CTAs — not from stuffing “instruct us” into every section.
+
+---
+
+## Research — no shortcuts
+
+Before writing or rewriting any practice / insight / guide body:
+
+1. Leave no stone unturned: Sentencing Council (last updated), legislation.gov.uk (in force / commencement), CPS, GOV.UK — and any 2026 Act commencement that affects the claim.
+2. Do not stop at “effective from” when a later amendment exists.
+3. Do not invent law, procedure, or operational claims. Flag 🚩 items before shipping.
+4. Do not substitute training-data guesses, NN/g-only rituals, or recycled AI urgency for primary sources.
+5. Write findings down (e.g. `.project/…/findings.md`) before proposing copy when the topic is contested or newly amended.
+
+**Laziness and imagination are rule breaks.** If research is incomplete, stop and say what is missing — do not ship filler.
+
+---
+
+## Unlock
+
+- **This IA rule:** only the user saying it is overridden or amended for a named exception.
+- **Exact strings:** still require copy unlock (unchanged hard rule).
+- **SERP / schema / new UI:** still their own unlocks.
+
+If a prior chat plan conflicts with this document (e.g. “no Astons line in the hero”), **this document wins** unless the user explicitly prefers the other plan in-session.

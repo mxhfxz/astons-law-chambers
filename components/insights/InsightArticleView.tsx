@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
-import { HeroUrgencyBanner } from '@/components/sections/HeroUrgencyBanner'
 import { HomeLeadForm } from '@/components/sections/HomeLeadForm'
 import type { Insight } from '@/lib/insights'
 import { formatInsightDate } from '@/lib/insights'
@@ -97,7 +96,6 @@ export async function InsightArticleView({
       />
       <LeadHeroCharmStack slides={getCharmSlidesForPath(`/insights/${insight.slug}`)}>
         <section className={`hero hero--image hero--lead hero--page${isPreviewCompact ? ' hero--compact-preview' : ''}`}>
-          <HeroUrgencyBanner />
           <div className="hero__panel hero__panel--content">
             <div className="hero__panel-inner">
               <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
-import { HeroUrgencyBanner } from '@/components/sections/HeroUrgencyBanner'
 import { insights, formatInsightDate } from '@/lib/insights'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
 import { insightsHubJsonLd } from '@/lib/render-insight'
@@ -23,7 +22,6 @@ export default function InsightsPage() {
       />
       <LeadHeroCharmStack slides={getCharmSlidesForPath('/insights')}>
         <section className="hero hero--image hero--lead hero--page">
-          <HeroUrgencyBanner />
           <div className="hero__panel hero__panel--content">
             <div className="hero__panel-inner">
               <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">

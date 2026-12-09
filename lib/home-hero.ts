@@ -8,7 +8,7 @@ export const homeHero = {
   /** Mobile ≤1023 — urgency banner (tel: link). */
   leadSupportMobile:
     'Press to call for Emergency or Police Station Representation',
-  bookingLabel: 'Book a Consultation',
+  bookingLabel: 'Book a Free Initial Call',
   bookingAriaLabel: 'Book a consultation with Astons Law Chambers',
   bookingHref: 'https://cal.com/astonslaw/callback?overlayCalendar=true',
   messageLabel: 'Send a Message',

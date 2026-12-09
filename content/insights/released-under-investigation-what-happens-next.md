@@ -1,12 +1,13 @@
 ---
 title: "Released Under Investigation: What Happens Next?"
-metaTitle: "Released Under Investigation (RUI): What Happens Next? | Astons Law Chambers"
-metaDescription: "Released under investigation and unsure what it means? A clear guide to RUI in UK law: how long it lasts, what the police are doing, what you should do, and when you can be re-arrested."
+metaTitle: Released under investigation — what happens next?
+metaDescription: What RUI means in England and Wales, how it differs from pre-charge bail, how long it can last, and when the police can re-arrest.
 description: "Released under investigation and unsure what it means? A clear guide to RUI in UK law: how long it lasts, what the police are doing, what you should do, and when you can be re-arrested."
 author: Ghulam Humayun
 datePublished: '2026-07-16'
 dateModified: '2026-07-16'
 draft: false
+schemaProfile: hand
 related:
   - href: /insights/no-comment-police-interview
     label: What "no comment" means in a police interview

@@ -38,6 +38,10 @@ const SITE = {
   fees: { href: '/fees', title: 'Fees and legal aid' },
   legalAid: { href: '/legal-aid', title: 'Legal Aid for Criminal Cases' },
   directAccess: { href: '/direct-access', title: 'Direct Access' },
+  privateCriminalDefence: {
+    href: '/private-criminal-defence',
+    title: 'Private Criminal Defence',
+  },
   authorised: {
     href: '/authorised-to-conduct-litigation',
     title: 'Authorised to Conduct Litigation',
@@ -216,9 +220,13 @@ export function getCharmSlidesForPath(pathname: string): CharmSlide[] {
     return withCroFill([SITE.fees, SITE.legalAid, SITE.directAccess, homeCharmSlides[0]], path)
   }
 
-  if (path === '/direct-access' || path === '/authorised-to-conduct-litigation') {
+  if (
+    path === '/direct-access' ||
+    path === '/private-criminal-defence' ||
+    path === '/authorised-to-conduct-litigation'
+  ) {
     return withCroFill(
-      [SITE.directAccess, SITE.authorised, SITE.fees, homeCharmSlides[0]],
+      [SITE.privateCriminalDefence, SITE.directAccess, SITE.authorised, SITE.fees],
       path
     )
   }

@@ -9,6 +9,31 @@ function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
+/** Strip `[label](href)` markers to plain label text (FAQ schema / plain compare). */
+function plainFromRich(s: string): string {
+  return s.replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]+)\)/g, '$1')
+}
+
+/**
+ * Escape plain text, then turn `[label](/path)` or `[label](https://…)` into
+ * Body-recipe links. Used so PA copy can carry internal links without raw HTML.
+ */
+function rich(s: string): string {
+  const re = /\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]+)\)/g
+  let out = ''
+  let i = 0
+  for (const m of s.matchAll(re)) {
+    const idx = m.index ?? 0
+    out += esc(s.slice(i, idx))
+    const href = m[2]
+    const external = href.startsWith('http')
+    out += `<a href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ''} class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">${esc(m[1])}</a>`
+    i = idx + m[0].length
+  }
+  out += esc(s.slice(i))
+  return out
+}
+
 /** Resolve a slug to its href, checking sub-pages first then top-level PAs. */
 function resolveAreaHref(slug: string): string {
   const sub = getSubAreaBySlug(slug)
@@ -34,8 +59,72 @@ function contextCalloutHtml(area: PracticeArea): string {
   return `<div class="bg-offwhite border border-grey-300 rounded p-6 md:p-8">
           <p class="text-xs font-semibold tracking-[0.12em] uppercase text-emergency-600">${esc(eyebrow)}</p>
           <p class="mt-2 text-lg font-semibold tracking-tightish text-navy-950">${esc(title)}</p>
-          <p class="mt-2 text-navy-700 leading-relaxed">${esc(body)}</p>
+          <p class="mt-2 text-navy-700 leading-relaxed">${rich(body)}</p>
         </div>`
+}
+
+/** Optional topic sections — same Body section recipe as process/actions.
+ *  Each section is one job (NN/g chunking; CXL: each block removes uncertainty). */
+function detailSectionsHtml(area: PracticeArea): string {
+  if (!area.detailSections?.length) return ''
+  return area.detailSections
+    .map((section) => {
+      const paras = section.paragraphs
+        .map((p) => `<p class="text-navy-700 leading-relaxed max-w-3xl">${rich(p)}</p>`)
+        .join('')
+      const bullets = section.bullets?.length
+        ? `<ul class="space-y-2">${section.bullets
+            .map(
+              (s) =>
+                `<li class="pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-grey-300 text-navy-700 leading-relaxed">${rich(s)}</li>`,
+            )
+            .join('')}</ul>`
+        : ''
+      return `<section>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight2">${esc(section.heading)}</h2>
+                <div class="mt-6 space-y-4">${paras}${bullets}</div>
+              </section>`
+    })
+    .join('\n')
+}
+
+const BSB_REGISTER_HREF =
+  'https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html'
+
+/**
+ * Mid-page “Why Astons Law Chambers” / instruct block — Body section recipe.
+ * Copy stitched from existing approved home / about / DA footer strings
+ * (unlock 2026-12-08). Placed after actions, before Get in touch / FAQ.
+ */
+function instructBlockHtml(): string {
+  return `<section>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight2">Why Astons Law Chambers</h2>
+                <div class="mt-6 space-y-4 text-navy-700 leading-relaxed max-w-3xl">
+                  <p>Astons Law Chambers is the barrister's practice of <a href="/about" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Ghulam Humayun</a>, a defence professional with nearly 20 years of experience handling criminal cases including violent offences, drug charges, fraud and more.</p>
+                  <p>Barristers are usually instructed through a solicitor, however Astons Law Chambers may also be instructed directly from members of the public under the <a href="/direct-access" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Direct Access</a> scheme, meaning a client may instruct without first engaging a solicitor. On a suitable case the practice can conduct the litigation as well as the advocacy under its <a href="/authorised-to-conduct-litigation" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">litigation authorisation</a>.</p>
+                  <p>Astons Law Chambers is regulated by the Bar Standards Board. Ghulam Humayun&rsquo;s practising authorisations &mdash; Public Access, conduct of litigation, and Youth Courts &mdash; appear on the Barristers&rsquo; Register.</p>
+                  <p>Where legal aid applies, the case is referred to a partner solicitor firm. See <a href="/legal-aid" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">how legal aid works</a> for more information. Suitability for Direct Access is assessed during the first call.</p>
+                  <ul class="space-y-2 text-sm">
+                    <li><a href="${BSB_REGISTER_HREF}" target="_blank" rel="noopener" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">BSB Barristers&rsquo; Register entry &rarr;</a></li>
+                    <li><a href="/about" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">About &rarr;</a></li>
+                    <li><a href="/private-criminal-defence" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Private Criminal Defence &rarr;</a></li>
+                    <li><a href="/direct-access" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Learn more about Direct Access &rarr;</a></li>
+                  </ul>
+                </div>
+              </section>`
+}
+
+/** Default Direct Access footer (all PA pages). */
+function directAccessFooterHtml(): string {
+  return `<div class="pt-4 border-t border-grey-300">
+                <p class="text-navy-700 leading-relaxed">
+                  Astons Law Chambers is authorised under the Bar Standards Board's Public Access scheme to accept instructions directly from members of the public. The practice is also <a href="/authorised-to-conduct-litigation" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">authorised to conduct litigation</a>, so the case can be run end-to-end without a separate solicitor. Suitability is assessed during the first call; where a solicitor is needed, Astons Law Chambers will say so and refer where useful.
+                </p>
+                <p class="mt-3 text-navy-700 leading-relaxed">
+                  For matters that qualify for public funding, see <a href="/legal-aid" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">how legal aid works at Astons Law Chambers</a> &mdash; eligible cases are referred to a partner solicitor firm at no cost.
+                </p>
+                <a href="/direct-access" class="mt-3 inline-block text-base font-medium text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Learn more about Direct Access &rarr;</a>
+              </div>`
 }
 
 /** Card for a sub-practice-area. Same markup as cardHtml but the href points
@@ -72,7 +161,11 @@ function subPageGridHtml(parentSlug: string): string {
 /** Slugs with no realistic "calling from a police station" scenario — these get
  *  no red box and no Guides card (user, 2026-06-09). Inquests = families, not
  *  arrest; Totting-up = penalty points / court. */
-const NO_STATION_SCENARIO = new Set(['inquests', 'totting-up'])
+const NO_STATION_SCENARIO = new Set([
+  'inquests',
+  'totting-up',
+  'exceptional-hardship-special-reasons',
+])
 
 /** Aside block 1 — the top CTA card. Custody-scenario pages get the RED police
  *  box (single Call button, the only side-panel CTA carrying an icon). All other
@@ -156,6 +249,24 @@ function asideGuidesHtml(slug: string): string {
           <ul class="mt-3 space-y-2 text-sm">
             <li><a href="/guides/first-24-hours-after-arrest" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">First 24 hours after an arrest →</a></li>
             <li><a href="/guides/do-i-need-a-lawyer-at-a-voluntary-police-interview" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Do I need a lawyer at a voluntary interview? →</a></li>
+          </ul>
+        </div>`
+}
+
+/** Aside block 4 — Related articles (insights / product pages). Per-area
+ *  `asideArticles` only; empty when unset. Unlock 2026-12-08. */
+function asideArticlesHtml(area: PracticeArea): string {
+  if (!area.asideArticles?.length) return ''
+  const items = area.asideArticles
+    .map(
+      (a) =>
+        `<li><a href="${esc(a.href)}" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">${esc(a.label)} &rarr;</a></li>`,
+    )
+    .join('')
+  return `<div class="bg-offwhite border border-grey-300 rounded p-6">
+          <p class="text-xs font-semibold tracking-[0.12em] uppercase text-grey-600">Related</p>
+          <ul class="mt-3 space-y-2 text-sm">${items}
+            <li><a href="/insights" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">All articles &rarr;</a></li>
           </ul>
         </div>`
 }
@@ -269,11 +380,14 @@ function getInTouchBannerHtml(): string {
               </div>`
 }
 
-/** Optional hero support line under H1 (Hero.copy). All Violent Crimes pages
- *  (parent + subs) — user unlock 2026-12-05. 🚩 24/7 + legal aid claim. */
-function heroLeadHtml(slug: string, parentSlug?: string): string {
+/** Optional hero support line under H1 (Hero.copy). Per-area `heroLead` wins;
+ *  else Violent Crimes parent + subs — user unlock 2026-12-05. 🚩 24/7 + legal aid. */
+function heroLeadHtml(area: PracticeArea, parentSlug?: string): string {
+  if (area.heroLead) {
+    return `<p class="mt-6 fluid-lead text-navy-700 max-w-prose">${rich(area.heroLead)}</p>`
+  }
   const isViolentCrimes =
-    slug === 'violent-crimes' || parentSlug === 'violent-crimes'
+    area.slug === 'violent-crimes' || parentSlug === 'violent-crimes'
   if (!isViolentCrimes) return ''
   return `<p class="mt-6 fluid-lead text-navy-700 max-w-prose">Emergency defence and 24/7 police station representation available. <a href="/legal-aid" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Legal Aid</a> can be arranged*, call <a href="tel:+447922247999" aria-label="Call Astons Law Chambers on 07922 247 999" data-track="call_click" data-track-location="practice_area_hero_lead" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">07922 247 999</a> to discuss your case</p>`
 }
@@ -295,27 +409,40 @@ function buildDetailHtml(
 
   setVal('title', area.title)
   setVal('kicker', area.kicker)
-  setVal('definition', area.definition)
-  setVal('situation', area.situation)
+  // Definition / situation may carry [label](/path) internal links.
+  html = html.replace(
+    /(data-bind="definition"\s*>)\s*—\s*(<)/g,
+    `$1${rich(area.definition)}$2`,
+  )
+  html = html.replace(
+    /(data-bind="situation"\s*>)\s*—\s*(<)/g,
+    `$1${rich(area.situation)}$2`,
+  )
 
-  // Hero lead under H1 — Violent Crimes parent + all subs (user 2026-12-05).
+  // Hero lead under H1 — per-area heroLead, else Violent Crimes family (2026-12-05).
   html = html.replace(
     '<!-- data-bind="hero-lead" -->',
-    heroLeadHtml(area.slug, parentInfo?.slug),
+    heroLeadHtml(area, parentInfo?.slug),
   )
 
   // Consequence callout: conditional — collapses to '' when the area has no
   // context, so context-less pages show nothing rather than literal "—" binds.
   html = html.replace('<!-- data-bind="context-callout" -->', contextCalloutHtml(area))
 
+  // Optional mid-page topic sections — same Body section markup as S4/S5.
+  html = html.replace(
+    '<!-- data-bind="detail-sections" -->',
+    detailSectionsHtml(area),
+  )
+
   // S4 — "how a case proceeds". Prose when `processProse` is set (Option B,
   // 2026-06-06); otherwise the legacy numbered list, so un-migrated pages still
   // render during the page-by-page rewrite.
   setVal('process-heading', area.processHeading ?? 'How a case proceeds')
   const processBody = area.processProse
-    ? area.processProse.map((p) => `<p>${esc(p)}</p>`).join('')
+    ? area.processProse.map((p) => `<p>${rich(p)}</p>`).join('')
     : `<ol class="space-y-3 list-decimal pl-5">${area.process
-        .map((s) => `<li>${esc(s)}</li>`)
+        .map((s) => `<li>${rich(s)}</li>`)
         .join('')}</ol>`
   html = html.replace('data-bind="process-body"></div>', `data-bind="process-body">${processBody}</div>`)
 
@@ -323,14 +450,20 @@ function buildDetailHtml(
   // the legacy bullet list.
   setVal('actions-heading', area.actionsHeading ?? 'How the defence is built')
   const actionsBody = area.actionsProse
-    ? area.actionsProse.map((p) => `<p>${esc(p)}</p>`).join('')
+    ? area.actionsProse.map((p) => `<p>${rich(p)}</p>`).join('')
     : `<ul class="space-y-2">${area.actions
         .map(
           (s) =>
-            `<li class="pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-grey-300">${esc(s)}</li>`,
+            `<li class="pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-grey-300">${rich(s)}</li>`,
         )
         .join('')}</ul>`
   html = html.replace('data-bind="actions-body"></div>', `data-bind="actions-body">${actionsBody}</div>`)
+
+  // Who We Are / instruct — after actions, before Get in touch / FAQ (2026-12-08).
+  html = html.replace(
+    '<!-- data-bind="instruct-block" -->',
+    area.showInstructBlock ? instructBlockHtml() : '',
+  )
 
   // FAQ items — no chevron (not collapsible), user 2026-06-09.
   const faqs = area.faqs
@@ -338,7 +471,7 @@ function buildDetailHtml(
       (f) => `
         <div class="border-t border-grey-300 pt-4">
           <dt class="font-semibold tracking-tightish">${esc(f.q)}</dt>
-          <dd class="mt-2 text-navy-700 leading-relaxed">${esc(f.a)}</dd>
+          <dd class="mt-2 text-navy-700 leading-relaxed">${rich(f.a)}</dd>
         </div>`,
     )
     .join('')
@@ -355,13 +488,19 @@ function buildDetailHtml(
   html = html.replace('<!-- data-bind="cta-top" -->', area.context ? '' : banner)
   html = html.replace('<!-- data-bind="cta-above-faq" -->', area.context ? banner : '')
 
-  // Right sticky aside: CTA box (red police box on custody pages, else blue
-  // Astons box) + related areas + guides (conditional). Each block returns ''
-  // when it should not appear.
+  // Direct Access footer — folded into instruct block when that block is shown.
+  html = html.replace(
+    '<!-- data-bind="direct-access-footer" -->',
+    area.showInstructBlock ? '' : directAccessFooterHtml(),
+  )
+
+  // Right sticky aside: CTA box + related areas + guides + related articles.
+  // Each block returns '' when it should not appear.
   const aside = [
     asideCtaBoxHtml(area.slug),
     asideRelatedHtml(area, parentInfo),
     asideGuidesHtml(area.slug),
+    asideArticlesHtml(area),
   ]
     .filter(Boolean)
     .join('')
@@ -400,8 +539,8 @@ export function practiceAreaJsonLd(area: PracticeArea): string {
     '@type': 'FAQPage',
     mainEntity: area.faqs.map((f) => ({
       '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
+      name: plainFromRich(f.q),
+      acceptedAnswer: { '@type': 'Answer', text: plainFromRich(f.a) },
     })),
   }
   const crumbs = {
@@ -448,8 +587,8 @@ export function subPracticeAreaJsonLd(
     '@type': 'FAQPage',
     mainEntity: area.faqs.map((f) => ({
       '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
+      name: plainFromRich(f.q),
+      acceptedAnswer: { '@type': 'Answer', text: plainFromRich(f.a) },
     })),
   }
   const crumbs = {
@@ -491,9 +630,11 @@ function serviceTypeFor(slug: string): string {
     'inquests': "Inquest representation by a barrister, Coroner's Court, London",
     'fraud': 'Criminal defence barrister for fraud and financial crime, London',
     'sexual-offences': 'Criminal defence barrister for sexual offence allegations, London',
-    'drink-driving': 'Criminal defence barrister for drink driving charges, London',
-    'drug-driving': 'Criminal defence barrister for drug driving charges, London',
-    'totting-up': 'Criminal defence barrister for totting-up disqualification, London',
+    'drink-driving': 'Criminal defence for drink driving and failure to provide specimen charges',
+    'drug-driving': 'Criminal defence for drug driving under section 5A',
+    'totting-up': 'Criminal defence for speeding and totting-up bans',
+    'exceptional-hardship-special-reasons':
+      'Criminal defence for exceptional hardship and special reasons arguments',
     'abh': 'Criminal defence for ABH charges, London',
     'gbh': 'Criminal defence barrister for GBH charges, London',
     'knife-crime': 'Criminal defence barrister for knife and bladed article offences, London',

@@ -1,12 +1,13 @@
 ---
 title: What happens at a first hearing in the Magistrates' Court
-metaTitle: What Happens at a First Hearing in the Magistrates' Court?
-metaDescription: A step-by-step guide to your first appearance at the Magistrates' Court. Learn about plea entries, bail applications, and why early barrister advice is vital.
+metaTitle: What happens at a first hearing in the Magistrates’ Court?
+metaDescription: Plea, venue, and bail at the first Magistrates’ Court hearing in England and Wales — what is decided on the day, and why the period before it often matters more.
 description: What a first hearing in the Magistrates' Court involves, what is decided on the day, and why the period before it often matters more than the hearing itself.
 author: Ghulam Humayun
 datePublished: '2026-05-22'
 dateModified: '2026-05-22'
 draft: false
+schemaProfile: hand
 ---
 
 Almost every criminal case in England and Wales starts in the Magistrates' Court, whatever it is about and wherever it ends up. The first hearing is short, and a lot of what matters has usually been decided before anyone walks into the room.

@@ -1,8 +1,9 @@
 import { homeHero } from '@/lib/home-hero'
 
 /**
- * Sitewide red urgency strip — desktop + mobile copy from lib/home-hero.ts.
- * Mount as first child of every .hero--lead (HomeHero, HTML via WithCharmBar, insights).
+ * Legacy under-nav hero urgency strip (retired 2026-12-09).
+ * Sticky `#policeBanner` in `content/chrome/header.html` is the live red bar.
+ * Kept for styleguide / rollback only — do not remount on product heroes.
  */
 export function HeroUrgencyBanner() {
   return (

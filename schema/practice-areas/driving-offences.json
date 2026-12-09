@@ -87,16 +87,16 @@
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Totting-Up Disqualification and Exceptional Hardship",
-                    "description": "Exceptional-hardship arguments to avoid disqualification under the totting-up procedure."
+                    "name": "Speeding & Totting-Up Bans",
+                    "description": "Defence for speeding, penalty points, totting-up disqualification, and exceptional-hardship arguments."
                   }
                 },
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Special Reasons and Licence Reinstatement",
-                    "description": "Special-reasons arguments and licence reinstatement applications."
+                    "name": "Exceptional Hardship & Special Reasons",
+                    "description": "Exceptional-hardship arguments for totting-up bans, and special reasons to avoid obligatory disqualification or endorsement."
                   }
                 }
               ]
@@ -132,11 +132,10 @@
       "https://www.barstandardsboard.org.uk"
     ],
     "knowsAbout": [
-      "Drink Driving Defence",
-      "Drug Driving Defence",
-      "Totting-Up Disqualification",
-      "Exceptional Hardship",
-      "Special Reasons",
+      "Drink Driving & Failure to Provide",
+      "Drug Driving (Section 5A)",
+      "Speeding & Totting-Up Bans",
+      "Exceptional Hardship & Special Reasons",
       "Dangerous Driving Defence",
       "Licence Reinstatement"
     ]

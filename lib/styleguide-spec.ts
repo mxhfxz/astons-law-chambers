@@ -1106,9 +1106,9 @@ export const components: ComponentDoc[] = [
     status: 'Stable',
     modelFile: '.project/ui-model/Hero.md',
     summary:
-      'Homepage Hero: urgency banner + centred content on --color-bg-hero-lead (#F1F8FE). Desktop + mobile: no hero media image.',
+      'Homepage Hero: centred content on --color-bg-hero-lead (#F1F8FE). Desktop + mobile: no hero media image. Red strip = sticky #policeBanner only.',
     guidelines: [
-      'Full-width .hero-urgency-banner (emergency-500, height 4rem, type clamp≥1rem) on every .hero--lead — HeroUrgencyBanner / WithCharmBar inject; desktop leadSupportDesktop; mobile leadSupportMobile; tel: link. Home eyebrow h1 = 0.8rem; brand .fluid-h1 mobile max 2rem, desktop clamp(…, 3rem).',
+      'Under-nav .hero-urgency-banner retired 2026-12-09 — sticky #policeBanner in site header is the only red emergency strip. Home eyebrow h1 = 0.8rem; brand .fluid-h1 mobile max 2rem, desktop clamp(…, 3rem).',
       'Desktop ≥1024: single full-width content column on --color-bg-hero-lead; .hero__panel--media display:none (img remains in DOM for SSR/SEO).',
       'Desktop content: centred copy + Book + Or-call line on mint field.',
       'Mobile ≤1023: LeadHeroCharmStack — .hero-lead-fold → .hero-lead-fold__hero (fills under urgency / above logos; content centred) + logos; WithCharmBar HTML uses .hero-lead-fold__html (flex fill, not display:contents). No :not() fold-child shortcuts. Tickers in flow below fold; desktop .home-charm-bar--desktop only.',
@@ -1125,7 +1125,7 @@ export const components: ComponentDoc[] = [
     ],
     specs: [
       { label: 'Shell', value: 'hero hero--image hero--lead' },
-      { label: 'Urgency', value: '.hero-urgency-banner (emergency-500)' },
+      { label: 'Urgency', value: '#policeBanner in site header (not under-nav)' },
       { label: 'Content', value: '.hero__panel--content 50%' },
       { label: 'Media', value: '.hero__panel--media hidden (desktop + mobile); token --color-bg-hero-lead' },
       { label: 'Primary CTA', value: 'btn btn-lg btn-primary btn-full' },
@@ -1200,12 +1200,13 @@ export const chromeDocs = [
   {
     id: 'site-header',
     name: 'Site header',
-    summary: 'Sticky site nav + mega menu + mobile menu. Not a Body Card.',
+    summary: 'Sticky site nav + red police banner + mega menu + mobile menu. Not a Body Card.',
     guidelines: [
       'Chrome is not Body Card chrome — do not reuse mega/Cal facade skins as page cards.',
+      '#policeBanner is the first row of #siteHeader (sticky with the nav). Copy locked; tel:+447922247999; track police_banner_desktop / police_banner_mobile.',
       'Desktop ≥md CTA: Book a Free Initial Call (btn-sm btn-primary) only. No Call / Message in the nav bar.',
       'Mobile header icon = Call (tel:, #i-phone); icons allowed in header only among in-chrome patterns; not in-page buttons.',
-      'Mobile Offences = plain link to /practice-areas (no accordion). Desktop mega: all parent PAs on the left (2-col); right = police CTA + eligibility.',
+      'Mobile Offences = plain link to /practice-areas (no accordion). Desktop mega: parent PAs in two md:col-span-4 columns (baked utilities only — no md:col-span-8); right = police CTA + eligibility.',
       'Hidden on /styleguide via middleware x-pathname + layout conditional.',
       'Copy in header.html is read-only unless user supplies exact new text.',
     ],
