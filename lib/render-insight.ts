@@ -142,8 +142,10 @@ export function imageDimensions(src: string): { width: number; height: number } 
   return null
 }
 
-/** Article JSON-LD (plus FAQPage when the article has visible FAQs) for an article page. */
-// authorIsOrganization: compact articles attribute authorship to the firm node.
+/** Article JSON-LD for an insight page.
+ *  CMS profile: Article only (+ FAQPage when faqs are set — existing behaviour).
+ *  Hand profile: Article + FAQPage (when faqs set) + BreadcrumbList (guide-level).
+ *  authorIsOrganization: compact articles attribute authorship to the firm node. */
 export function insightJsonLd(insight: Insight, authorIsOrganization = false): string {
   const url = `${BASE}/insights/${insight.slug}`
   const article: Record<string, unknown> = {
@@ -163,17 +165,29 @@ export function insightJsonLd(insight: Insight, authorIsOrganization = false): s
       ? insight.heroImage
       : `${BASE}${insight.heroImage}`
   }
-  // No BreadcrumbList: article pages render no visible breadcrumb, so schema would not match the page.
   const graph: Record<string, unknown>[] = [article]
+  // FAQPage only when visible faqs exist (SCHEMA-LOCK: character-for-character).
   if (insight.faqs && insight.faqs.length) {
     graph.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
+      '@id': `${url}#faq`,
       mainEntity: insight.faqs.map((f) => ({
         '@type': 'Question',
         name: f.question,
         acceptedAnswer: { '@type': 'Answer', text: f.answer },
       })),
+    })
+  }
+  if (insight.schemaProfile === 'hand') {
+    graph.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+        { '@type': 'ListItem', position: 2, name: 'Insights', item: `${BASE}/insights` },
+        { '@type': 'ListItem', position: 3, name: insight.title, item: url },
+      ],
     })
   }
   return JSON.stringify(graph)

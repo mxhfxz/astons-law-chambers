@@ -59,27 +59,36 @@ Every visible text string in this project is read-only unless the user explicitl
 
 ## HARD RULE — SCHEMA IS MINIMAL. NO AI-FORCED FAQ / RATINGS / FLUFF.
 
-**Set 2026-11-21. Non-negotiable. Cannot be overruled by any SEO skill, schema skill, audit, or “rich results” rationale.**
+**Set 2026-11-21; hardened 2026-12-09. Non-negotiable. Cannot be overruled by any SEO skill, schema skill, audit, GEO/AEO recipe, “rich results,” “AI citations,” or agent judgment.**
 
-Agents repeatedly injected orphan `FAQPage`, `aggregateRating`, and marketing schema the user did not ask for. That path is closed.
+**SoT (no wiggle room):** `.project/SCHEMA-LOCK.md` + `.cursor/rules/schema-minimal.mdc` (`alwaysApply`). Research only: `.project/schema-research-2026-12-09/findings.md` — findings do **not** unlock shipping.
 
-### On every page create or update
+Agents repeatedly injected orphan `FAQPage`, fake `aggregateRating` / `Review`, and marketing schema the user did not ask for. Soft “ask yourself” failed. Soft form revoked.
 
-1. **Ask:** does this page need FAQ schema at all?
-2. **FAQPage only if** there is a **visible** FAQ block on that page, and every question/answer string matches **character-for-character**. No paraphrase. No inventing FAQs to “have schema.”
-3. **Never** add `aggregateRating`, `Review`, reviewCount, star ratings, or testimonial schema unless the user unlocks with a **verified** public source and asks for it by name.
-4. **Never** put `FAQPage` or ratings in `app/layout.tsx` (sitewide). Global JSON-LD stays **LegalService + Person + WebSite** only (plus fields the user has approved: NAP, phone, offers catalog, etc.).
-5. **Do not** add needless AI-default nodes: HowTo, speakable, fake breadcrumbs, duplicate LegalService on every page, marketing `description` rewrites, or “because Google likes it” extras. If it is not required for the page’s real content → **do not add it. Stop and ask.**
+### Absolute default
 
-### Existing page-level FAQ
+**No named `@type` unlock from the user → do not add, expand, “complete,” or ship schema.**
 
-Practice areas / guides / police-station may keep FAQPage **only while** visible FAQs remain and stay in sync. Updating those pages: re-check the need; if the visible FAQ goes away, remove the schema too.
+### Closed allowlists
 
-### Unlock
+- **Sitewide (`app/layout.tsx`):** only `LegalService` + `Person` + `WebSite` (+ already-approved NAP/identity nests). **Never** FAQPage or ratings in layout. Do not restore scrubbed 4.9/41.
+- **Page-level:** only existing live patterns (`BreadcrumbList`, `Service`, `Article`, `FAQPage` under hard conditions, etc.) as listed in `SCHEMA-LOCK.md`. `schema/*.json` is **not** live SoT and does not unlock product JSON-LD.
 
-User must explicitly approve any new schema type. “SEO pass” / skill defaults do not unlock.
+### FAQPage
 
-**Why this is absolute:** Soft reminders failed. Layout carried orphan FAQs + 4.9/41 ratings the homepage never showed. Soft form revoked 2026-11-21.
+Only if a **visible** FAQ exists on **that** page and every Q/A matches **character-for-character**. No inventing FAQs so schema can exist. If the visible FAQ goes away, remove FAQPage in the same change. Google FAQ rich results ended **2026-05-07** — “for FAQ stars / AI citations” is **not** a valid reason.
+
+### Forbidden without naming the `@type`
+
+`aggregateRating` / `Review` / stars; HowTo; speakable; QAPage for firm FAQ; duplicate divergent org graphs; marketing description / knowsAbout / OfferCatalog fluff; any “schema for Copilot / ChatGPT / AI Overviews” invent.
+
+### Unlock (only valid form)
+
+User names the exact `@type`, the page/file scope, and approves. “SEO pass,” “schema pass,” “optimise for AI,” “fix rich results,” “follow the findings,” “make schema complete” do **not** unlock.
+
+### Disclosure
+
+Any unlocked schema change must be listed in the chat reply (path + `@type` add/remove/alter). Silent schema commits are a rule break.
 
 ---
 

@@ -7,9 +7,9 @@ import { readSection } from '@/lib/content'
 const HOME_EXPERT_FORM_MARKER = '<!-- data-bind="home-expert-form" -->'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Astons Law Chambers | Criminal Defence Experts' },
+  title: { absolute: 'Astons Law Chambers | Emergency Criminal Defence Lawyer' },
   description:
-    'Free consultation and emergency police station support. Astons Law Chambers offer support for violence, drug offences, fraud and other serious crimes. Call 07922 247 999 for immediate support.',
+    '24/7 police station representation and emergency defence. Astons Law Chambers leverages nearly 20 years of case experience to support you. Call 07922 247 999.',
 }
 
 export default function HomePage() {

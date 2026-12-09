@@ -1,0 +1,112 @@
+---
+description: Schema lock — closed allowlist only; no FAQ/ratings/AI fluff without named @type unlock; no wiggle room
+alwaysApply: true
+---
+
+# Schema lock — minimal, visible, unlocked only
+
+**Set 2026-12-09. Non-negotiable. Agents must not override, “improve,” re-interpret, modernise, or replace this unless the user explicitly names the `@type`(s) and page(s) and approves.** Soft forms revoked. Soft “ask yourself / SEO best practice / for AI” is a rule break.
+
+Human-readable twin: `.project/SCHEMA-LOCK.md`  
+Research (not an unlock): `.project/schema-research-2026-12-09/findings.md`
+
+---
+
+## Absolute default
+
+**No named `@type` unlock → do not add, expand, “complete,” or ship schema.**
+
+Silence is not approval. Skills, audits, GEO/AEO, “rich results,” “AI Overviews,” “Copilot,” “ChatGPT,” “make it complete,” or “align with Google/Bing” are **not** unlocks.
+
+---
+
+## Closed allowlist — sitewide (`app/layout.tsx`)
+
+**Only:** `LegalService` + `Person` + `WebSite` (plus already-approved NAP/identity nests: `PostalAddress`, `GeoCoordinates`, `OpeningHoursSpecification`, `@id` refs).
+
+**Forbidden in layout:** `FAQPage`, `QAPage`, `aggregateRating`, `Review`, star/review counts, HowTo, speakable, duplicate org graphs, marketing description / knowsAbout / OfferCatalog fluff, restoring scrubbed 4.9/41 ratings.
+
+---
+
+## Closed allowlist — page-level (existing patterns only)
+
+May exist **only** where that URL pattern’s live emitter already uses them **and** conditions hold:
+
+| `@type` | Condition |
+|---|---|
+| `BreadcrumbList` | Real trail; labels match page |
+| `Service` | Real PA/sub page; no invented prices |
+| `Article` | Real insight/guide; fields match visible |
+| `FAQPage` | Visible FAQ on **this** page **and** Q/A **character-for-character**; if visible FAQ goes, FAQPage goes in the same change |
+| `Person` / `ContactPage` / `WebPage` | Only where already used or unlocked by name |
+
+**Anything else → stop and ask.** Do not ship.
+
+`schema/*.json` is **not** live SoT and **does not** unlock product JSON-LD.
+
+---
+
+## Forbidden rationales (never unlock)
+
+- Google FAQ rich results (dead **2026-05-07**)
+- AI Overviews / AI Mode / AEO / GEO / “citations”
+- Bing Copilot / ChatGPT / Perplexity grounding via FAQ schema
+- “More schema = better” / fill recommended props / Rich Results warnings
+- Competitor sites / SEO–schema skills / audits
+- “JSON-LD isn’t copy” (invented or paraphrased FAQ **is** copy)
+- “Improve / modernise for 2026” without naming `@type`
+
+Google AI guide (**2026-12-02**): no special schema required. OpenAI search: bot access, not Schema.org. Bing: no citation guarantee; misleading SD = abuse.
+
+---
+
+## Every page create or update
+
+1. Need a schema change at all? If no → leave alone.
+2. Grep live emitters (`app/layout.tsx`, `lib/render-*.ts`, `app/**/page.tsx`) — not `schema/*.json` alone.
+3. Every `@type` on allowlist or unlocked by name? Else **stop**.
+4. Visible match; FAQ = character-for-character.
+5. No orphans, no ratings without verified source **and** named unlock, no divergent duplicate firm node.
+6. Keep stable `@id`s (`#organization`, `#principal`, `#website`) unless unlock renames.
+7. Tandem only — no drive-by property expansion.
+8. Vendor docs must be current to **session date** (do not cite pre-May-2026 FAQ SERP guidance).
+
+Incomplete → **stop and say what is missing**. Do not ship filler schema.
+
+---
+
+## Maintain vs invent
+
+- Sync existing FAQPage when user-unlocked visible FAQ copy changes → required.
+- Remove FAQPage when visible FAQ removed → required.
+- Add FAQPage / new types / new layout properties / restore ratings → **named unlock only**.
+
+---
+
+## Disclosure
+
+Unlocked schema edits must be listed in the chat reply (path, `@type` add/remove/alter, FAQ match or removal). Silent schema commits are a rule break.
+
+---
+
+## Quality gate (fail any → revert schema and report)
+
+- [ ] Allowlist or named unlock for every `@type`
+- [ ] Visible / character-for-character match
+- [ ] No ratings / HowTo / speakable / AI padding
+- [ ] No FAQPage in layout
+- [ ] No divergent org duplicate
+- [ ] `@id`s preserved unless unlocked
+- [ ] Chat disclosure if schema changed
+
+---
+
+## Unlock format (only valid)
+
+User names the exact `@type`, the page/file scope, and approves add/remove/change.
+
+**Not unlocks:** “schema pass,” “optimise for AI,” “fix rich results,” “follow the findings,” “make schema complete,” “update for 2026.”
+
+If a skill, audit, prior plan, or agent judgment conflicts with `.project/SCHEMA-LOCK.md` → **that document wins** unless the user explicitly prefers the other plan and names the schema exception.
+
+**History:** orphan FAQ + fake 4.9/41 in layout — never restore.

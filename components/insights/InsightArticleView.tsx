@@ -165,6 +165,20 @@ export async function InsightArticleView({
                 ),
               )}
 
+              {insight.faqs && insight.faqs.length > 0 && (
+                <section className="mt-12">
+                  <h2 className="text-3xl md:text-4xl font-semibold tracking-tight2">Common questions</h2>
+                  <dl className="mt-6 space-y-4">
+                    {insight.faqs.map((f) => (
+                      <div key={f.question} className="border-t border-grey-300 pt-4">
+                        <dt className="font-semibold tracking-tightish">{f.question}</dt>
+                        <dd className="mt-2 text-navy-700 leading-relaxed">{f.answer}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              )}
+
               <p className="mt-12 text-sm text-grey-600 leading-relaxed border-t border-grey-300 pt-6">
                 Written and published{' '}
                 <time dateTime={insight.datePublished}>{formatInsightDate(insight.datePublished)}</time>
