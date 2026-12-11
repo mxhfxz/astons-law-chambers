@@ -4,6 +4,7 @@
 import { PracticeArea, practiceAreas, getAreaTitle } from './practice-areas'
 import { SubPracticeArea, getSubAreaBySlug, subPracticeAreas } from './sub-practice-areas'
 import { readSection } from './content'
+import { contact } from './contact'
 
 function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -373,7 +374,7 @@ function getInTouchBannerHtml(): string {
                       Call now
                     </a>
                   </div>
-                  <a href="https://wa.me/447922247999?text=I%20need%20legal%20support%20for..." aria-label="Send a message on WhatsApp" data-track="whatsapp_click" data-track-location="practice_area_get_in_touch" class="btn btn-md btn-secondary flex">
+                  <a href="${contact.whatsappHref}" aria-label="Send a message on WhatsApp" data-track="whatsapp_click" data-track-location="practice_area_get_in_touch" class="btn btn-md btn-secondary flex">
                     Send a message
                   </a>
                 </div>
@@ -407,6 +408,12 @@ function buildDetailHtml(
     )
   }
 
+  if (area.heroLocationPill) {
+    html = html.replace(
+      '<h1 class="fluid-h1 font-semibold tracking-tight2 text-navy-950" data-bind="title">—</h1>',
+      `<h1 class="hero-h1-split fluid-h1 font-semibold tracking-tight2 text-navy-950"><span>${esc(area.heroHeading ?? area.title)}</span> <span class="hero-location-pill">${esc(area.heroLocationPill)}</span></h1>`,
+    )
+  }
   setVal('title', area.title)
   setVal('kicker', area.kicker)
   // Definition / situation may carry [label](/path) internal links.
@@ -622,29 +629,29 @@ export function subPracticeAreaJsonLd(
  *  page describes. Covers top-level PAs and sub-pages; defaults catch-all. */
 function serviceTypeFor(slug: string): string {
   const types: Record<string, string> = {
-    'criminal-defence': 'Criminal defence barrister (direct access), London',
-    'violent-crimes': 'Criminal defence barrister for violent crime allegations, London',
-    'youth-crimes': 'Criminal defence barrister for clients under 18, Youth Court, London',
-    'driving-offences': 'Criminal defence barrister for driving offences, London',
-    'drug-offences': 'Criminal defence barrister for drug offences, London',
-    'inquests': "Inquest representation by a barrister, Coroner's Court, London",
-    'fraud': 'Criminal defence barrister for fraud and financial crime, London',
-    'sexual-offences': 'Criminal defence barrister for sexual offence allegations, London',
+    'criminal-defence': 'Criminal defence lawyer (direct access), London',
+    'violent-crimes': 'Criminal defence lawyer for violent crime allegations, London',
+    'youth-crimes': 'Criminal defence lawyer for clients under 18, Youth Court, London',
+    'driving-offences': 'Criminal defence lawyer for driving offences, London',
+    'drug-offences': 'Criminal defence lawyer for drug offences, London',
+    'inquests': "Inquest representation by a lawyer, Coroner's Court, London",
+    'fraud': 'Criminal defence lawyer for fraud and financial crime, London',
+    'sexual-offences': 'Criminal defence lawyer for sexual offence allegations, London',
     'drink-driving': 'Criminal defence for drink driving and failure to provide specimen charges',
     'drug-driving': 'Criminal defence for drug driving under section 5A',
     'totting-up': 'Criminal defence for speeding and totting-up bans',
     'exceptional-hardship-special-reasons':
       'Criminal defence for exceptional hardship and special reasons arguments',
     'abh': 'Criminal defence for ABH charges, London',
-    'gbh': 'Criminal defence barrister for GBH charges, London',
-    'knife-crime': 'Criminal defence barrister for knife and bladed article offences, London',
-    'domestic-abuse': 'Criminal defence barrister for domestic abuse allegations, London',
-    'robbery': 'Criminal defence barrister for robbery charges, London',
-    'possession-with-intent': 'Criminal defence barrister for possession with intent to supply, London',
-    'drug-supply': 'Criminal defence barrister for drug supply charges, London',
-    'county-lines': 'Criminal defence barrister for county lines charges, London',
+    'gbh': 'Criminal defence lawyer for GBH charges, London',
+    'knife-crime': 'Criminal defence lawyer for knife and bladed article offences, London',
+    'domestic-abuse': 'Criminal defence lawyer for domestic abuse allegations, London',
+    'robbery': 'Criminal defence lawyer for robbery charges, London',
+    'possession-with-intent': 'Criminal defence lawyer for possession with intent to supply, London',
+    'drug-supply': 'Criminal defence lawyer for drug supply charges, London',
+    'county-lines': 'Criminal defence lawyer for county lines charges, London',
   }
-  return types[slug] ?? 'Criminal defence barrister (direct access), London'
+  return types[slug] ?? 'Criminal defence lawyer (direct access), London'
 }
 
 /** Inquests serve families and interested persons, not defendants; the

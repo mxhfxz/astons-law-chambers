@@ -1,6 +1,6 @@
 export const homeHero = {
-  heading: 'Astons Law Chambers',
-  brand: 'Emergency Criminal Defence and Legal Support',
+  heading: 'London and UK',
+  brand: 'Criminal Defence Lawyers',
   lead: 'Facing an investigation or prosecution can be daunting. Astons Law Chambers puts nearly 20 years of criminal defence experience behind you, whether at a police station or in the Crown Court.',
   /** Desktop ≥1024 — includes phone number. */
   leadSupportDesktop:
@@ -19,7 +19,7 @@ export const homeHero = {
   bookInline: {
     before: 'Or ',
     label: 'book a free consultation',
-    after: ' for a time that suits you.',
+    after: '',
   },
   orCall: {
     before: 'Or call ',

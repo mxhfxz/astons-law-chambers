@@ -11,7 +11,6 @@ import {
 } from '@/components/site/chrome'
 import { SiteBehaviour } from '@/components/site/SiteBehaviour'
 import { ConsentBanner } from '@/components/site/ConsentBanner'
-import { MobileHeroCallPill } from '@/components/site/MobileHeroCallPill'
 import { HeroMessageDock } from '@/components/sections/HeroMessageDock'
 import './preview-tailwind.css'
 import './preview-styles.css'
@@ -145,7 +144,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {!isStyleguide && <StickyBar />}
         {!isStyleguide && <ContactSheet />}
         {!isStyleguide && <HeroMessageDock />}
-        {!isStyleguide && <MobileHeroCallPill />}
         {!isStyleguide && <SiteBehaviour />}
         {!isStyleguide && <Analytics />}
 

@@ -3,7 +3,7 @@ import { readSection } from '@/lib/content'
 import { WithCharmBar } from '@/components/sections/WithCharmBar'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Criminal Legal Aid Representation | Astons Law Chambers' },
+  title: { absolute: 'Criminal Legal Aid Representation in London & UK' },
   description:
     'Facing criminal charges? Astons Law Chambers provides access to criminal legal aid for eligible cases through partner solicitor firms in London and the UK.',
   alternates: { canonical: '/legal-aid' },

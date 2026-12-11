@@ -1,10 +1,18 @@
-# Session Handoff — 2026-07-13 (Aside audit + H2 scale committed; branch pushed for preview)
+# Session Handoff — 2026-12-08 evening (EH hero fixed; CRO pause)
 
 ## Read first — CURRENT STATE
-- **Branch: `legal-aid-eligibility`, 3 commits ahead of `main`.** Pushed for a Vercel preview.
-  NOT merged to main. Nothing from this branch is live on astonslaw.com yet.
-- The Hero/UI overhaul described in the 2026-06-15 section far below is **DONE and ON MAIN**
-  (commit `d56fd9d`). That section's "uncommitted on `sub-pages`" wording is HISTORY — ignore it.
+- **Active pick-up:** [`.project/cro-ux-rollout-2026-12-08/progress.md`](cro-ux-rollout-2026-12-08/progress.md) — full pause notes, EH status, next options.
+- **Branch:** `preview/article-page-evidence` — local uncommitted CRO/EH/rule work. **Do not push** until user go-ahead.
+- **New alwaysApply locks (2026-12-08):**
+  - `.cursor/rules/page-hero-and-trust-ia.mdc` + `.project/PAGE-HERO-AND-TRUST-IA.md`
+  - `.cursor/rules/no-lazy-page-formulae.mdc` + `.project/NO-LAZY-PAGE-FORMULAE.md` — **no bolt-ons / paste recipes / incomplete pages**
+- **EH page** hero is a woven one-liner in `lib/sub-practice-areas.ts` (not law-only; not bolted DA). SERP untouched. Localhost `:3000`.
+- Canonical design system is `.project/ui-model/` — **start at [STYLEGUIDE.md](ui-model/STYLEGUIDE.md)**.
+  Also: `.cursor/rules/ui-oop-component-library.mdc` (alwaysApply).
+
+### Older handoff below (2026-07-13) — HISTORY unless you need that trail
+- **Was:** Branch `legal-aid-eligibility`, 3 commits ahead of `main`, Vercel preview.
+  NOT merged to main at that time. Hero/UI overhaul `d56fd9d` already on main.
 - Canonical design system is `.project/ui-model/` — **start at [STYLEGUIDE.md](ui-model/STYLEGUIDE.md)**
   (component library). Flat law (2026-11-17): reuse defined classes only; missing → flag; never invent
   without user unlock. Also: `.cursor/rules/ui-oop-component-library.mdc` (alwaysApply).

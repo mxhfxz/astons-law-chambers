@@ -3,9 +3,9 @@ import { readSection } from '@/lib/content'
 import { WithCharmBar } from '@/components/sections/WithCharmBar'
 
 export const metadata: Metadata = {
-  title: { absolute: 'About Astons Law Chambers | Direct Access Criminal Barrister' },
+  title: { absolute: 'About Astons Law Chambers - Criminal Defence Lawyers' },
   description:
-    'Specialist criminal defence barrister in London offering Direct Access and Legal Aid. Expert representation from the police station to the Crown Court.',
+    'Criminal defence lawyers in London offering Direct Access and access to Legal Aid, from the police station to the Crown Court.',
   alternates: { canonical: '/about' },
 }
 

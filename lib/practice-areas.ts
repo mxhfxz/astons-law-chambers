@@ -27,6 +27,10 @@ export interface PracticeArea {
    *  rendered in the pa-detail hero-lead slot. Plain text — links stay in the
    *  Violent Crimes hardcoded lead unless this field is used instead. */
   heroLead?: string
+  /** Optional split H1 main text (falls back to `title`). Keeps breadcrumbs/schema intact. */
+  heroHeading?: string
+  /** Optional location pill inside the H1 (visually above via CSS order:-1). */
+  heroLocationPill?: string
   /** Legacy bullet fields. Retained for backward compatibility while pages are
    *  migrated to prose (Option B, 2026-06-06). Rendered only when the matching
    *  `*Prose` field is absent. */
@@ -73,7 +77,11 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'criminal-defence',
     title: 'Criminal Defence',
-    metaTitle: "Criminal Defence Barrister London | Direct Access Counsel",
+    heroHeading: 'Criminal Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      "Criminal defence representation from the police station to the Magistrates' and Crown Court. Astons Law Chambers accepts direct instructions on suitable private cases and arranges Legal Aid through partner firms.",
+    metaTitle: 'Criminal Defence Lawyers in London & UK',
     metaDescription:
       "Serious criminal defence for fraud, drugs, violence, and sexual offences in London. Direct Access available. Call for immediate 24/7 legal support.",
     kicker: 'Criminal Defence',
@@ -122,9 +130,11 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'violent-crimes',
     title: 'Violent Crimes',
-    metaTitle: "Violent Crime Barrister London | Assault, GBH & Affray Defence",
+    heroHeading: 'Assault & Violent Crime Lawyers',
+    heroLocationPill: 'London and UK',
+    metaTitle: 'Assault & Violent Crime Lawyers in London',
     metaDescription:
-      "Specialist defence barrister for violent crimes including assault, ABH, GBH, affray, and robbery. From police station to Crown Court. Fixed fees available.",
+      'Defence lawyers for assault, ABH, GBH, affray and robbery charges, from police station advice to the Crown Court. Call 07922 247 999.',
     kicker: 'Violent Crimes',
     cardSummary: 'Assault, ABH, GBH, affray, robbery. Police station through trial.',
     definition:
@@ -173,7 +183,11 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'youth-crimes',
     title: 'Youth Crimes',
-    metaTitle: "Youth Court Defence Barrister | Under-18 Criminal Lawyer London",
+    heroHeading: 'Youth Crime Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Criminal defence for under-18s in the Youth Court and Crown Court, from police station interviews with an appropriate adult through to trial.',
+    metaTitle: 'Youth Crime Lawyers in London',
     metaDescription:
       "Specialist criminal defence for under-18s. Expert representation in the Youth Court and Crown Court. Protecting young clients' futures.",
     kicker: 'Youth Crimes',
@@ -220,9 +234,13 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'driving-offences',
     title: 'Driving Offences',
-    metaTitle: "Driving Offence Barrister London | Motoring Law Specialist",
+    heroHeading: 'Driving Offence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      "Defence for drink driving, drug driving, speeding, and totting-up disqualifications in the Magistrates' Court and Crown Court.",
+    metaTitle: 'Driving Offence Lawyers in London',
     metaDescription:
-      "Save your driving licence. Expert defence for drink driving, drug driving, and totting-up bans. Exceptional hardship arguments by a specialist barrister.",
+      'Protect your driving licence. Defence for drink driving, drug driving and totting-up bans, including exceptional hardship arguments. Call 07922 247 999.',
     kicker: 'Driving Offences',
     cardSummary: 'Drink/drug driving, totting-up, exceptional hardship. Licence-loss work.',
     definition:
@@ -274,7 +292,11 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'drug-offences',
     title: 'Drug Offences',
-    metaTitle: "Drug Offence Barrister London | Possession & Supply Defence",
+    heroHeading: 'Drug Charge Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Criminal defence for possession, possession with intent to supply (PWITS), supply, conspiracy, and importation charges, from police interview to the Crown Court.',
+    metaTitle: 'Drug Charge Lawyers in London',
     metaDescription:
       "Expert criminal defence for drug possession, PWITS, supply, and importation charges. Challenging forensic evidence and police disclosure in London.",
     kicker: 'Drug Offences',
@@ -322,7 +344,11 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'inquests',
     title: 'Inquests',
-    metaTitle: "Inquest Barrister London | Coroner's Court Representation",
+    heroHeading: 'Inquest Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      "Representation for families and interested persons at Coroner's Court inquests, from pre-inquest reviews through to the final hearing.",
+    metaTitle: 'Inquest Lawyers in London',
     metaDescription:
       "Specialist legal representation for families and interested persons at Coroner's inquests in London. From pre-inquest reviews to the final hearing.",
     kicker: 'Inquests',
@@ -368,9 +394,13 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'fraud',
     title: 'Fraud & Financial Crime Defence',
-    metaTitle: 'Fraud Defence Barrister London | Financial Crime Specialist',
+    heroHeading: 'Fraud & Financial Crime Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Criminal defence for fraud by false representation, abuse of position, money laundering, and confiscation proceedings, from interview under caution to the Crown Court.',
+    metaTitle: 'Fraud & Financial Crime Lawyers in London',
     metaDescription:
-      'Direct Access barrister for complex fraud, financial crime, and money laundering allegations. Strategic defence for serious Crown Court cases.',
+      'Direct Access lawyers for fraud, money laundering and financial crime allegations, from interview under caution to the Crown Court.',
     kicker: 'Fraud',
     cardSummary: 'Fraud, false representation, money laundering. Digital evidence. Crown Court.',
     definition:
@@ -436,7 +466,11 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'sexual-offences',
     title: 'Sexual Offences Defence',
-    metaTitle: 'Sexual Offence Defence Barrister | Highly Confidential Advice',
+    heroHeading: 'Sexual Offences Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Confidential criminal defence for recent and historic sexual offence allegations, from pre-charge investigation and police interview to the Crown Court.',
+    metaTitle: 'Sexual Offences Defence Lawyers in London',
     metaDescription:
       'Specialist criminal defence for historic and recent sexual offence allegations. Highly confidential pre-charge and Crown Court representation in London.',
     kicker: 'Sexual Offences',
