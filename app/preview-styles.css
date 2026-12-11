@@ -475,7 +475,7 @@
 
     /* Cal.com inline embed — let it fill its frame, no internal scroll bleed */
     #cal-callback-inline iframe { border: 0; display: block; width: 100% !important; }
-    .cal-inline { width: 100%; }
+    .cal-inline { width: 100%; min-height: 520px; }
 
     /* Card-arrow micro-animation — used on practice-area / defence cards.
        The arrow translates 4px right when the parent `.group` is hovered
@@ -754,23 +754,37 @@
 
 #stickyBar {
   position: fixed;
-  left: 50%;
-  bottom: calc(1rem + env(safe-area-inset-bottom));
-  /* Above cookie banner so Call / More stay tappable */
-  z-index: 47;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom) + var(--fab-footer-lift, 0px));
+  /* Below #siteHeader (z-30: red banner + nav) so header always sits on top */
+  z-index: 25;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   gap: 0.5rem;
-  transform: translate(-50%, 0);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+#stickyBar.is-visible {
   opacity: 1;
   visibility: visible;
-  transition: none;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  #stickyBar {
+    transition: none;
+  }
+}
+/* Keep footer bottom clear of mobile URL bar / home indicator */
+footer[data-track-loc="footer"] {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
 /* Mobile consent sheet: same 1rem gap above banner; snap when dismissed (no motion). */
 @media (max-width: 767px) {
   body.has-consent-banner #stickyBar {
-    bottom: calc(1rem + env(safe-area-inset-bottom) + var(--consent-banner-offset, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom) + var(--consent-banner-offset, 0px) + var(--fab-footer-lift, 0px));
   }
 }
 
@@ -1354,6 +1368,25 @@
   font-size: 0.8rem;
   line-height: 1.4 !important;
 }
+/* Split H1 (home): HTML reads "Main Title Location", CSS places location pill above */
+.hero--lead .hero-h1-split {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero--lead .hero-h1-split .hero-location-pill {
+  order: -1;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.4;
+  color: var(--color-navy-900);
+  background: color-mix(in srgb, var(--color-navy-900) 12%, transparent);
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
 /* Lead hero title — mobile max 2rem; desktop capped at 3rem (user 2026-12-04) */
 .hero--lead .fluid-h1 {
   font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2rem);
@@ -1678,10 +1711,7 @@
     transition: none;
   }
 }
-/* Home: Call + WhatsApp FABs replace #stickyBar on phones (user 2026-12-03). */
-body:has([data-home-hero]) #stickyBar {
-  display: none !important;
-}
+/* #stickyBar shows on all mobile pages (including home) since MobileHeroCallPill was removed. */
 .hero__panel--form {
   background: var(--color-bg-footer);
   /* Inset top/bottom dividers — drawn inside the panel, no outer push */
@@ -2305,12 +2335,12 @@ textarea.hero-lead-form__control {
   .hero.hero--lead {
     grid-template-columns: 1fr;
     grid-template-rows: max-content 1fr;
-    /* Nav (72px) + hero + charm bar (--home-charm-bar-height-desktop) = 100vh */
-    min-height: calc(100vh - 72px - var(--home-charm-bar-height-desktop));
+    /* Sticky header (banner + nav) + hero + charm bar (--home-charm-bar-height-desktop) = 100vh */
+    min-height: calc(100vh - var(--site-header-height-desktop) - var(--home-charm-bar-height-desktop));
     background-color: var(--color-bg-hero-lead);
   }
   .hero.hero--lead.hero--page {
-    min-height: calc(100vh - 72px - var(--home-charm-bar-height-desktop));
+    min-height: calc(100vh - var(--site-header-height-desktop) - var(--home-charm-bar-height-desktop));
   }
   .hero--lead .hero-urgency-banner {
     order: 0;

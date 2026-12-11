@@ -36,7 +36,9 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'driving-offences',
     slug: 'drink-driving',
     title: 'Drink Driving & Failure to Provide',
-    metaTitle: 'Drink Driving & Failure to Provide',
+    heroHeading: 'Drink Driving Lawyers',
+    heroLocationPill: 'London and UK',
+    metaTitle: 'Drink Driving Lawyers in London',
     metaDescription:
       'Defence for drink driving and failing to provide a specimen in England and Wales. Procedure, reasonable excuse, disqualification, and Magistrates’ Court representation.',
     kicker: 'Driving Offences',
@@ -109,7 +111,9 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'driving-offences',
     slug: 'drug-driving',
     title: 'Drug Driving (Section 5A)',
-    metaTitle: 'Drug Driving (Section 5A)',
+    heroHeading: 'Drug Driving Lawyers',
+    heroLocationPill: 'London and UK',
+    metaTitle: 'Drug Driving Lawyers in London',
     metaDescription:
       'Defence for section 5A drug driving in England and Wales. Specified drug limits, prescribed medication defence, blood specimen procedure, and Magistrates’ Court representation.',
     kicker: 'Driving Offences',
@@ -182,7 +186,9 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'driving-offences',
     slug: 'totting-up',
     title: 'Speeding & Totting-Up Bans',
-    metaTitle: 'Speeding & Totting-Up Bans',
+    heroHeading: 'Speeding & Totting-Up Lawyers',
+    heroLocationPill: 'London and UK',
+    metaTitle: 'Speeding & Totting-Up Lawyers in London',
     metaDescription:
       'Defence for speeding and totting-up bans in England and Wales. Penalty points, exceptional hardship, new-driver revocation, and Magistrates’ Court representation.',
     kicker: 'Driving Offences',
@@ -244,7 +250,9 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'driving-offences',
     slug: 'exceptional-hardship-special-reasons',
     title: 'Exceptional Hardship & Special Reasons',
-    metaTitle: 'Exceptional Hardship & Special Reasons',
+    heroHeading: 'Exceptional Hardship Lawyers for Driving Bans',
+    heroLocationPill: 'London and UK',
+    metaTitle: 'Exceptional Hardship Lawyers for Driving Bans',
     metaDescription:
       'Exceptional hardship for totting-up bans and special reasons to avoid obligatory disqualification or points. How the two arguments differ, and how Magistrates’ Court hearings usually run.',
     kicker: 'Driving Offences',
@@ -344,7 +352,11 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'violent-crimes',
     slug: 'abh',
     title: 'Actual Bodily Harm',
-    metaTitle: 'ABH Defence | Actual Bodily Harm | Criminal Defence London',
+    heroHeading: 'ABH Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      "Criminal defence for Actual Bodily Harm (ABH) allegations, from police station interview to the Magistrates' Court and Crown Court.",
+    metaTitle: 'ABH Defence Lawyers in London',
     metaDescription:
       'Criminal defence for ABH charges in London. Magistrates’ Court and Crown Court representation, police station support. Call 07922 247 999.',
     kicker: 'Violent Crimes',
@@ -414,7 +426,11 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'violent-crimes',
     slug: 'gbh',
     title: 'Grievous Bodily Harm',
-    metaTitle: 'GBH Defence Barrister London | Section 18 & 20 Specialists',
+    heroHeading: 'GBH Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Criminal defence for Section 18 and Section 20 Grievous Bodily Harm (GBH) charges in the Crown Court, from police interview through to trial.',
+    metaTitle: 'GBH Defence Lawyers in London',
     metaDescription:
       'Expert Crown Court defence for Grievous Bodily Harm (GBH) charges. We build robust self-defence and procedural challenges. Call for immediate advice.',
     kicker: 'Violent Crimes',
@@ -480,7 +496,11 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'violent-crimes',
     slug: 'knife-crime',
     title: 'Knife Crime',
-    metaTitle: 'Knife Crime Barrister London | Bladed Article Defence',
+    heroHeading: 'Knife Crime Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      "Criminal defence for knife crime and bladed article allegations, from police station interview to the Magistrates' Court and Crown Court.",
+    metaTitle: 'Knife Crime Lawyers in London',
     metaDescription:
       'Specialist defence for possession of a bladed article and knife crime allegations. We explore lawful excuse and procedural flaws to protect your liberty.',
     kicker: 'Violent Crimes',
@@ -545,7 +565,11 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'violent-crimes',
     slug: 'domestic-abuse',
     title: 'Domestic Abuse & Coercive Control',
-    metaTitle: 'Domestic Abuse Defence Barrister | Coercive Control London',
+    heroHeading: 'Domestic Abuse Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Criminal defence for domestic abuse, assault, and coercive control allegations, including police interviews, bail conditions, and court representation.',
+    metaTitle: 'Domestic Abuse Defence Lawyers in London',
     metaDescription:
       'Highly confidential criminal defence for domestic abuse, assault, and coercive control allegations. Protect your reputation and liberty with expert counsel.',
     kicker: 'Violent Crimes',
@@ -612,7 +636,11 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'violent-crimes',
     slug: 'robbery',
     title: 'Robbery',
-    metaTitle: 'Robbery Defence Barrister London | Crown Court Counsel',
+    heroHeading: 'Robbery Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Criminal defence for robbery and armed robbery charges in the Crown Court, from police station interview through to trial.',
+    metaTitle: 'Robbery Defence Lawyers in London',
     metaDescription:
       'Serious defence for robbery and armed robbery charges. We challenge identification evidence and joint enterprise allegations in the Crown Court.',
     kicker: 'Violent Crimes',
@@ -680,7 +708,11 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'drug-offences',
     slug: 'possession-with-intent',
     title: 'Possession with Intent to Supply',
-    metaTitle: 'PWITS Defence Barrister | Possession With Intent To Supply',
+    heroHeading: 'Possession with Intent to Supply Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Criminal defence for possession with intent to supply (PWITS) charges, challenging forensic, phone, and disclosure evidence from interview to Crown Court.',
+    metaTitle: 'Possession with Intent to Supply Lawyers in London',
     metaDescription:
       'Charged with Possession with Intent to Supply (PWITS)? We challenge police intent assumptions and phone evidence to fight for downgrading or acquittal.',
     kicker: 'Drug Offences',
@@ -745,7 +777,11 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'drug-offences',
     slug: 'drug-supply',
     title: 'Drug Supply & Dealing Defence',
-    metaTitle: 'Drug Supply Defence Barrister London | Conspiracy Charges',
+    heroHeading: 'Drug Supply & Conspiracy Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Criminal defence for drug supply, dealing, and conspiracy charges in the Crown Court, from police station interview through to trial.',
+    metaTitle: 'Drug Supply & Conspiracy Lawyers in London',
     metaDescription:
       'Expert defence against drug supply and conspiracy allegations. We meticulously analyze cell-site data and police disclosure to build your case.',
     kicker: 'Drug Offences',
@@ -811,7 +847,11 @@ export const subPracticeAreas: SubPracticeArea[] = [
     parentSlug: 'drug-offences',
     slug: 'county-lines',
     title: 'County Lines Defence',
-    metaTitle: 'County Lines Defence Barrister | Modern Slavery Defences',
+    heroHeading: 'County Lines Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Criminal defence for county lines drug supply allegations, including Modern Slavery Act defences and Crown Court representation.',
+    metaTitle: 'County Lines Defence Lawyers in London',
     metaDescription:
       'Specialist defence for County Lines drug operations. We utilize Modern Slavery Act (Section 45) defences for exploited individuals. Contact us 24/7.',
     kicker: 'Drug Offences',

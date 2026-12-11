@@ -5,11 +5,12 @@ import { getCharmSlidesForPath } from '@/lib/home-charm'
 import { insightsHubJsonLd } from '@/lib/render-insight'
 import { LeadHeroCtas } from '@/components/sections/LeadHeroCtas'
 import { LeadHeroMediaPanel } from '@/components/sections/LeadHeroMediaPanel'
+import { contact } from '@/lib/contact'
 
 export const metadata: Metadata = {
   title: { absolute: 'Criminal Law Insights & Articles | Astons Law Chambers' },
   description:
-    'Expert commentary and insights on UK criminal law, court procedures, and defence strategies from a specialist London barrister.',
+    'Expert commentary and insights on UK criminal law, court procedures, and defence strategies from London criminal defence lawyers.',
   alternates: { canonical: '/insights' },
 }
 
@@ -92,7 +93,7 @@ export default function InsightsPage() {
               <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location="insights_hub_final_strip" className="btn btn-xl btn-inverse w-full flex">
                 Call now
               </a>
-              <a href="https://wa.me/447922247999?text=I%20need%20legal%20support%20for..." data-track="whatsapp_click" data-track-location="insights_hub_final_strip" className="btn btn-lg btn-on-dark w-full flex">
+              <a href={contact.whatsappHref} data-track="whatsapp_click" data-track-location="insights_hub_final_strip" className="btn btn-lg btn-on-dark w-full flex">
                 Message on WhatsApp
               </a>
               <a href="https://cal.com/astonslaw/callback?overlayCalendar=true" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' data-track="book_click" data-track-location="insights_hub_final_strip" className="btn btn-lg btn-on-dark w-full flex">

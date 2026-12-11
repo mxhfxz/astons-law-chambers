@@ -3,7 +3,7 @@ import { readSection } from '@/lib/content'
 import { WithCharmBar } from '@/components/sections/WithCharmBar'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Contact Astons Law Chambers | 24/7 Criminal Barrister London' },
+  title: { absolute: 'Contact Astons Law Chambers - 24/7 Criminal Defence' },
   description:
     '24/7 emergency criminal defence and police station support. Contact Astons Law Chambers directly via call or WhatsApp. Written fee quotes provided.',
   alternates: { canonical: '/contact' },

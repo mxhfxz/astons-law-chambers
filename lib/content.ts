@@ -4,10 +4,20 @@
 // the statically generated routes.
 import fs from 'fs'
 import path from 'path'
+import { contact } from '@/lib/contact'
 import { patchLeadHeroHtml } from '@/lib/lead-hero-chrome'
 
+function normalizeWhatsappLinks(html: string): string {
+  return html.replace(
+    /https:\/\/wa\.me\/447922247999(?:\?text=[^"'\s<>]*)?/g,
+    () => contact.whatsappHref,
+  )
+}
+
 function read(rel: string): string {
-  return fs.readFileSync(path.join(process.cwd(), 'content', rel), 'utf-8')
+  return normalizeWhatsappLinks(
+    fs.readFileSync(path.join(process.cwd(), 'content', rel), 'utf-8'),
+  )
 }
 
 export function readChrome(name: string): string {

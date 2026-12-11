@@ -3,9 +3,9 @@ import { readSection } from '@/lib/content'
 import { WithCharmBar } from '@/components/sections/WithCharmBar'
 
 export const metadata: Metadata = {
-  title: { absolute: '24/7 Police Station Representation | Criminal Barrister London' },
+  title: { absolute: '24/7 Police Station Lawyers in London' },
   description:
-    'Arrested or facing a voluntary interview? Get 24/7 police station representation from a specialist criminal barrister. Do not answer questions without advice.',
+    'Arrested or facing a voluntary interview? Get 24/7 police station representation from a criminal defence lawyer. Do not answer questions without advice.',
   alternates: { canonical: '/police-station-representation' },
 }
 

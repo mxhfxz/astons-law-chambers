@@ -28,6 +28,7 @@ const nextConfig = {
       // --- legacy /compliance/* silo (recreated as flat top-level pages) ---
       { source: '/compliance/timescales', destination: '/timescales', permanent: true },
       { source: '/compliance/complaints-policy', destination: '/complaints', permanent: true },
+      { source: '/complaints-policy', destination: '/complaints', permanent: true },
       { source: '/compliance/terms-and-transparency-notice', destination: '/terms-of-engagement', permanent: true },
       { source: '/compliance/pricing-and-fees', destination: '/fees', permanent: true },
       { source: '/blog', destination: '/', permanent: true },
@@ -50,7 +51,7 @@ const nextConfig = {
       //     (Next.js applies the first matching redirect in array order). ---
       { source: '/offences/held-by-police', destination: '/police-station-representation', permanent: true },
       { source: '/offences/immediate-advice', destination: '/police-station-representation', permanent: true },
-      { source: '/offences/robbery-armed-robbery', destination: '/practice-areas/violent-crimes', permanent: true },
+      { source: '/offences/robbery-armed-robbery', destination: '/practice-areas/violent-crimes/robbery', permanent: true },
       { source: '/offences/assault', destination: '/practice-areas/violent-crimes', permanent: true },
       { source: '/offences/murder-manslaughter', destination: '/practice-areas/violent-crimes', permanent: true },
       { source: '/offences/violence-against-emergency-workers', destination: '/practice-areas/violent-crimes', permanent: true },
@@ -58,6 +59,9 @@ const nextConfig = {
       { source: '/offences/public-order-offences-affray-riot', destination: '/practice-areas/violent-crimes', permanent: true },
       { source: '/offences/historical-violence-allegations', destination: '/practice-areas/violent-crimes', permanent: true },
       { source: '/offences/court-appearance', destination: '/practice-areas/criminal-defence', permanent: true },
+      { source: '/offences/sexual-violence-sexual-assault-rape', destination: '/practice-areas/sexual-offences', permanent: true },
+      { source: '/offences/domestic-violence', destination: '/practice-areas/violent-crimes/domestic-abuse', permanent: true },
+      { source: '/offences/harassment-stalking-threats', destination: '/practice-areas/violent-crimes', permanent: true },
       // POCA / confiscation / tainted gifts were removed from scope — no honest
       // detail page exists, so the hub is the least-bad target.
       { source: '/offences/:path*', destination: '/practice-areas', permanent: true },
@@ -72,7 +76,7 @@ const nextConfig = {
       // --- legacy top-level crime URLs (previous site) ---
       { source: '/violent-crimes', destination: '/practice-areas/violent-crimes', permanent: true },
       { source: '/drug-offences', destination: '/practice-areas/drug-offences', permanent: true },
-      { source: '/fraud-allegations', destination: '/practice-areas/criminal-defence', permanent: true },
+      { source: '/fraud-allegations', destination: '/practice-areas/fraud', permanent: true },
       { source: '/restraint-confiscation-orders', destination: '/practice-areas', permanent: true },
 
       // --- legacy /uk-immigration/* silo (previous site, scope removed) ---

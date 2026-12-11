@@ -247,6 +247,40 @@ export function SiteBehaviour() {
       document.body.classList.remove('sheet-open')
     })
 
+    // --- Sticky bar: appear below ticker & stop at <footer> -----------------
+    const syncStickyBar = () => {
+      const bar = document.getElementById('stickyBar')
+      const footerEl = document.querySelector('footer')
+      if (footerEl) {
+        const lift = Math.max(0, window.innerHeight - footerEl.getBoundingClientRect().top)
+        document.documentElement.style.setProperty('--fab-footer-lift', `${lift}px`)
+      }
+      if (!bar) return
+      const tickers = Array.from(
+        document.querySelectorAll<HTMLElement>(
+          '.hero-lead-fold__ticker, .home-charm-bar__ticker',
+        ),
+      )
+      const anchor =
+        tickers.find((el) => el.getBoundingClientRect().height > 0) ??
+        document.querySelector<HTMLElement>('main .hero')
+      if (!anchor) {
+        bar.classList.add('is-visible')
+        return
+      }
+      // Show once the ticker/hero bottom clears the bottom FAB zone (~80px)
+      const cleared = anchor.getBoundingClientRect().bottom <= window.innerHeight - 80
+      bar.classList.toggle('is-visible', cleared)
+    }
+    syncStickyBar()
+    window.addEventListener('scroll', syncStickyBar, { passive: true })
+    window.addEventListener('resize', syncStickyBar)
+    cleanups.push(() => {
+      window.removeEventListener('scroll', syncStickyBar)
+      window.removeEventListener('resize', syncStickyBar)
+      document.documentElement.style.removeProperty('--fab-footer-lift')
+    })
+
     // --- GA4 delegated click tracking -------------------------------------
     const track = (name: string, params: Record<string, unknown>) => {
       if (typeof window.gtag !== 'function') return
@@ -387,6 +421,9 @@ export function SiteBehaviour() {
     mt?.setAttribute('aria-expanded', 'false')
     mt?.setAttribute('aria-label', 'Open menu')
 
+    // Recompute sticky bar visibility & footer stop immediately on route change
+    window.dispatchEvent(new Event('scroll'))
+
     if (firstRoute.current) {
       firstRoute.current = false
     } else if (typeof window.gtag === 'function') {
@@ -398,10 +435,14 @@ export function SiteBehaviour() {
       })
     }
 
-    // Cal.com facade — mount the inline embed only when the user asks for it.
+    // Cal.com inline embed — auto-mount when #cal-callback-inline is visible,
+    // or mount on click if a #cal-load-btn facade is present.
     const loadBtn = document.getElementById('cal-load-btn')
-    if (!loadBtn) return
-    const onLoad = () => {
+    const inlineHost = document.getElementById('cal-callback-inline')
+    if (!loadBtn && !inlineHost) return
+
+    let timer: ReturnType<typeof setInterval> | undefined
+    const mountInline = () => {
       const facade = document.getElementById('cal-facade')
       const host = document.getElementById('cal-callback-inline')
       if (host) host.hidden = false
@@ -410,9 +451,11 @@ export function SiteBehaviour() {
       const mount = () => {
         const h = document.getElementById('cal-callback-inline')
         if (!h || h.offsetParent === null) return false
+        if (h.dataset.calMounted === 'true') return true
         const cal = window.Cal
         if (!cal?.ns?.callback) return false
         try {
+          h.dataset.calMounted = 'true'
           cal.ns.callback('inline', {
             elementOrSelector: '#cal-callback-inline',
             // layout: "column_view" — cro-2026 BE1 / T1.6 default-selected-
@@ -439,16 +482,28 @@ export function SiteBehaviour() {
           tryWireCalBookingListeners()
           return true
         } catch {
+          delete h.dataset.calMounted
           return false
         }
       }
       if (mount()) return
-      const timer = setInterval(() => {
-        if (mount() || ++tries > 20) clearInterval(timer)
+      timer = setInterval(() => {
+        if (mount() || ++tries > 50) clearInterval(timer)
       }, 200)
     }
-    loadBtn.addEventListener('click', onLoad)
-    return () => loadBtn.removeEventListener('click', onLoad)
+
+    if (loadBtn) {
+      loadBtn.addEventListener('click', mountInline)
+      return () => {
+        loadBtn.removeEventListener('click', mountInline)
+        if (timer) clearInterval(timer)
+      }
+    }
+
+    mountInline()
+    return () => {
+      if (timer) clearInterval(timer)
+    }
   }, [pathname])
 
   return null

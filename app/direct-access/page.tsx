@@ -3,7 +3,7 @@ import { readSection } from '@/lib/content'
 import { WithCharmBar } from '@/components/sections/WithCharmBar'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Direct Access Criminal Barrister London | No Solicitor Needed' },
+  title: { absolute: 'Direct Access Criminal Barrister in London' },
   description:
     'Instruct a specialist criminal barrister directly under the BSB Public Access scheme. Transparent fixed fees and expert defence. Contact Astons Law Chambers.',
   alternates: { canonical: '/direct-access' },

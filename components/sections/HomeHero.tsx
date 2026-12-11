@@ -13,11 +13,11 @@ export function HomeHero() {
     <section className="hero hero--image hero--lead" data-home-hero>
       <div className="hero__panel hero__panel--content">
         <div className="hero__panel-inner">
-          <p className="hero-eyebrow text-xs font-semibold tracking-[0.12em] uppercase text-navy-700">
-            {homeHero.heading}
-          </p>
-          <h1 className="mt-4 fluid-h1 font-semibold tracking-tight2 text-navy-950">
-            {homeHero.brand}
+          <h1 className="hero-h1-split fluid-h1 font-semibold tracking-tight2 text-navy-950">
+            <span>{homeHero.brand}</span>{' '}
+            <span className="hero-location-pill">
+              {homeHero.heading}
+            </span>
           </h1>
           <p className="mt-6 fluid-lead text-navy-700 max-w-prose">
             {homeHero.lead}

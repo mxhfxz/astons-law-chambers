@@ -1117,11 +1117,11 @@ export const components: ComponentDoc[] = [
       'Desktop ≥1024: message modal dock bottom-left when opened via [data-open-home-message]; grows upward; fields scroll; sticky submit stays visible. No backdrop. Close + Minimize.',
       'Mobile ≤1023: fullscreen below #siteHeader; bar = formHeading + Close × + separator; form below. No minimize.',
       'Modal type (open): navy-950 headings/labels/inputs; navy-700 intro/hint.',
-      'Home H1 = brand (large fluid-h1); eyebrow = .hero-eyebrow <p> (Astons Law Chambers). Mobile panel: Call Now + book text link.',
+      'Home H1 = .hero-h1-split (brand + .hero-location-pill span in HTML order; CSS order:-1 places pill above at 12% --color-navy-900 with body font styling). Mobile panel: Call Now + book text link.',
       'Copy from lib/home-hero.ts — read-only.',
       'Trust badges → .home-charm-bar under every hero (sitewide).',
       'Charm: edge-to-edge; BSB+Google share left 50% (1fr+1fr); ticker = right 50% (2fr). Soft 8s fade. Slides = getCharmSlidesForPath (CRO fallback). Desktop “Learn more” underline on hover; mobile #i-arrow-right; mobile BSB/Google height 4rem (64px).',
-      'Desktop: nav + .hero--lead + .home-charm-bar = 100vh → hero min-height calc(100vh - 72px - 5.5rem).',
+      'Desktop: sticky header (--site-header-height-desktop, 7.5rem) + .hero--lead + .home-charm-bar = 100vh → hero min-height calc(100vh - var(--site-header-height-desktop) - 5.5rem).',
     ],
     specs: [
       { label: 'Shell', value: 'hero hero--image hero--lead' },
@@ -1234,7 +1234,7 @@ export const chromeDocs = [
   {
     id: 'sticky-fab',
     name: 'Sticky bar & FAB',
-    summary: 'Sticky Call remounted 2026-12-09 — #stickyBar + #contactSheet in layout. Desktop FAB still unmounted. Home still hides #stickyBar via body:has([data-home-hero]).',
+    summary: 'Mobile #stickyBar + #contactSheet live sitewide: horizontal bottom-right (Call now + ⋮ on right), z-index 25 (below #siteHeader z-30), parks above footer via --fab-footer-lift. MobileHeroCallPill and DesktopFab unmounted.',
     guidelines: [
       'Sticky bar + contact sheet are live product chrome again (user unlock 2026-12-09).',
       'Do not remount desktop FAB or home mobile FAB stack without a further unlock.',

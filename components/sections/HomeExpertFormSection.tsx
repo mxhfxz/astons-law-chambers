@@ -1,6 +1,6 @@
 'use client'
 
-import { HomeLeadForm } from '@/components/sections/HomeLeadForm'
+import { contact } from '@/lib/contact'
 
 export function HomeExpertFormSection() {
   return (
@@ -19,9 +19,8 @@ export function HomeExpertFormSection() {
         <div className="home-expert-form__grid mt-8 md:mt-10 grid grid-cols-1 gap-10 lg:gap-16 items-start">
           <div className="pa-aside">
             <p className="text-base text-navy-700 max-w-prose">
-              With the prevalence of AI, legal information found online can be
-              confusing. Speaking to a professional can clear a lot of
-              misinformation and stress. Ghulam Humayun and Astons Law Chambers
+              Speaking to a professional can clear a lot of misinformation and
+              stress. Ghulam Humayun and Astons Law Chambers
               offer free 24/7 police station representation and initial
               consultation. For immediate support, call{' '}
               <a
@@ -77,7 +76,7 @@ export function HomeExpertFormSection() {
             <p className="mt-8 text-sm text-grey-600">
               Prefer to message? Use{' '}
               <a
-                href="https://wa.me/447922247999?text=I%20need%20legal%20support%20for..."
+                href={contact.whatsappHref}
                 data-track="whatsapp_click"
                 data-track-location="booking_urgency"
                 className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2"
@@ -98,9 +97,7 @@ export function HomeExpertFormSection() {
           </div>
 
           <div className="home-expert-form-col home-body-split__rail">
-            <div className="preview-lead-form">
-              <HomeLeadForm />
-            </div>
+            <div id="cal-callback-inline" className="cal-inline" />
             <p className="mt-3 text-xs text-grey-600">
               Booking does not imply instruction.
             </p>
