@@ -1,7 +1,11 @@
 export const homeHero = {
   heading: 'London and UK',
   brand: 'Criminal Defence Lawyers',
-  lead: 'Facing an investigation or prosecution can be daunting. Astons Law Chambers puts nearly 20 years of criminal defence experience behind you, whether at a police station or in the Crown Court.',
+  /** Two visible lines — unlock 2026-12-15 (Mahfuz exact strings). */
+  lead: [
+    'Astons Law Chambers puts nearly 20 years of criminal defence experience behind you.',
+    'Available 24/7 for emergency legal assistance and police station representation',
+  ] as const,
   /** Desktop ≥1024 — includes phone number. */
   leadSupportDesktop:
     'For emergency support or police station representation? Call us on 07922 247 999',

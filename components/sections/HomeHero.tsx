@@ -20,7 +20,10 @@ export function HomeHero() {
             </span>
           </h1>
           <p className="mt-6 fluid-lead text-navy-700 max-w-prose">
-            {homeHero.lead}
+            {homeHero.lead[0]}
+          </p>
+          <p className="mt-2 fluid-lead text-navy-700 max-w-prose">
+            {homeHero.lead[1]}
           </p>
 
           <LeadHeroCtas trackLocation="hero" />
