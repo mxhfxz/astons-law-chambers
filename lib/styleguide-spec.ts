@@ -919,7 +919,7 @@ export const components: ComponentDoc[] = [
       'Classes: hero hero--image hero--lead (+ hero--page on non-home).',
       'h1 = fluid-h1 font-semibold tracking-tight2 text-navy-950; lead = fluid-lead text-navy-700.',
       'Desktop ≥1024 CTAs: Book a Free Initial Call (.hero-cta-book btn-primary) + .hero-cta-or-call line (text-base text-navy-700 leading-relaxed, number = link style underline).',
-      'Lead CTAs: desktop .hero-cta-book.hero-cta--with-chip; mobile in-hero .hero-cta-call.hero-cta--mobile-call. Mobile book line: “Book a free consultation, or message on Whatsapp” (both links).',
+      'Lead CTAs: desktop .hero-cta-book.hero-cta--with-chip; mobile in-hero .hero-cta-call.hero-cta--mobile-call. Mobile .hero-cta-book-text: stacked “Book a free consultation” + “Or message on Whatsapp” (flex flex-col gap-2; unlock 2026-12-15).',
       'Mobile ≤1023 fold: .hero-lead-fold__hero fills under urgency / above logos; .hero__panel--content centres words+CTA. HTML pages: .hero-lead-fold__html (flex fill). No :not() fold shortcuts.',
       'Police-station: urgency banner + Call Now + WhatsApp only.',
       'Charm: .home-charm-bar sitewide; slides via getCharmSlidesForPath (CRO fallback).',
