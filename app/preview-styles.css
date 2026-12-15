@@ -84,9 +84,10 @@
       --color-hero-mint: #F1F8FE;
       --color-bg-hero-lead: var(--color-hero-mint);
       --home-charm-bar-height-desktop: 5.5rem;
-      /* Sticky header = navbar only; #policeBanner scrolls away (unlock 2026-12-15). */
+      /* Mobile: sticky nav only (banner scrolls away). Desktop md+: sticky banner + nav. */
       --site-header-height-mobile: 4rem; /* h-16 nav */
-      --site-header-height-desktop: 4.5rem; /* 72px nav */
+      --site-header-height-desktop: 7.5rem; /* md:h-12 banner + 72px nav */
+      --police-banner-height-desktop: 3rem; /* md:h-12 */
       /* Mobile fold: logos only on viewport bottom; ticker below fold */
       --home-charm-bar-logos-height-mobile: 4rem;
       --home-charm-bar-ticker-height-mobile: 4.5rem;
@@ -398,8 +399,18 @@
     .fluid-body     { font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);  line-height: 1.65; }
     .fluid-cta      { font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem); }
 
-    /* #policeBanner scrolls with the page; sticky nav is #siteHeader only
-       (unlock 2026-12-15). Mobile red attention pill: .sticky-police-pill. */
+    /* #policeBanner: mobile scrolls away (+ sticky-police-pill); desktop md+ stays sticky
+       with #siteHeader (unlock 2026-12-15). */
+    @media (min-width: 768px) {
+      #policeBanner {
+        position: sticky;
+        top: 0;
+        z-index: 31; /* above #siteHeader (z-30) */
+      }
+      #siteHeader {
+        top: var(--police-banner-height-desktop);
+      }
+    }
 
     /* Mobile header Call Now — secondary button, pill radius (unlock 2026-12-15).
        Replaces former .header-wa-icon phone glyph. md:hidden cascade fixed via
