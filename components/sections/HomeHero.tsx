@@ -4,7 +4,7 @@ import { LeadHeroMediaPanel } from '@/components/sections/LeadHeroMediaPanel'
 
 /**
  * Homepage Hero — media | light content panel (styleguide HomeHero).
- * Desktop: Book + "Or call [number]" line. Mobile: Call Now (tel:) + stacked book/Whatsapp links.
+ * Desktop + mobile: stacked book/WhatsApp text CTAs; mobile also Call Now (tel:).
  * Trust badges live in HomeCharmBar under the hero. Copy from lib/home-hero.ts only.
  * Red emergency strip is #policeBanner (sticky md+; mobile scroll-away + sticky-police-pill).
  */

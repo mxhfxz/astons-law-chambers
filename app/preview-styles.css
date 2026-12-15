@@ -87,6 +87,7 @@
       /* Mobile: sticky nav only (banner scrolls away). Desktop md+: sticky banner + nav. */
       --site-header-height-mobile: 4rem; /* h-16 nav */
       --site-header-height-desktop: 7.5rem; /* md:h-12 banner + 72px nav */
+      --police-banner-height-mobile: 2.75rem; /* #policeBanner h-11 — in flow above fold */
       --police-banner-height-desktop: 3rem; /* md:h-12 */
       /* Mobile fold: logos only on viewport bottom; ticker below fold */
       --home-charm-bar-logos-height-mobile: 4rem;
@@ -764,9 +765,9 @@
 .list-none::-webkit-details-marker,
 .list-none::marker { display: none; }
 
-/* ── Mobile contact FAB (bottom-right) ────────────────────────────────────── */
-/* Horizontal: optional btn-emergency police pill + WhatsApp FAB (unlock 2026-12-15).
-   Hidden on md+. */
+/* ── Contact FAB (bottom-right) ───────────────────────────────────────────── */
+/* Sitewide: WhatsApp FAB (white btn-secondary, icon-only). Mobile-only: police
+   pill when #policeBanner off-screen (unlock 2026-12-15). */
 
 #stickyBar {
   position: fixed;
@@ -808,7 +809,7 @@ footer[data-track-loc="footer"] {
   height: 3rem;
   padding: 0;
 }
-/* Police sticky pill — keep emergency red over .contact-bubble white fill */
+/* Police sticky pill — keep emergency red over .contact-bubble white fill; mobile only */
 .sticky-police-pill.contact-bubble {
   background: var(--color-emergency-500);
   color: #fff;
@@ -826,6 +827,11 @@ footer[data-track-loc="footer"] {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
+@media (min-width: 768px) {
+  .sticky-police-pill {
+    display: none !important;
+  }
+}
 /* WhatsApp FAB — icon-only round bubble; btn-secondary + .contact-bubble white fill */
 .sticky-wa-fab.contact-bubble {
   min-height: 3rem;
@@ -835,10 +841,6 @@ footer[data-track-loc="footer"] {
 .sticky-wa-fab.contact-bubble:focus-visible {
   outline: 2px solid var(--color-navy-900);
   outline-offset: 3px;
-}
-
-@media (min-width: 768px) {
-  #stickyBar { display: none; }
 }
 
 /* Mobile ≤1023: fixed scroll call pill — own recipe (not in-hero CTA). */
@@ -2398,12 +2400,14 @@ textarea.hero-lead-form__control {
   .hero--lead .hero__panel--media {
     display: none;
   }
-  /* Desktop: Book primary; "Or call [number]…" line beneath; mobile-only Call + Book hidden */
+  /* Desktop: same stacked text CTAs as mobile (Book / Or message WhatsApp);
+     Call Now + Book btn + Or-call line hidden — unlock 2026-12-15 */
   .hero--lead .hero-cta-stack {
     flex-direction: column;
     align-items: center;
     flex-wrap: nowrap;
     width: 100%;
+    gap: 0;
   }
   .hero--lead .hero__panel-inner {
     text-align: center;
@@ -2416,15 +2420,17 @@ textarea.hero-lead-form__control {
   .hero--lead .hero__panel-inner .hero-trust__items {
     justify-content: center;
   }
-  .hero--lead .hero-cta-book-text,
-  .hero--lead .hero-cta-or-call {
+  .hero--lead .hero-cta-book-text {
     text-align: center;
     max-width: 36rem;
     margin-inline: auto;
+    /* Stack already has mt-8 from lead; do not double the mobile Call→text gap */
+    margin-top: 0;
   }
   .hero--lead .btn.hero-cta-call,
+  .hero--lead .btn.hero-cta-book,
   .hero--lead .btn.hero-cta-book-mobile,
-  .hero--lead .hero-cta-book-text {
+  .hero--lead .hero-cta-or-call {
     display: none;
   }
   /* Desktop: Book lives in the left hero CTA — hide the right-panel booking block */
@@ -2538,7 +2544,9 @@ textarea.hero-lead-form__control {
 @media (orientation: portrait) {
   .hero { min-height: 80vh; }
 }
-/* Mobile lead fold: nav + urgency + hero + logos = 100dvh; ticker in document flow after */
+/* Mobile lead fold: police banner (in flow) + sticky nav + hero + logos = 100dvh;
+   ticker in document flow after. Cap height so hero CTA stack cannot push logos
+   below the fold (unlock 2026-12-15). */
 @media (max-width: 1023px) {
   .home-charm-bar--desktop {
     display: none !important;
@@ -2546,7 +2554,16 @@ textarea.hero-lead-form__control {
   .hero-lead-fold {
     display: flex;
     flex-direction: column;
-    min-height: calc(100dvh - var(--site-header-height-mobile));
+    /* Subtract banner: it sits above #siteHeader outside the fold on mobile */
+    min-height: calc(
+      100dvh - var(--site-header-height-mobile) - var(--police-banner-height-mobile)
+    );
+    height: calc(
+      100dvh - var(--site-header-height-mobile) - var(--police-banner-height-mobile)
+    );
+    max-height: calc(
+      100dvh - var(--site-header-height-mobile) - var(--police-banner-height-mobile)
+    );
     background-color: var(--color-bg-hero-lead);
   }
   /* 2026-12-05: Named Hero fold slot. Fills under urgency / above logos.

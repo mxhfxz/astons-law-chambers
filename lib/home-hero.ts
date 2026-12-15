@@ -16,7 +16,7 @@ export const homeHero = {
   messageAriaLabel: 'Send a message to Astons Law Chambers',
   messageHref: '/contact',
   callLabel: 'Call Now',
-  /** Mobile ≤1023 — stacked text links under Call Now. Unlock 2026-12-15. */
+  /** Desktop + mobile stacked text CTAs (desktop replaces Book btn + Or call). Unlock 2026-12-15. */
   bookInline: {
     label: 'Book a free consultation',
     /** Plain “Or ” — only whatsappLabel is the underlined link. */
