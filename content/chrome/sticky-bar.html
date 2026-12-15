@@ -1,4 +1,17 @@
   <div id="stickyBar" role="group" aria-label="Contact Astons Law Chambers">
+    <!-- Red police pill — shown when #policeBanner is off-screen (unlock 2026-12-15).
+         Classes: btn btn-sm btn-emergency contact-bubble sticky-police-pill (styleguide Button + sticky FAB chrome). -->
+    <a
+      id="policeStickyPill"
+      href="tel:+447922247999"
+      aria-label="Press for 24/7 police station representation"
+      data-track="call_click"
+      data-track-location="police_sticky_pill"
+      class="btn btn-sm btn-emergency contact-bubble sticky-police-pill"
+      hidden
+    >
+      <span>Press for 24/7 police station representation</span>
+    </a>
     <!-- Green WhatsApp FAB (replaces Call Now + More sheet) — unlock 2026-12-15 -->
     <a
       href="https://wa.me/447922247999?text=Please%20enter%20your%20name%2C%20and%20a%20brief%20explanation%20of%20your%20situation"

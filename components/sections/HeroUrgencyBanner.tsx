@@ -2,7 +2,8 @@ import { homeHero } from '@/lib/home-hero'
 
 /**
  * Legacy under-nav hero urgency strip (retired 2026-12-09).
- * Sticky `#policeBanner` in `content/chrome/header.html` is the live red bar.
+ * Scroll-away `#policeBanner` in `content/chrome/header.html` is the live red bar;
+ * mobile `#policeStickyPill` appears when it leaves the viewport.
  * Kept for styleguide / rollback only — do not remount on product heroes.
  */
 export function HeroUrgencyBanner() {
