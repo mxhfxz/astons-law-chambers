@@ -1108,9 +1108,9 @@ export const components: ComponentDoc[] = [
     status: 'Stable',
     modelFile: '.project/ui-model/Hero.md',
     summary:
-      'Homepage Hero: centred content on --color-bg-hero-lead (#F1F8FE). Desktop + mobile: no hero media image. Red strip = scroll-away #policeBanner; mobile sticky pill when off-screen.',
+      'Homepage Hero: centred content on --color-bg-hero-lead (#F1F8FE). Desktop + mobile: no hero media image. Red strip = #policeBanner (sticky on md+; scroll-away on mobile + sticky pill).',
     guidelines: [
-      'Under-nav .hero-urgency-banner retired 2026-12-09 — #policeBanner (scroll-away) + mobile sticky-police-pill are the red emergency chrome. Home eyebrow h1 = 0.8rem; brand .fluid-h1 mobile max 2rem, desktop clamp(…, 3rem).',
+      'Under-nav .hero-urgency-banner retired 2026-12-09 — #policeBanner + mobile sticky-police-pill are the red emergency chrome. Home eyebrow h1 = 0.8rem; brand .fluid-h1 mobile max 2rem, desktop clamp(…, 3rem).',
       'Desktop ≥1024: single full-width content column on --color-bg-hero-lead; .hero__panel--media display:none (img remains in DOM for SSR/SEO).',
       'Desktop content: centred copy + Book + Or-call line on mint field.',
       'Mobile ≤1023: LeadHeroCharmStack — .hero-lead-fold → .hero-lead-fold__hero (fills under urgency / above logos; content centred) + logos; WithCharmBar HTML uses .hero-lead-fold__html (flex fill, not display:contents). No :not() fold-child shortcuts. Tickers in flow below fold; desktop .home-charm-bar--desktop only.',
@@ -1127,7 +1127,7 @@ export const components: ComponentDoc[] = [
     ],
     specs: [
       { label: 'Shell', value: 'hero hero--image hero--lead' },
-      { label: 'Urgency', value: '#policeBanner scroll-away + sticky-police-pill' },
+      { label: 'Urgency', value: '#policeBanner sticky md+; mobile scroll-away + pill' },
       { label: 'Content', value: '.hero__panel--content 50%' },
       { label: 'Media', value: '.hero__panel--media hidden (desktop + mobile); token --color-bg-hero-lead' },
       { label: 'Primary CTA', value: 'btn btn-lg btn-primary btn-full' },
@@ -1179,10 +1179,10 @@ export const chromeDocs = [
   {
     id: 'site-header',
     name: 'Site header',
-    summary: 'Sticky site nav + scroll-away red police banner + mega menu + mobile menu. Not a Body Card.',
+    summary: 'Sticky site nav + red police banner (sticky on desktop; scroll-away on mobile) + mega menu + mobile menu. Not a Body Card.',
     guidelines: [
       'Chrome is not Body Card chrome — do not reuse mega/Cal facade skins as page cards.',
-      '#policeBanner sits above #siteHeader and scrolls away (unlock 2026-12-15). Sticky nav only. Copy locked; tel:+447922247999; track police_banner_desktop / police_banner_mobile.',
+      '#policeBanner sits above #siteHeader. Mobile: scrolls away + sticky-police-pill. Desktop md+: position sticky with nav (unlock 2026-12-15). Copy locked; tel:+447922247999; track police_banner_desktop / police_banner_mobile.',
       'Desktop ≥md CTA: Book a Free Initial Call (btn-sm btn-primary) only. No Call / Message in the nav bar.',
       'Mobile header: Call Now pill (btn btn-sm btn-secondary header-call-pill, tel:) next to burger — unlock 2026-12-15. Icons still allowed in sticky/FAB chrome only.',
       'Mobile menu contact block (exact labels): Call Now · Book a Free Consultation · Send a Whatsapp Message · Complete a Consultation Form; under-copy reuses FinalStrip “Available 24/7 for police station representation. Call or WhatsApp any time.”',
