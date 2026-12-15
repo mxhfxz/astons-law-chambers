@@ -1217,7 +1217,7 @@ export const chromeDocs = [
     summary: 'Mobile #stickyBar live sitewide: horizontal row — btn-emergency police pill (when #policeBanner off-screen) + white btn-secondary WhatsApp FAB. More sheet trigger removed (unlock 2026-12-15). z-index 25 (below #siteHeader z-30), parks above footer via --fab-footer-lift. MobileHeroCallPill and DesktopFab unmounted.',
     guidelines: [
       'Sticky WhatsApp FAB is live product chrome (user unlock 2026-12-15). Classes: btn btn-md btn-secondary contact-bubble contact-bubble--round sticky-wa-fab + #i-whatsapp (icon only; white bubble fill; aria-label for name).',
-      'Police sticky pill (#policeStickyPill): btn btn-sm btn-emergency contact-bubble sticky-police-pill + #i-phone (Lucide) + label exactly “Police Station Representation”; side-by-side with WhatsApp FAB; hidden while #policeBanner intersects viewport (SiteBehaviour IntersectionObserver).',
+      'Police sticky pill (#policeStickyPill): btn btn-sm btn-emergency contact-bubble sticky-police-pill + #i-phone (Lucide) + label exactly “24/7 Police Station Representation”; side-by-side with WhatsApp FAB; hidden while #policeBanner intersects viewport (SiteBehaviour IntersectionObserver).',
       'Do not remount More/contactSheet toggle, desktop FAB, or home mobile FAB stack without a further unlock.',
       'Hero mobile primary Call may still carry chip (see Hero). Header Call Now is the secondary pill, not an icon.',
       'Markup: content/chrome/sticky-bar.html via components/site/chrome.tsx. contact-sheet.html remains mounted but has no trigger.',
