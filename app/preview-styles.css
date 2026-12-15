@@ -806,6 +806,7 @@ footer[data-track-loc="footer"] {
   padding-inline: 0.875rem;
   white-space: nowrap;
   flex-shrink: 1;
+  gap: 0.5rem;
 }
 .sticky-police-pill.contact-bubble:hover {
   background: var(--color-emergency-600);
@@ -814,13 +815,14 @@ footer[data-track-loc="footer"] {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
-/* WhatsApp FAB — keep brand green over .contact-bubble white fill */
+/* WhatsApp FAB — icon-only round bubble; keep brand green over .contact-bubble white fill */
 .sticky-wa-fab.contact-bubble {
   background: var(--color-whatsapp);
   color: #fff;
   border-color: transparent;
   min-height: 3rem;
-  padding-inline: 1rem;
+  padding-inline: 0;
+  justify-content: center;
 }
 .sticky-wa-fab.contact-bubble:hover {
   background: var(--color-whatsapp-dark);
