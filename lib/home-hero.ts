@@ -19,7 +19,9 @@ export const homeHero = {
   /** Mobile ≤1023 — stacked text links under Call Now. Unlock 2026-12-15. */
   bookInline: {
     label: 'Book a free consultation',
-    whatsappLabel: 'Or message on Whatsapp',
+    /** Plain “Or ” — only whatsappLabel is the underlined link. */
+    whatsappBefore: 'Or ',
+    whatsappLabel: 'message on Whatsapp',
   },
   orCall: {
     before: 'Or call ',

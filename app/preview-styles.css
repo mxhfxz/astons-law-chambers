@@ -1482,6 +1482,8 @@ footer[data-track-loc="footer"] {
     align-items: center;
     flex-direction: column;
     width: 100%;
+    /* Gap cleared so .hero-cta-book-text mt-8 (=2rem) is exact Call→text spacing — unlock 2026-12-15 */
+    gap: 0;
   }
   .hero--lead .hero-cta-stack .hero-cta-call.hero-cta--mobile-call {
     width: 100%;
