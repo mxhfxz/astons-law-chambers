@@ -84,7 +84,6 @@ export const styleguideNav = [
       { id: 'card', label: 'Card' },
       { id: 'home-hero', label: 'HomeHero' },
       { id: 'eligibility-indicator', label: 'EligibilityIndicator' },
-      { id: 'consent-banner', label: 'ConsentBanner' },
     ],
   },
   {
@@ -214,7 +213,6 @@ export const codeInventory: {
       { path: 'components/legal-aid/EligibilityIndicator.tsx', role: 'Interactive eligibility tool', connects: 'EligibilityIndicator / Body', status: 'active' },
       { path: 'components/site/chrome.tsx', role: 'Mounts sprite/header/footer/sticky/FAB HTML', connects: 'Chrome', status: 'active' },
       { path: 'components/site/SiteBehaviour.tsx', role: 'Mega menu, mobile nav, tracking, Cal embed', connects: 'SiteBehaviour / Chrome', status: 'active' },
-      { path: 'components/site/ConsentBanner.tsx', role: 'Analytics consent banner', connects: 'ConsentBanner', status: 'active' },
     ],
   },
   {
@@ -1173,29 +1171,6 @@ export const components: ComponentDoc[] = [
     ],
     toc: ['guidelines', 'specifications', 'code'],
   },
-  {
-    id: 'consent-banner',
-    name: 'ConsentBanner',
-    status: 'Stable',
-    modelFile: '— (site chrome)',
-    summary: 'Analytics cookie consent banner. Site-wide; hidden on /styleguide.',
-    guidelines: [
-      'Site chrome — not a Body Card.',
-      'Mobile: fixed full-width bottom modal (sheet). Desktop: fixed bottom-left card.',
-      'Do not invent alternate consent UIs or marketing cookie walls.',
-      'Hidden with other chrome on /styleguide.',
-    ],
-    specs: [
-      { label: 'Mount', value: 'app/layout.tsx when !isStyleguide' },
-      { label: 'Mobile', value: 'position:fixed; bottom:0; full width; z-index 46' },
-      { label: 'Desktop ≥768', value: 'bottom-left card 320px; z-index 35' },
-    ],
-    code: [
-      { label: 'TSX', path: 'components/site/ConsentBanner.tsx', note: 'Accept / decline' },
-      { label: 'Layout', path: 'app/layout.tsx', note: 'Conditional mount' },
-    ],
-    toc: ['guidelines', 'specifications', 'code'],
-  },
 ]
 
 export const chromeDocs = [
@@ -1259,7 +1234,6 @@ export const chromeDocs = [
       'Do not move tracking into page components without unlock.',
       'Journey + analytics helpers live in lib/ — this file wires them to the DOM.',
       'Cal embed events stay here; server truth is app/api/webhooks/cal.',
-      'ConsentBanner: sets body.has-consent-banner and --consent-banner-offset while the cookie sheet is visible.',
     ],
     code: [
       { label: 'TSX', path: 'components/site/SiteBehaviour.tsx', note: 'Client behaviours' },
@@ -1409,10 +1383,6 @@ export const recipeGraph: Record<string, RecipeGraphEntry> = {
       'app/legal-aid/eligibility/page.tsx',
     ],
   },
-  'consent-banner': {
-    related: ['site-behaviour', 'site-header'],
-    openFirst: ['components/site/ConsentBanner.tsx', 'app/layout.tsx'],
-  },
   'pattern-tldr': {
     related: ['body', 'article-header'],
     openFirst: ['content/sections/fees.html', '.project/ui-model/Body.md'],
@@ -1451,7 +1421,7 @@ export const recipeGraph: Record<string, RecipeGraphEntry> = {
     ],
   },
   'site-behaviour': {
-    related: ['site-header', 'conversion', 'consent-banner'],
+    related: ['site-header', 'conversion'],
     openFirst: [
       'components/site/SiteBehaviour.tsx',
       'lib/analytics.ts',
@@ -1496,8 +1466,8 @@ export const recipeGraph: Record<string, RecipeGraphEntry> = {
     openFirst: ['lib/styleguide-spec.ts'],
   },
   accessibility: {
-    related: ['button', 'consent-banner', 'sticky-fab'],
-    openFirst: ['hooks/useReducedMotion.ts', 'components/site/ConsentBanner.tsx'],
+    related: ['button', 'sticky-fab'],
+    openFirst: ['hooks/useReducedMotion.ts'],
   },
 }
 
@@ -1520,7 +1490,6 @@ const CONNECTS_TO_RECIPE: Record<string, string> = {
   Button: 'button',
   Card: 'card',
   EligibilityIndicator: 'eligibility-indicator',
-  ConsentBanner: 'consent-banner',
   Chrome: 'site-header',
   'Site header': 'site-header',
   'Site footer': 'site-footer',
@@ -1568,7 +1537,6 @@ function buildPathToRecipes(): { path: string; recipeIds: string[]; labels: stri
           (part.includes('FinalStrip') ? 'final-strip' : undefined) ||
           (part.includes('HomeHero') ? 'home-hero' : undefined) ||
           (part.includes('Eligibility') ? 'eligibility-indicator' : undefined) ||
-          (part.includes('Consent') ? 'consent-banner' : undefined) ||
           (part.includes('SiteBehaviour') || part.includes('track') || part.includes('analytics')
             ? 'site-behaviour'
             : undefined) ||
