@@ -3,9 +3,8 @@
 // Client-side behaviour for the ported site. This is the prototype's
 // foot-of-body script (preview/index.html) minus the hash router — Next.js
 // App Router handles routing now. Listeners on persistent chrome are wired
-// once; per-route work (GA page_view, cal facade) re-runs on
-// pathname change.
-import { useEffect, useRef } from 'react'
+// once; per-route work (cal facade) re-runs on pathname change.
+import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { track as vaTrack } from '@vercel/analytics'
 import { getCtaType, getPageType } from '@/lib/analytics'
@@ -13,7 +12,6 @@ import { getJourneyAttribution, recordPageView } from '@/lib/journey'
 
 declare global {
   interface Window {
-    gtag?: (...args: unknown[]) => void
     Cal?: { ns?: Record<string, (action: string, cfg: unknown) => void> }
   }
 }
@@ -63,18 +61,6 @@ function emitBookingAnalytics(
     vaTrack(name, props)
   } catch {
     /* no-op */
-  }
-  if (typeof window.gtag === 'function') {
-    try {
-      window.gtag('event', name, {
-        ...props,
-        event_category: 'engagement',
-        event_label: placement,
-        location: placement,
-      })
-    } catch {
-      /* no-op */
-    }
   }
 }
 
@@ -126,12 +112,8 @@ function ensureCalBookingListeners(): () => void {
 
 export function SiteBehaviour() {
   const pathname = usePathname()
-  // The GA4 config call (layout.tsx) already sends the page_view for the
-  // first load via send_page_view. Only client-side route changes need a
-  // manual one — firing on mount as well would double-count every entry.
-  const firstRoute = useRef(true)
 
-  // One-time: chrome interactivity + delegated GA tracking.
+  // One-time: chrome interactivity + delegated Vercel Analytics tracking.
   useEffect(() => {
     const yearEl = document.getElementById('footerYear')
     if (yearEl) yearEl.textContent = String(new Date().getFullYear())
@@ -281,15 +263,30 @@ export function SiteBehaviour() {
       document.documentElement.style.removeProperty('--fab-footer-lift')
     })
 
-    // --- GA4 delegated click tracking -------------------------------------
-    const track = (name: string, params: Record<string, unknown>) => {
-      if (typeof window.gtag !== 'function') return
-      try {
-        window.gtag('event', name, params)
-      } catch {
-        /* no-op */
+    // --- Police sticky pill: show when #policeBanner leaves the viewport -----
+    const policeBanner = document.getElementById('policeBanner')
+    const policePill = document.getElementById('policeStickyPill')
+    if (policeBanner && policePill && typeof IntersectionObserver !== 'undefined') {
+      const setPolicePill = (bannerVisible: boolean) => {
+        policePill.hidden = bannerVisible
       }
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0]
+          setPolicePill(!!entry?.isIntersecting)
+        },
+        { threshold: 0 },
+      )
+      io.observe(policeBanner)
+      cleanups.push(() => {
+        io.disconnect()
+        policePill.hidden = true
+      })
+    } else if (policePill) {
+      policePill.hidden = true
     }
+
+    // --- Vercel Analytics delegated click tracking -----------------------
     const onClickCapture = (e: MouseEvent) => {
       const target = (e.target as HTMLElement)?.closest('a, button') as HTMLElement | null
       if (!target) return
@@ -306,27 +303,6 @@ export function SiteBehaviour() {
         const wrap = target.closest('[data-track-loc]') as HTMLElement | null
         placement = wrap?.dataset.trackLoc || 'unspecified'
       }
-      // Outbound destination — only for off-platform links so reports can
-      // group by destination without polluting on-site clicks.
-      const isOutbound =
-        href.startsWith('tel:') ||
-        href.startsWith('https://wa.me/') ||
-        href.includes('cal.com')
-      const params: Record<string, unknown> = {
-        // GA4-native funnel dimensions (the useful ones).
-        cta_type: getCtaType(name),
-        placement,
-        page_type: getPageType(window.location.pathname),
-        page_path: window.location.pathname,
-        // Legacy UA-style fields kept for back-compat with anything built on
-        // event_label / location. GA4 ignores them in the standard UI; they
-        // cost nothing and avoid breaking older custom reports.
-        event_category: 'engagement',
-        event_label: placement,
-        location: placement,
-      }
-      if (isOutbound) params.outbound_url = href
-      track(name, params)
 
       // Remember which Book control opened the embed so completion events
       // can attribute to that placement (hero, header, sticky, …).
@@ -334,28 +310,38 @@ export function SiteBehaviour() {
         rememberBookPlacement(placement)
       }
 
-      // --- Vercel Analytics custom event ---------------------------------
-      // Same event name + cta_type + placement as GA4 (one taxonomy), plus
-      // session funnel attribution so the Vercel dashboard shows which path
-      // the visitor followed before contacting. Property values are
-      // string|number only (Vercel requirement). vaTrack no-ops safely when
-      // Analytics isn't mounted and console-logs in development.
+      // Property values are string|number only (Vercel requirement).
+      // vaTrack no-ops safely when Analytics isn't mounted and console-logs
+      // in development.
       const attr = getJourneyAttribution()
-      vaTrack(name, {
-        cta_type: getCtaType(name),
-        placement,
-        page_type: getPageType(window.location.pathname),
-        page_path: window.location.pathname,
-        funnel: attr.funnel,
-        entry_page: attr.entry,
-        journey: attr.journey,
-        steps: attr.steps,
-      })
+      try {
+        vaTrack(name, {
+          cta_type: getCtaType(name),
+          placement,
+          page_type: getPageType(window.location.pathname),
+          page_path: window.location.pathname,
+          funnel: attr.funnel,
+          entry_page: attr.entry,
+          journey: attr.journey,
+          steps: attr.steps,
+        })
+      } catch {
+        /* no-op */
+      }
     }
     document.addEventListener('click', onClickCapture, { capture: true })
-    mobileToggle?.addEventListener('click', () =>
-      track('mobile_menu_toggle', { event_label: 'primary_nav' }),
-    )
+    mobileToggle?.addEventListener('click', () => {
+      try {
+        vaTrack('mobile_menu_toggle', {
+          cta_type: getCtaType('mobile_menu_toggle'),
+          placement: 'primary_nav',
+          page_type: getPageType(window.location.pathname),
+          page_path: window.location.pathname,
+        })
+      } catch {
+        /* no-op */
+      }
+    })
 
     // --- Cal.com element-click popup --------------------------------------
     // "Book" buttons carry data-cal-link / data-cal-namespace / data-cal-config
@@ -405,7 +391,7 @@ export function SiteBehaviour() {
     }
   }, [])
 
-  // Per-route: GA page_view, cal.com facade, close mobile menu.
+  // Per-route: cal.com facade, close mobile menu.
   useEffect(() => {
     // Record the page in the session journey first — on the first mount this
     // captures the landing page, on later runs each subsequent step. Powers
@@ -423,17 +409,6 @@ export function SiteBehaviour() {
 
     // Recompute sticky bar visibility & footer stop immediately on route change
     window.dispatchEvent(new Event('scroll'))
-
-    if (firstRoute.current) {
-      firstRoute.current = false
-    } else if (typeof window.gtag === 'function') {
-      window.gtag('event', 'page_view', {
-        page_path: pathname,
-        page_location: window.location.href,
-        page_title: document.title,
-        page_type: getPageType(pathname),
-      })
-    }
 
     // Cal.com inline embed — auto-mount when #cal-callback-inline is visible,
     // or mount on click if a #cal-load-btn facade is present.

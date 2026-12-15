@@ -84,9 +84,11 @@
       --color-hero-mint: #F1F8FE;
       --color-bg-hero-lead: var(--color-hero-mint);
       --home-charm-bar-height-desktop: 5.5rem;
-      /* Sticky header = police banner + navbar (restored 2026-12-09). */
-      --site-header-height-mobile: 6.75rem; /* h-11 banner + h-16 nav */
+      /* Mobile: sticky nav only (banner scrolls away). Desktop md+: sticky banner + nav. */
+      --site-header-height-mobile: 4rem; /* h-16 nav */
       --site-header-height-desktop: 7.5rem; /* md:h-12 banner + 72px nav */
+      --police-banner-height-mobile: 2.75rem; /* #policeBanner h-11 — in flow above fold */
+      --police-banner-height-desktop: 3rem; /* md:h-12 */
       /* Mobile fold: logos only on viewport bottom; ticker below fold */
       --home-charm-bar-logos-height-mobile: 4rem;
       --home-charm-bar-ticker-height-mobile: 4.5rem;
@@ -398,12 +400,29 @@
     .fluid-body     { font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);  line-height: 1.65; }
     .fluid-cta      { font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem); }
 
-    /* Police banner — pinned below the navbar, always visible.
-       Positioning and colours come from utility classes on the element;
-       no transform, no scroll show/hide. */
+    /* #policeBanner: mobile scrolls away (+ sticky-police-pill); desktop md+ stays sticky
+       with #siteHeader (unlock 2026-12-15). */
+    @media (min-width: 768px) {
+      #policeBanner {
+        position: sticky;
+        top: 0;
+        z-index: 31; /* above #siteHeader (z-30) */
+      }
+      #siteHeader {
+        top: var(--police-banner-height-desktop);
+      }
+    }
 
-    /* Mobile header WhatsApp — borderless icon (matches menu weight), with
-       horizontal padding so the tap target doesn’t collide with the hamburger. */
+    /* Mobile header Call Now — secondary button, pill radius (unlock 2026-12-15).
+       Replaces former .header-wa-icon phone glyph. md:hidden cascade fixed via
+       .btn.md\:hidden below. */
+    .header-call-pill {
+      border-radius: 9999px;
+      flex-shrink: 0;
+      margin-inline-end: 0.125rem;
+    }
+
+    /* Legacy header phone icon — kept for any residual markup; unused on product. */
     .header-wa-icon {
       display: inline-flex;
       align-items: center;
@@ -450,7 +469,7 @@
     #mobileMenuToggle[aria-expanded="true"] .burger-bar:nth-child(3) { top: 7px; transform: rotate(-45deg); }
     @media (prefers-reduced-motion: reduce) { .burger-bar { transition: none; } }
 
-    /* Open menu fills below sticky header (banner + navbar). */
+    /* Open menu fills below sticky nav (banner scrolls away). */
     #mobileMenu { position: fixed; inset: var(--site-header-height-mobile) 0 0 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     /* Scroll lock — scoped to mobile so a mobile→desktop resize while the
        menu is open cannot strand the lock. */
@@ -746,17 +765,15 @@
 .list-none::-webkit-details-marker,
 .list-none::marker { display: none; }
 
-/* ── Mobile contact bubbles (bottom centre) ───────────────────────────────── */
-/* Two floating Secondary Buttons (.btn-secondary: white fill, grey outline, soft
-   shadow) anchored bottom-centre, stacked: round ⋮ (opens #contactSheet) then
-   "Call now" pill. Always visible on mobile. Clears the iOS home indicator via
-   env(safe-area-inset-bottom). Hidden on md+. */
+/* ── Contact FAB (bottom-right) ───────────────────────────────────────────── */
+/* Sitewide: WhatsApp FAB (white btn-secondary, icon-only). Mobile-only: police
+   pill when #policeBanner off-screen (unlock 2026-12-15). */
 
 #stickyBar {
   position: fixed;
   right: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom) + var(--fab-footer-lift, 0px));
-  /* Below #siteHeader (z-30: red banner + nav) so header always sits on top */
+  /* Below #siteHeader (z-30 sticky nav) so header always sits on top */
   z-index: 25;
   display: flex;
   flex-direction: row;
@@ -781,12 +798,6 @@
 footer[data-track-loc="footer"] {
   padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
-/* Mobile consent sheet: same 1rem gap above banner; snap when dismissed (no motion). */
-@media (max-width: 767px) {
-  body.has-consent-banner #stickyBar {
-    bottom: calc(1rem + env(safe-area-inset-bottom) + var(--consent-banner-offset, 0px) + var(--fab-footer-lift, 0px));
-  }
-}
 
 .contact-bubble {
   background: var(--color-white);
@@ -798,9 +809,38 @@ footer[data-track-loc="footer"] {
   height: 3rem;
   padding: 0;
 }
-
+/* Police sticky pill — keep emergency red over .contact-bubble white fill; mobile only */
+.sticky-police-pill.contact-bubble {
+  background: var(--color-emergency-500);
+  color: #fff;
+  border-color: transparent;
+  min-height: 3rem;
+  padding-inline: 0.875rem;
+  white-space: nowrap;
+  flex-shrink: 1;
+  gap: 0.5rem;
+}
+.sticky-police-pill.contact-bubble:hover {
+  background: var(--color-emergency-600);
+}
+.sticky-police-pill.contact-bubble:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 @media (min-width: 768px) {
-  #stickyBar { display: none; }
+  .sticky-police-pill {
+    display: none !important;
+  }
+}
+/* WhatsApp FAB — icon-only round bubble; btn-secondary + .contact-bubble white fill */
+.sticky-wa-fab.contact-bubble {
+  min-height: 3rem;
+  padding-inline: 0;
+  justify-content: center;
+}
+.sticky-wa-fab.contact-bubble:focus-visible {
+  outline: 2px solid var(--color-navy-900);
+  outline-offset: 3px;
 }
 
 /* Mobile ≤1023: fixed scroll call pill — own recipe (not in-hero CTA). */
@@ -835,8 +875,7 @@ footer[data-track-loc="footer"] {
     position: fixed;
     right: 1rem;
     bottom: calc(
-      1rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-offset, 0px) +
-        var(--fab-footer-lift, 0px)
+      1rem + env(safe-area-inset-bottom, 0px) + var(--fab-footer-lift, 0px)
     );
     z-index: 47;
     box-shadow: var(--sticky-pill-shadow);
@@ -1468,6 +1507,8 @@ footer[data-track-loc="footer"] {
     align-items: center;
     flex-direction: column;
     width: 100%;
+    /* Gap cleared so .hero-cta-book-text mt-8 (=2rem) is exact Call→text spacing — unlock 2026-12-15 */
+    gap: 0;
   }
   .hero--lead .hero-cta-stack .hero-cta-call.hero-cta--mobile-call {
     width: 100%;
@@ -1588,9 +1629,6 @@ footer[data-track-loc="footer"] {
     pointer-events: auto;
     transform: none;
     transition: none;
-  }
-  body.has-consent-banner .hero-mobile-fabs {
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-offset, 0px));
   }
   .hero-mobile-fabs__triggers {
     display: flex;
@@ -2003,7 +2041,7 @@ textarea.hero-lead-form__control {
    Mobile ≤1023: fullscreen under header. Desktop ≥1024: dock bottom-right, no dim. */
 .hero-lead-form-modal {
   position: fixed;
-  inset: var(--site-header-height-mobile) 0 0; /* below sticky header (banner + nav) */
+  inset: var(--site-header-height-mobile) 0 0; /* below sticky nav */
   z-index: 55; /* above #stickyBar / .hero-mobile-fabs (47) */
   display: flex;
   flex-direction: column;
@@ -2362,12 +2400,14 @@ textarea.hero-lead-form__control {
   .hero--lead .hero__panel--media {
     display: none;
   }
-  /* Desktop: Book primary; "Or call [number]…" line beneath; mobile-only Call + Book hidden */
+  /* Desktop: same stacked text CTAs as mobile (Book / Or message WhatsApp);
+     Call Now + Book btn + Or-call line hidden — unlock 2026-12-15 */
   .hero--lead .hero-cta-stack {
     flex-direction: column;
     align-items: center;
     flex-wrap: nowrap;
     width: 100%;
+    gap: 0;
   }
   .hero--lead .hero__panel-inner {
     text-align: center;
@@ -2380,15 +2420,17 @@ textarea.hero-lead-form__control {
   .hero--lead .hero__panel-inner .hero-trust__items {
     justify-content: center;
   }
-  .hero--lead .hero-cta-book-text,
-  .hero--lead .hero-cta-or-call {
+  .hero--lead .hero-cta-book-text {
     text-align: center;
     max-width: 36rem;
     margin-inline: auto;
+    /* Stack already has mt-8 from lead; do not double the mobile Call→text gap */
+    margin-top: 0;
   }
   .hero--lead .btn.hero-cta-call,
+  .hero--lead .btn.hero-cta-book,
   .hero--lead .btn.hero-cta-book-mobile,
-  .hero--lead .hero-cta-book-text {
+  .hero--lead .hero-cta-or-call {
     display: none;
   }
   /* Desktop: Book lives in the left hero CTA — hide the right-panel booking block */
@@ -2502,7 +2544,9 @@ textarea.hero-lead-form__control {
 @media (orientation: portrait) {
   .hero { min-height: 80vh; }
 }
-/* Mobile lead fold: nav + urgency + hero + logos = 100dvh; ticker in document flow after */
+/* Mobile lead fold: police banner (in flow) + sticky nav + hero + logos = 100dvh;
+   ticker in document flow after. Cap height so hero CTA stack cannot push logos
+   below the fold (unlock 2026-12-15). */
 @media (max-width: 1023px) {
   .home-charm-bar--desktop {
     display: none !important;
@@ -2510,7 +2554,16 @@ textarea.hero-lead-form__control {
   .hero-lead-fold {
     display: flex;
     flex-direction: column;
-    min-height: calc(100dvh - var(--site-header-height-mobile));
+    /* Subtract banner: it sits above #siteHeader outside the fold on mobile */
+    min-height: calc(
+      100dvh - var(--site-header-height-mobile) - var(--police-banner-height-mobile)
+    );
+    height: calc(
+      100dvh - var(--site-header-height-mobile) - var(--police-banner-height-mobile)
+    );
+    max-height: calc(
+      100dvh - var(--site-header-height-mobile) - var(--police-banner-height-mobile)
+    );
     background-color: var(--color-bg-hero-lead);
   }
   /* 2026-12-05: Named Hero fold slot. Fills under urgency / above logos.
@@ -3087,11 +3140,11 @@ textarea.hero-lead-form__control {
 }
 
 /* ── Practice-area body: sticky aside + get-in-touch banner (2026-06-09) ───── */
-/* Desktop: aside pins below sticky header (banner 3rem + nav 4.5rem) + 1rem gap. */
+/* Desktop: aside pins below sticky nav + 1rem gap. */
 @media (min-width: 1024px) {
   .pa-aside {
     position: sticky;
-    top: 8.5rem;
+    top: calc(var(--site-header-height-desktop) + 1rem);
   }
 }
 
@@ -3135,121 +3188,6 @@ textarea.hero-lead-form__control {
   .cta-actions > div > a {
     width: auto;
   }
-}
-
-/* ── Cookie consent banner ─────────────────────────────────────────────────── */
-/* Mobile: fixed bottom modal (full-width sheet). Desktop: fixed bottom-left
-   card. Mounted in layout between SiteHeader and main; position:fixed takes
-   it out of flow on both breakpoints. */
-#consentBanner {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 46;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
-  background: var(--color-offwhite);
-  border-top: 1px solid #D1D5DB;
-  box-shadow: 0 -8px 32px rgba(14, 22, 40, 0.12);
-}
-
-@media (min-width: 768px) {
-  #consentBanner {
-    left: 1.5rem;
-    right: auto;
-    bottom: 1.5rem;
-    z-index: 35;
-    width: 320px;
-    align-items: flex-start;
-    padding: 16px;
-    border: 1px solid #D1D5DB;
-    border-top: 1px solid #D1D5DB;
-    border-radius: 8px;
-    box-shadow: 0 8px 32px rgba(14, 22, 40, 0.12);
-    transform: translateY(12px);
-    opacity: 0;
-    animation: cbFadeUp 280ms cubic-bezier(0.32, 0, 0.2, 1) 700ms both;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #consentBanner {
-    animation: none;
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes cbFadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.consent-banner-text {
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--color-navy-700);
-  flex: 1;
-}
-
-.consent-banner-link {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.consent-banner-link:hover { color: var(--color-navy-950); }
-
-.consent-banner-actions {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  width: 100%;
-  flex-shrink: 0;
-}
-
-.consent-btn {
-  flex: 1;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1;
-  padding: 10px 14px;
-  border-radius: 4px;
-  cursor: pointer;
-  border: 1.5px solid transparent;
-  transition: background-color 0.12s ease;
-  white-space: nowrap;
-  text-align: center;
-}
-@media (min-width: 768px) {
-  .consent-btn {
-    flex: unset;
-    padding: 7px 14px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .consent-btn { transition: none; }
-}
-
-.consent-btn-accept {
-  background: var(--color-navy-900);
-  color: #fff;
-  border-color: var(--color-navy-900);
-}
-.consent-btn-accept:hover { background: var(--color-navy-800); }
-
-.consent-btn-decline {
-  background: transparent;
-  color: var(--color-navy-700);
-  border-color: #D1D5DB;
-}
-.consent-btn-decline:hover {
-  background: #F3F4F6;
-  color: var(--color-navy-950);
-  border-color: #9CA3AF;
 }
 
 /* Decorative mark for secondary-page right panels.
@@ -3425,8 +3363,7 @@ textarea.hero-lead-form__control {
 body:has([data-page="styleguide"]) #siteHeader,
 body:has([data-page="styleguide"]) footer,
 body:has([data-page="styleguide"]) #stickyBar,
-body:has([data-page="styleguide"]) #desktopFab,
-body:has([data-page="styleguide"]) #consentBanner {
+body:has([data-page="styleguide"]) #desktopFab {
   display: none !important;
 }
 

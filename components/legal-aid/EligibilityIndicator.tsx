@@ -6,7 +6,7 @@
 // conversion trio (phone -> WhatsApp -> cal.com). 100% client-side: answers are
 // held in component state only, never transmitted, stored, or sent to cal.com.
 // No analytics fire on answers or results — only the site-wide delegated
-// data-track listener on the CTA links (GA4 + Vercel), identical to every page.
+// data-track listener on the CTA links (Vercel Analytics), identical to every page.
 // All visible strings come from lib/legal-aid-eligibility.ts (DRAFT copy).
 //
 // UI (user wireframe 2026-07-03): an accordion of all four questions. Selecting

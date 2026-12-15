@@ -1,24 +1,26 @@
   <div id="stickyBar" role="group" aria-label="Contact Astons Law Chambers">
+    <!-- Red police pill — shown when #policeBanner is off-screen (unlock 2026-12-15).
+         Lucide #i-phone + label. Classes: btn btn-sm btn-emergency contact-bubble sticky-police-pill. -->
     <a
+      id="policeStickyPill"
       href="tel:+447922247999"
-      aria-label="Call Astons Law Chambers on 07922 247 999"
+      aria-label="24/7 Police Station Representation"
       data-track="call_click"
-      data-track-location="sticky_bar"
-      class="btn btn-md btn-secondary contact-bubble"
+      data-track-location="police_sticky_pill"
+      class="btn btn-sm btn-emergency contact-bubble sticky-police-pill md:hidden"
+      hidden
     >
       <svg class="w-[18px] h-[18px] shrink-0" aria-hidden="true"><use href="#i-phone"/></svg>
-      <span>Call now</span>
+      <span>24/7 Police Station Representation</span>
     </a>
-    <button
-      type="button"
-      id="contactSheetToggle"
-      aria-label="More options to contact Astons Law Chambers"
-      aria-haspopup="dialog"
-      aria-expanded="false"
-      aria-controls="contactSheet"
-      data-track-location="sticky_bar_more"
-      class="btn btn-md btn-secondary contact-bubble contact-bubble--round"
+    <!-- WhatsApp FAB — icon only, btn-secondary + white contact-bubble (unlock 2026-12-15). -->
+    <a
+      href="https://wa.me/447922247999?text=Please%20enter%20your%20name%2C%20and%20a%20brief%20explanation%20of%20your%20situation"
+      aria-label="Message Astons Law Chambers on WhatsApp"
+      data-track="whatsapp_click"
+      data-track-location="sticky_bar"
+      class="btn btn-md btn-secondary contact-bubble contact-bubble--round sticky-wa-fab"
     >
-      <svg class="w-[18px] h-[18px] shrink-0" aria-hidden="true"><use href="#i-more-horizontal"/></svg>
-    </button>
+      <svg class="w-[18px] h-[18px] shrink-0" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+    </a>
   </div>

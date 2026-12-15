@@ -7,7 +7,7 @@ import {
 import { homeCharmSlides, type CharmSlide } from '@/lib/home-charm'
 
 /**
- * Mobile ≤1023: hero-lead-fold = nav + urgency + hero + logos = 100dvh; ticker next in document.
+ * Mobile ≤1023: hero-lead-fold = 100dvh − sticky nav − in-flow #policeBanner; logos above fold; ticker next.
  * Desktop ≥1024: logos + ticker in .home-charm-bar--desktop (unchanged strip).
  *
  * 2026-12-05: Always wrap the hero in .hero-lead-fold__hero so Home (direct

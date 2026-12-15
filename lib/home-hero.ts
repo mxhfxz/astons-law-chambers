@@ -1,13 +1,14 @@
 export const homeHero = {
   heading: 'London and UK',
   brand: 'Criminal Defence Lawyers',
-  lead: 'Facing an investigation or prosecution can be daunting. Astons Law Chambers puts nearly 20 years of criminal defence experience behind you, whether at a police station or in the Crown Court.',
+  /** Unlock 2026-12-15 (Mahfuz exact string; first paragraph dropped same day). */
+  lead: 'Available 24/7 for emergency legal assistance and police station representation',
   /** Desktop ≥1024 — includes phone number. */
   leadSupportDesktop:
     'For emergency support or police station representation? Call us on 07922 247 999',
   /** Mobile ≤1023 — urgency banner (tel: link). */
   leadSupportMobile:
-    'Press to call for Emergency or Police Station Representation',
+    'Press for 24/7 police station representation',
   bookingLabel: 'Book a Free Initial Call',
   bookingAriaLabel: 'Book a consultation with Astons Law Chambers',
   bookingHref: 'https://cal.com/astonslaw/callback?overlayCalendar=true',
@@ -15,11 +16,12 @@ export const homeHero = {
   messageAriaLabel: 'Send a message to Astons Law Chambers',
   messageHref: '/contact',
   callLabel: 'Call Now',
-  /** Mobile ≤1023 — text link under the Call button. */
+  /** Desktop + mobile stacked text CTAs (desktop replaces Book btn + Or call). Unlock 2026-12-15. */
   bookInline: {
-    before: 'Or ',
-    label: 'book a free consultation',
-    after: '',
+    label: 'Book a free consultation',
+    /** Plain “Or ” — only whatsappLabel is the underlined link. */
+    whatsappBefore: 'Or ',
+    whatsappLabel: 'message on Whatsapp',
   },
   orCall: {
     before: 'Or call ',

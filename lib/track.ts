@@ -1,16 +1,10 @@
 // Shared client analytics — mirrors SiteBehaviour click tracking so form
-// funnel events use the same GA4 + Vercel Analytics taxonomy.
-// Safe no-ops when gtag / Analytics are unavailable. Never send PII.
+// funnel events use the same Vercel Analytics taxonomy.
+// Safe no-op when Analytics is unavailable. Never send PII.
 
 import { track as vaTrack } from '@vercel/analytics'
 import { getCtaType, getPageType } from '@/lib/analytics'
 import { getJourneyAttribution } from '@/lib/journey'
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void
-  }
-}
 
 type TrackProps = Record<string, string | number | boolean | undefined>
 
@@ -24,25 +18,6 @@ export function trackEvent(
     typeof props.placement === 'string' ? props.placement : 'hero_lead_form'
   const pagePath = window.location.pathname
   const pageType = getPageType(pagePath)
-
-  const gaParams: Record<string, unknown> = {
-    cta_type: getCtaType(name),
-    placement,
-    page_type: pageType,
-    page_path: pagePath,
-    event_category: 'engagement',
-    event_label: placement,
-    location: placement,
-    ...props,
-  }
-
-  if (typeof window.gtag === 'function') {
-    try {
-      window.gtag('event', name, gaParams)
-    } catch {
-      /* no-op */
-    }
-  }
 
   const attr = getJourneyAttribution()
   const vaProps: Record<string, string | number> = {

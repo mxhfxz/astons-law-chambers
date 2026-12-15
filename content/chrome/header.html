@@ -1,39 +1,38 @@
-  <header class="sticky top-0 z-30 bg-white" id="siteHeader">
-    <!-- Police-station banner — first row of the sticky header, above the
-         navbar. In normal flow, so navbar + banner pin as one unit.
-         Restored 2026-12-09 (was removed 2026-11-14 for a timed test). -->
-    <div
-      id="policeBanner"
-      class="bg-emergency-500 text-white"
-      role="region"
-      aria-label="Police station support"
-    >
-      <div class="max-w-wide mx-auto px-6 h-11 md:h-12 flex items-center justify-center gap-4 text-sm md:text-[15px] font-medium">
-        <!-- Desktop / tablet: one cohesive sentence, the whole bar is tappable -->
-        <a
-          href="tel:+447922247999"
-          data-track="call_click"
-          data-track-location="police_banner_desktop"
-          class="hidden sm:inline-flex items-center gap-3 tracking-tightish hover:underline underline-offset-4 decoration-1"
-        >
-          <span>Available 24/7 for police station support — <span class="font-semibold">Call 07922 247 999 now</span></span>
-          <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-        </a>
+  <!-- Police-station banner — mobile: scrolls away (+ sticky pill in #stickyBar);
+       desktop md+: sticky with nav (unlock 2026-12-15). -->
+  <div
+    id="policeBanner"
+    class="bg-emergency-500 text-white"
+    role="region"
+    aria-label="Police station support"
+  >
+    <div class="max-w-wide mx-auto px-6 h-11 md:h-12 flex items-center justify-center gap-4 text-sm md:text-[15px] font-medium">
+      <!-- Desktop / tablet: one cohesive sentence, the whole bar is tappable -->
+      <a
+        href="tel:+447922247999"
+        data-track="call_click"
+        data-track-location="police_banner_desktop"
+        class="hidden sm:inline-flex items-center gap-3 tracking-tightish hover:underline underline-offset-4 decoration-1"
+      >
+        <span>Available 24/7 for police station support — <span class="font-semibold">Call 07922 247 999 now</span></span>
+        <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
 
-        <!-- Mobile: single tap-to-call, fills the bar -->
-        <a
-          href="tel:+447922247999"
-          data-track="call_click"
-          data-track-location="police_banner_mobile"
-          class="sm:hidden flex-1 inline-flex items-center justify-center gap-2 font-semibold tracking-tightish"
-          aria-label="Press to call for police station representation"
-        >
-          Press to call for police station representation
-          <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-        </a>
-      </div>
+      <!-- Mobile: single tap-to-call, fills the bar -->
+      <a
+        href="tel:+447922247999"
+        data-track="call_click"
+        data-track-location="police_banner_mobile"
+        class="sm:hidden flex-1 inline-flex items-center justify-center gap-2 font-semibold tracking-tightish"
+        aria-label="Press for 24/7 police station representation"
+      >
+        Press for 24/7 police station representation
+        <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
     </div>
+  </div>
 
+  <header class="sticky top-0 z-30 bg-white" id="siteHeader">
     <div class="max-w-wide mx-auto px-6 h-16 md:h-[72px] flex items-center justify-between gap-6">
       <a href="/" class="flex items-center group" aria-label="Astons Law Chambers — Home">
         <svg width="148" height="34" viewBox="0 0 148 34" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-7 md:h-8 w-auto" aria-hidden="true">
@@ -86,14 +85,15 @@
         >
           Book a Free Initial Call
         </a>
+        <!-- Mobile: Call Now pill (secondary + rounded) next to burger — unlock 2026-12-15 -->
         <a
           href="tel:+447922247999"
           aria-label="Call Astons Law Chambers on 07922 247 999"
           data-track="call_click"
-          data-track-location="header_call_icon"
-          class="header-wa-icon md:hidden"
+          data-track-location="header_call_pill"
+          class="btn btn-sm btn-secondary header-call-pill md:hidden"
         >
-          <svg aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
+          Call Now
         </a>
         <button
           id="mobileMenuToggle"
@@ -173,14 +173,21 @@
         <a href="/practice-areas" class="py-3 text-navy-950 border-b border-grey-300">Offences</a>
         <a href="/insights" class="py-3 text-navy-950 border-b border-grey-300">Advice</a>
         <a href="/contact" class="py-3 text-navy-950">Contact</a>
+        <!-- Contact options — labels unlocked 2026-12-15; 24/7 line reuses FinalStrip copy -->
         <div class="mt-4 flex flex-col gap-2">
-          <a href="tel:+447922247999" data-track="call_click" data-track-location="header_mobile" class="btn btn-sm btn-primary w-full" aria-label="Call Astons Law Chambers">
-            Call now
+          <a href="tel:+447922247999" data-track="call_click" data-track-location="header_mobile" class="btn btn-sm btn-primary w-full" aria-label="Call Astons Law Chambers on 07922 247 999">
+            Call Now
           </a>
-          <a href="https://cal.com/astonslaw/callback?overlayCalendar=true" data-track="book_click" data-track-location="header_mobile" class="btn btn-sm btn-secondary w-full">Book a call</a>
-          <a href="https://wa.me/447922247999" data-track="whatsapp_click" data-track-location="header_mobile" class="btn btn-sm btn-secondary w-full" aria-label="Message Astons Law Chambers on WhatsApp">
-            WhatsApp
+          <a href="https://cal.com/astonslaw/callback?overlayCalendar=true" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' data-track="book_click" data-track-location="header_mobile" class="btn btn-sm btn-secondary w-full" aria-label="Book a consultation with Astons Law Chambers">
+            Book a Free Consultation
           </a>
+          <a href="https://wa.me/447922247999?text=Please%20enter%20your%20name%2C%20and%20a%20brief%20explanation%20of%20your%20situation" data-track="whatsapp_click" data-track-location="header_mobile" class="btn btn-sm btn-secondary w-full" aria-label="Message Astons Law Chambers on WhatsApp">
+            Send a Whatsapp Message
+          </a>
+          <button type="button" data-open-home-message data-track-location="header_mobile" class="btn btn-sm btn-secondary w-full" aria-label="Complete a consultation form" aria-haspopup="dialog">
+            Complete a Consultation Form
+          </button>
+          <p class="mt-2 text-sm text-navy-700 leading-relaxed">Available 24/7 for police station representation. Call or WhatsApp any time.</p>
         </div>
       </nav>
     </div>

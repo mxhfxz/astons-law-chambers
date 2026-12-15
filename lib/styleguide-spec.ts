@@ -84,7 +84,6 @@ export const styleguideNav = [
       { id: 'card', label: 'Card' },
       { id: 'home-hero', label: 'HomeHero' },
       { id: 'eligibility-indicator', label: 'EligibilityIndicator' },
-      { id: 'consent-banner', label: 'ConsentBanner' },
     ],
   },
   {
@@ -214,7 +213,6 @@ export const codeInventory: {
       { path: 'components/legal-aid/EligibilityIndicator.tsx', role: 'Interactive eligibility tool', connects: 'EligibilityIndicator / Body', status: 'active' },
       { path: 'components/site/chrome.tsx', role: 'Mounts sprite/header/footer/sticky/FAB HTML', connects: 'Chrome', status: 'active' },
       { path: 'components/site/SiteBehaviour.tsx', role: 'Mega menu, mobile nav, tracking, Cal embed', connects: 'SiteBehaviour / Chrome', status: 'active' },
-      { path: 'components/site/ConsentBanner.tsx', role: 'Analytics consent banner', connects: 'ConsentBanner', status: 'active' },
     ],
   },
   {
@@ -916,25 +914,24 @@ export const components: ComponentDoc[] = [
     status: 'Stable',
     modelFile: '.project/ui-model/Hero.md',
     summary:
-      'Light lead hero. Desktop Book + “Or call [number]” line; mobile Call + book text link. Charm bar under hero. @≥1024: nav (72px) + hero + charm (5.5rem) = 100vh.',
+      'Light lead hero. Desktop + mobile: stacked book/WhatsApp text CTAs; mobile also Call Now. Charm bar under hero. @≥1024: nav (72px) + hero + charm (5.5rem) = 100vh.',
     guidelines: [
       'Classes: hero hero--image hero--lead (+ hero--page on non-home).',
       'h1 = fluid-h1 font-semibold tracking-tight2 text-navy-950; lead = fluid-lead text-navy-700.',
-      'Desktop ≥1024 CTAs: Book a Free Initial Call (.hero-cta-book btn-primary) + .hero-cta-or-call line (text-base text-navy-700 leading-relaxed, number = link style underline).',
-      'Lead CTAs: desktop .hero-cta-book.hero-cta--with-chip; mobile in-hero .hero-cta-call.hero-cta--mobile-call. Scroll pill #mobileHeroCallPill.mobile-hero-call-pill is label only — no icon.',
-      'Mobile ≤1023 fold: .hero-lead-fold__hero fills under urgency / above logos; .hero__panel--content centres words+CTA. HTML pages: .hero-lead-fold__html (flex fill). No :not() fold shortcuts.',
+      'Desktop ≥1024 CTAs: same .hero-cta-book-text stack as mobile — “Book a free consultation” + plain “Or ” + linked “message on Whatsapp” (Book btn + .hero-cta-or-call hidden; unlock 2026-12-15).',
+      'Lead CTAs: mobile in-hero .hero-cta-call.hero-cta--mobile-call + .hero-cta-book-text mt-8 (2rem below Call). Desktop shows .hero-cta-book-text only (mt-0; stack mt-8 from lead). Labels/URLs match mobile; Or not underlined (unlock 2026-12-15).',
+      'Mobile ≤1023 fold: height = 100dvh − nav − #policeBanner (h-11); .hero-lead-fold__hero fills above logos; overflow scrolls in panel so BSB/Google stay above the fold. HTML: .hero-lead-fold__html. No :not() shortcuts.',
       'Police-station: urgency banner + Call Now + WhatsApp only.',
       'Charm: .home-charm-bar sitewide; slides via getCharmSlidesForPath (CRO fallback).',
-      'Home: data-home-hero, 80vh; pages: hero--page, same 80vh floor. Sticky bar shows sitewide on phones.',
+      'Home: data-home-hero, 80vh; pages: hero--page, same 80vh floor. Sticky WhatsApp FAB sitewide (desktop + mobile).',
     ],
     specs: [
       { label: 'Shell', value: 'hero hero--image hero--lead [hero--page]' },
       { label: 'Mobile fold hero', value: '.hero-lead-fold__hero (+ .hero-lead-fold__html on WithCharmBar)' },
       { label: 'Title', value: 'fluid-h1 font-semibold tracking-tight2 text-navy-950' },
       { label: 'Lead', value: 'fluid-lead text-navy-700 max-w-prose' },
-      { label: 'Primary CTA', value: 'btn btn-lg btn-primary hero-cta--with-chip hero-cta-book' },
-      { label: 'Mobile CTAs', value: '.hero-cta-call.hero-cta--mobile-call (hero) + book text; scroll #mobileHeroCallPill.mobile-hero-call-pill' },
-      { label: 'Or-call line', value: '.hero-cta-or-call — desktop only' },
+      { label: 'Text CTAs', value: '.hero-cta-book-text — Book / Or message Whatsapp (desktop + mobile)' },
+      { label: 'Mobile Call', value: '.hero-cta-call.hero-cta--mobile-call (hero; ≤1023 only)' },
       { label: 'Height', value: 'calc(100vh - 72px - 5.5rem) @≥1024 (charm flush to viewport bottom)' },
     ],
     code: [
@@ -1053,15 +1050,19 @@ export const components: ComponentDoc[] = [
       'Dark surface: btn-inverse (primary), btn-on-dark (secondary).',
       'Light surface: btn-primary, btn-secondary.',
       'Police: btn-emergency / btn-inverse-emergency.',
+      'Mobile sticky police pill (when #policeBanner off-screen): btn btn-sm btn-emergency contact-bubble sticky-police-pill — unlock 2026-12-15.',
+      'Sticky WhatsApp FAB: btn-secondary + contact-bubble white fill (icon only) — unlock 2026-12-15. Legacy btn-whatsapp remains for other chrome if needed; not for in-page Body/Card CTAs.',
       'Sizes: sm = header (incl. mobile) · md = aside/channel/light-card/form/tool · lg = hero + FinalStrip secondary · xl = FinalStrip Call only.',
       'Never btn-lg on light Body/Card surfaces.',
-      'No in-page icons (sticky/FAB/header WA only).',
+      'No in-page icons (sticky/FAB chrome only).',
     ],
     specs: [
       { label: 'Dark primary', value: 'btn-inverse' },
       { label: 'Dark secondary', value: 'btn-on-dark' },
       { label: 'Light primary', value: 'btn-primary' },
       { label: 'Light secondary', value: 'btn-secondary' },
+      { label: 'WhatsApp FAB', value: 'btn-secondary + contact-bubble--round sticky-wa-fab' },
+      { label: 'Police sticky pill', value: 'btn-emergency + contact-bubble sticky-police-pill' },
       { label: 'Sizes', value: 'btn-sm header · btn-md light · btn-lg hero/strip 2° · btn-xl strip Call' },
     ],
     code: [
@@ -1106,18 +1107,18 @@ export const components: ComponentDoc[] = [
     status: 'Stable',
     modelFile: '.project/ui-model/Hero.md',
     summary:
-      'Homepage Hero: centred content on --color-bg-hero-lead (#F1F8FE). Desktop + mobile: no hero media image. Red strip = sticky #policeBanner only.',
+      'Homepage Hero: centred content on --color-bg-hero-lead (#F1F8FE). Desktop + mobile: no hero media image. Red strip = #policeBanner (sticky on md+; scroll-away on mobile + sticky pill).',
     guidelines: [
-      'Under-nav .hero-urgency-banner retired 2026-12-09 — sticky #policeBanner in site header is the only red emergency strip. Home eyebrow h1 = 0.8rem; brand .fluid-h1 mobile max 2rem, desktop clamp(…, 3rem).',
+      'Under-nav .hero-urgency-banner retired 2026-12-09 — #policeBanner + mobile sticky-police-pill are the red emergency chrome. Home eyebrow h1 = 0.8rem; brand .fluid-h1 mobile max 2rem, desktop clamp(…, 3rem).',
       'Desktop ≥1024: single full-width content column on --color-bg-hero-lead; .hero__panel--media display:none (img remains in DOM for SSR/SEO).',
-      'Desktop content: centred copy + Book + Or-call line on mint field.',
-      'Mobile ≤1023: LeadHeroCharmStack — .hero-lead-fold → .hero-lead-fold__hero (fills under urgency / above logos; content centred) + logos; WithCharmBar HTML uses .hero-lead-fold__html (flex fill, not display:contents). No :not() fold-child shortcuts. Tickers in flow below fold; desktop .home-charm-bar--desktop only.',
-      'Desktop CTAs: Book btn-lg btn-primary + “Or call [number] to speak now” line.',
+      'Desktop content: centred copy + stacked book/WhatsApp text CTAs on mint field.',
+      'Mobile ≤1023: LeadHeroCharmStack — .hero-lead-fold height caps to 100dvh − sticky nav − in-flow #policeBanner so BSB/Google logos stay above the fold; hero panel scrolls if CTAs overflow. WithCharmBar HTML uses .hero-lead-fold__html. Tickers below fold; desktop .home-charm-bar--desktop only.',
+      'Desktop CTAs: same .hero-cta-book-text as mobile (“Book a free consultation” + plain “Or ” + “message on Whatsapp”); Book btn + .hero-cta-or-call hidden (unlock 2026-12-15).',
       'Message modal (.hero-lead-form-modal): HeroMessageDock in layout — sitewide via [data-open-home-message].',
       'Desktop ≥1024: message modal dock bottom-left when opened via [data-open-home-message]; grows upward; fields scroll; sticky submit stays visible. No backdrop. Close + Minimize.',
       'Mobile ≤1023: fullscreen below #siteHeader; bar = formHeading + Close × + separator; form below. No minimize.',
       'Modal type (open): navy-950 headings/labels/inputs; navy-700 intro/hint.',
-      'Home H1 = .hero-h1-split (brand + .hero-location-pill span in HTML order; CSS order:-1 places pill above at 12% --color-navy-900 with body font styling). Mobile panel: Call Now + book text link.',
+      'Home H1 = .hero-h1-split (brand + .hero-location-pill span in HTML order; CSS order:-1 places pill above at 12% --color-navy-900 with body font styling). Mobile panel: Call Now + book text link; desktop: book text link only.',
       'Copy from lib/home-hero.ts — read-only.',
       'Trust badges → .home-charm-bar under every hero (sitewide).',
       'Charm: edge-to-edge; BSB+Google share left 50% (1fr+1fr); ticker = right 50% (2fr). Soft 8s fade. Slides = getCharmSlidesForPath (CRO fallback). Desktop “Learn more” underline on hover; mobile #i-arrow-right; mobile BSB/Google height 4rem (64px).',
@@ -1125,12 +1126,11 @@ export const components: ComponentDoc[] = [
     ],
     specs: [
       { label: 'Shell', value: 'hero hero--image hero--lead' },
-      { label: 'Urgency', value: '#policeBanner in site header (not under-nav)' },
+      { label: 'Urgency', value: '#policeBanner sticky md+; mobile scroll-away + pill' },
       { label: 'Content', value: '.hero__panel--content 50%' },
       { label: 'Media', value: '.hero__panel--media hidden (desktop + mobile); token --color-bg-hero-lead' },
-      { label: 'Primary CTA', value: 'btn btn-lg btn-primary btn-full' },
-      { label: 'Mobile CTAs', value: '.hero-cta-call.hero-cta--mobile-call (hero) + book text; scroll #mobileHeroCallPill.mobile-hero-call-pill' },
-      { label: 'Or-call line', value: '.hero-cta-or-call (desktop only)' },
+      { label: 'Text CTAs', value: '.hero-cta-book-text — Book / Or message Whatsapp (desktop + mobile)' },
+      { label: 'Mobile Call', value: '.hero-cta-call.hero-cta--mobile-call (hero; ≤1023 only)' },
       { label: 'Modal', value: '.hero-lead-form-modal / .is-minimized (home-only)' },
       { label: 'Charm bar', value: '.home-charm-bar — BSB | Google | ticker' },
     ],
@@ -1171,41 +1171,19 @@ export const components: ComponentDoc[] = [
     ],
     toc: ['guidelines', 'specifications', 'code'],
   },
-  {
-    id: 'consent-banner',
-    name: 'ConsentBanner',
-    status: 'Stable',
-    modelFile: '— (site chrome)',
-    summary: 'Analytics cookie consent banner. Site-wide; hidden on /styleguide.',
-    guidelines: [
-      'Site chrome — not a Body Card.',
-      'Mobile: fixed full-width bottom modal (sheet). Desktop: fixed bottom-left card.',
-      'Do not invent alternate consent UIs or marketing cookie walls.',
-      'Hidden with other chrome on /styleguide.',
-    ],
-    specs: [
-      { label: 'Mount', value: 'app/layout.tsx when !isStyleguide' },
-      { label: 'Mobile', value: 'position:fixed; bottom:0; full width; z-index 46' },
-      { label: 'Desktop ≥768', value: 'bottom-left card 320px; z-index 35' },
-    ],
-    code: [
-      { label: 'TSX', path: 'components/site/ConsentBanner.tsx', note: 'Accept / decline' },
-      { label: 'Layout', path: 'app/layout.tsx', note: 'Conditional mount' },
-    ],
-    toc: ['guidelines', 'specifications', 'code'],
-  },
 ]
 
 export const chromeDocs = [
   {
     id: 'site-header',
     name: 'Site header',
-    summary: 'Sticky site nav + red police banner + mega menu + mobile menu. Not a Body Card.',
+    summary: 'Sticky site nav + red police banner (sticky on desktop; scroll-away on mobile) + mega menu + mobile menu. Not a Body Card.',
     guidelines: [
       'Chrome is not Body Card chrome — do not reuse mega/Cal facade skins as page cards.',
-      '#policeBanner is the first row of #siteHeader (sticky with the nav). Copy locked; tel:+447922247999; track police_banner_desktop / police_banner_mobile.',
+      '#policeBanner sits above #siteHeader. Mobile: scrolls away + sticky-police-pill. Desktop md+: position sticky with nav (unlock 2026-12-15). Copy locked; tel:+447922247999; track police_banner_desktop / police_banner_mobile.',
       'Desktop ≥md CTA: Book a Free Initial Call (btn-sm btn-primary) only. No Call / Message in the nav bar.',
-      'Mobile header icon = Call (tel:, #i-phone); icons allowed in header only among in-chrome patterns; not in-page buttons.',
+      'Mobile header: Call Now pill (btn btn-sm btn-secondary header-call-pill, tel:) next to burger — unlock 2026-12-15. Icons still allowed in sticky/FAB chrome only.',
+      'Mobile menu contact block (exact labels): Call Now · Book a Free Consultation · Send a Whatsapp Message · Complete a Consultation Form; under-copy reuses FinalStrip “Available 24/7 for police station representation. Call or WhatsApp any time.”',
       'Mobile Offences = plain link to /practice-areas (no accordion). Desktop mega: parent PAs in two md:col-span-4 columns (baked utilities only — no md:col-span-8); right = police CTA + eligibility.',
       'Hidden on /styleguide via middleware x-pathname + layout conditional.',
       'Copy in header.html is read-only unless user supplies exact new text.',
@@ -1234,18 +1212,18 @@ export const chromeDocs = [
   {
     id: 'sticky-fab',
     name: 'Sticky bar & FAB',
-    summary: 'Mobile #stickyBar + #contactSheet live sitewide: horizontal bottom-right (Call now + ⋮ on right), z-index 25 (below #siteHeader z-30), parks above footer via --fab-footer-lift. MobileHeroCallPill and DesktopFab unmounted.',
+    summary: 'Sitewide #stickyBar: white btn-secondary WhatsApp FAB (icon-only) on mobile + desktop; mobile-only btn-emergency police pill when #policeBanner off-screen. More sheet trigger removed (unlock 2026-12-15). z-index 25 (below #siteHeader z-30), parks above footer via --fab-footer-lift. MobileHeroCallPill and DesktopFab unmounted.',
     guidelines: [
-      'Sticky bar + contact sheet are live product chrome again (user unlock 2026-12-09).',
-      'Do not remount desktop FAB or home mobile FAB stack without a further unlock.',
-      'Hero mobile primary Call may still carry #i-phone (see Hero). Header call icon remains.',
-      'MobileHeroCallPill remains for late-scroll Call where sticky is hidden (home).',
-      'Markup: content/chrome/sticky-bar.html + contact-sheet.html via components/site/chrome.tsx.',
+      'Sticky WhatsApp FAB is live product chrome sitewide (user unlock 2026-12-15). Classes: btn btn-md btn-secondary contact-bubble contact-bubble--round sticky-wa-fab + #i-whatsapp (icon only; white bubble fill; aria-label for name). Visible on desktop too.',
+      'Police sticky pill (#policeStickyPill): mobile-only (md:hidden); btn btn-sm btn-emergency contact-bubble sticky-police-pill + #i-phone (Lucide) + label exactly “24/7 Police Station Representation”; side-by-side with WhatsApp FAB; hidden while #policeBanner intersects viewport (SiteBehaviour IntersectionObserver).',
+      'Do not remount More/contactSheet toggle, legacy desktop-fab.html, or home mobile FAB stack without a further unlock.',
+      'Hero mobile primary Call may still carry chip (see Hero). Header Call Now is the secondary pill, not an icon.',
+      'Markup: content/chrome/sticky-bar.html via components/site/chrome.tsx. contact-sheet.html remains mounted but has no trigger.',
     ],
     code: [
-      { label: 'Mobile sticky', path: 'content/chrome/sticky-bar.html', note: 'Mounted in app/layout.tsx' },
-      { label: 'Contact sheet (legacy)', path: 'content/chrome/contact-sheet.html', note: 'Unmounted' },
-      { label: 'Desktop FAB (legacy)', path: 'content/chrome/desktop-fab.html', note: 'Unmounted' },
+      { label: 'Sticky bar', path: 'content/chrome/sticky-bar.html', note: 'Mounted in app/layout.tsx — WA FAB all viewports' },
+      { label: 'Contact sheet (legacy)', path: 'content/chrome/contact-sheet.html', note: 'Mounted; no More trigger' },
+      { label: 'Desktop FAB (legacy)', path: 'content/chrome/desktop-fab.html', note: 'Unmounted — WA lives in sticky-bar' },
     ],
   },
   {
@@ -1257,7 +1235,6 @@ export const chromeDocs = [
       'Do not move tracking into page components without unlock.',
       'Journey + analytics helpers live in lib/ — this file wires them to the DOM.',
       'Cal embed events stay here; server truth is app/api/webhooks/cal.',
-      'ConsentBanner: sets body.has-consent-banner and --consent-banner-offset while the cookie sheet is visible.',
     ],
     code: [
       { label: 'TSX', path: 'components/site/SiteBehaviour.tsx', note: 'Client behaviours' },
@@ -1407,10 +1384,6 @@ export const recipeGraph: Record<string, RecipeGraphEntry> = {
       'app/legal-aid/eligibility/page.tsx',
     ],
   },
-  'consent-banner': {
-    related: ['site-behaviour', 'site-header'],
-    openFirst: ['components/site/ConsentBanner.tsx', 'app/layout.tsx'],
-  },
   'pattern-tldr': {
     related: ['body', 'article-header'],
     openFirst: ['content/sections/fees.html', '.project/ui-model/Body.md'],
@@ -1449,7 +1422,7 @@ export const recipeGraph: Record<string, RecipeGraphEntry> = {
     ],
   },
   'site-behaviour': {
-    related: ['site-header', 'conversion', 'consent-banner'],
+    related: ['site-header', 'conversion'],
     openFirst: [
       'components/site/SiteBehaviour.tsx',
       'lib/analytics.ts',
@@ -1494,8 +1467,8 @@ export const recipeGraph: Record<string, RecipeGraphEntry> = {
     openFirst: ['lib/styleguide-spec.ts'],
   },
   accessibility: {
-    related: ['button', 'consent-banner', 'sticky-fab'],
-    openFirst: ['hooks/useReducedMotion.ts', 'components/site/ConsentBanner.tsx'],
+    related: ['button', 'sticky-fab'],
+    openFirst: ['hooks/useReducedMotion.ts'],
   },
 }
 
@@ -1518,7 +1491,6 @@ const CONNECTS_TO_RECIPE: Record<string, string> = {
   Button: 'button',
   Card: 'card',
   EligibilityIndicator: 'eligibility-indicator',
-  ConsentBanner: 'consent-banner',
   Chrome: 'site-header',
   'Site header': 'site-header',
   'Site footer': 'site-footer',
@@ -1566,7 +1538,6 @@ function buildPathToRecipes(): { path: string; recipeIds: string[]; labels: stri
           (part.includes('FinalStrip') ? 'final-strip' : undefined) ||
           (part.includes('HomeHero') ? 'home-hero' : undefined) ||
           (part.includes('Eligibility') ? 'eligibility-indicator' : undefined) ||
-          (part.includes('Consent') ? 'consent-banner' : undefined) ||
           (part.includes('SiteBehaviour') || part.includes('track') || part.includes('analytics')
             ? 'site-behaviour'
             : undefined) ||
