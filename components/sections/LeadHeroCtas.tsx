@@ -66,7 +66,7 @@ export function LeadHeroCtas({
         <span className="hero-cta__label">{bookingLabel}</span>
         <HeroCtaChip />
       </a>
-      <div className="hero-cta-book-text flex flex-col gap-2 text-base text-navy-700 leading-relaxed">
+      <div className="hero-cta-book-text mt-8 flex flex-col gap-2 text-base text-navy-700 leading-relaxed">
         <a
           href={bookingHref}
           data-cal-link="astonslaw/callback"
@@ -79,15 +79,18 @@ export function LeadHeroCtas({
         >
           {bookInline.label}
         </a>
-        <a
-          href={contact.whatsappHref}
-          aria-label="Message Astons Law Chambers on WhatsApp"
-          data-track="whatsapp_click"
-          data-track-location={`${trackLocation}_whatsapp_inline`}
-          className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2"
-        >
-          {bookInline.whatsappLabel}
-        </a>
+        <span>
+          {bookInline.whatsappBefore}
+          <a
+            href={contact.whatsappHref}
+            aria-label="Message Astons Law Chambers on WhatsApp"
+            data-track="whatsapp_click"
+            data-track-location={`${trackLocation}_whatsapp_inline`}
+            className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2"
+          >
+            {bookInline.whatsappLabel}
+          </a>
+        </span>
       </div>
       <p className="hero-cta-or-call text-base text-navy-700 leading-relaxed">
         {orCall.before}
