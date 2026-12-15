@@ -781,12 +781,6 @@
 footer[data-track-loc="footer"] {
   padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
-/* Mobile consent sheet: same 1rem gap above banner; snap when dismissed (no motion). */
-@media (max-width: 767px) {
-  body.has-consent-banner #stickyBar {
-    bottom: calc(1rem + env(safe-area-inset-bottom) + var(--consent-banner-offset, 0px) + var(--fab-footer-lift, 0px));
-  }
-}
 
 .contact-bubble {
   background: var(--color-white);
@@ -835,8 +829,7 @@ footer[data-track-loc="footer"] {
     position: fixed;
     right: 1rem;
     bottom: calc(
-      1rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-offset, 0px) +
-        var(--fab-footer-lift, 0px)
+      1rem + env(safe-area-inset-bottom, 0px) + var(--fab-footer-lift, 0px)
     );
     z-index: 47;
     box-shadow: var(--sticky-pill-shadow);
@@ -1588,9 +1581,6 @@ footer[data-track-loc="footer"] {
     pointer-events: auto;
     transform: none;
     transition: none;
-  }
-  body.has-consent-banner .hero-mobile-fabs {
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-offset, 0px));
   }
   .hero-mobile-fabs__triggers {
     display: flex;
@@ -3137,121 +3127,6 @@ textarea.hero-lead-form__control {
   }
 }
 
-/* ── Cookie consent banner ─────────────────────────────────────────────────── */
-/* Mobile: fixed bottom modal (full-width sheet). Desktop: fixed bottom-left
-   card. Mounted in layout between SiteHeader and main; position:fixed takes
-   it out of flow on both breakpoints. */
-#consentBanner {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 46;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
-  background: var(--color-offwhite);
-  border-top: 1px solid #D1D5DB;
-  box-shadow: 0 -8px 32px rgba(14, 22, 40, 0.12);
-}
-
-@media (min-width: 768px) {
-  #consentBanner {
-    left: 1.5rem;
-    right: auto;
-    bottom: 1.5rem;
-    z-index: 35;
-    width: 320px;
-    align-items: flex-start;
-    padding: 16px;
-    border: 1px solid #D1D5DB;
-    border-top: 1px solid #D1D5DB;
-    border-radius: 8px;
-    box-shadow: 0 8px 32px rgba(14, 22, 40, 0.12);
-    transform: translateY(12px);
-    opacity: 0;
-    animation: cbFadeUp 280ms cubic-bezier(0.32, 0, 0.2, 1) 700ms both;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #consentBanner {
-    animation: none;
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes cbFadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.consent-banner-text {
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--color-navy-700);
-  flex: 1;
-}
-
-.consent-banner-link {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.consent-banner-link:hover { color: var(--color-navy-950); }
-
-.consent-banner-actions {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  width: 100%;
-  flex-shrink: 0;
-}
-
-.consent-btn {
-  flex: 1;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1;
-  padding: 10px 14px;
-  border-radius: 4px;
-  cursor: pointer;
-  border: 1.5px solid transparent;
-  transition: background-color 0.12s ease;
-  white-space: nowrap;
-  text-align: center;
-}
-@media (min-width: 768px) {
-  .consent-btn {
-    flex: unset;
-    padding: 7px 14px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .consent-btn { transition: none; }
-}
-
-.consent-btn-accept {
-  background: var(--color-navy-900);
-  color: #fff;
-  border-color: var(--color-navy-900);
-}
-.consent-btn-accept:hover { background: var(--color-navy-800); }
-
-.consent-btn-decline {
-  background: transparent;
-  color: var(--color-navy-700);
-  border-color: #D1D5DB;
-}
-.consent-btn-decline:hover {
-  background: #F3F4F6;
-  color: var(--color-navy-950);
-  border-color: #9CA3AF;
-}
-
 /* Decorative mark for secondary-page right panels.
    Hidden on mobile so the hero stays compact below 1024px. */
 .hero-right-mark {
@@ -3425,8 +3300,7 @@ textarea.hero-lead-form__control {
 body:has([data-page="styleguide"]) #siteHeader,
 body:has([data-page="styleguide"]) footer,
 body:has([data-page="styleguide"]) #stickyBar,
-body:has([data-page="styleguide"]) #desktopFab,
-body:has([data-page="styleguide"]) #consentBanner {
+body:has([data-page="styleguide"]) #desktopFab {
   display: none !important;
 }
 

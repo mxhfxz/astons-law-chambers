@@ -10,7 +10,6 @@ import {
   ContactSheet,
 } from '@/components/site/chrome'
 import { SiteBehaviour } from '@/components/site/SiteBehaviour'
-import { ConsentBanner } from '@/components/site/ConsentBanner'
 import { HeroMessageDock } from '@/components/sections/HeroMessageDock'
 import './preview-tailwind.css'
 import './preview-styles.css'
@@ -116,7 +115,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB">
       <head>
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
         {/* IBM Plex Sans is self-hosted — @font-face is in preview-styles.css,
             served same-origin. No external font request, no Google Fonts chain. */}
         {!isStyleguide && (
@@ -138,7 +136,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {!isStyleguide && <IconSprite />}
         {!isStyleguide && <SiteHeader />}
-        {!isStyleguide && <ConsentBanner />}
         <main id="main">{children}</main>
         {!isStyleguide && <SiteFooter />}
         {!isStyleguide && <StickyBar />}
@@ -149,66 +146,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {!isStyleguide && (
         <>
-        {/* Google Consent Mode v2 default — storage denied until CMP fires
-            an update. Fires beforeInteractive so nothing can store before
-            the page runs. The returning-visitor restore script below upgrades
-            consent within the 500ms wait_for_update window for users who
-            already accepted. */}
-        <Script id="consent-mode-default" strategy="beforeInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){ dataLayer.push(arguments); }
-gtag('consent', 'default', {
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  analytics_storage: 'denied',
-  functionality_storage: 'denied',
-  personalization_storage: 'denied',
-  security_storage: 'granted',
-  wait_for_update: 500,
-});`}
-        </Script>
-
-        {/* Restore consent for returning visitors — runs beforeInteractive so
-            the update fires within the 500ms wait_for_update window above.
-            The React banner (ConsentBanner.tsx) handles new visitors;
-            this handles everyone who already accepted in a prior session. */}
-        <Script id="consent-restore" strategy="beforeInteractive">
-          {`try {
-  var __alcStored = localStorage.getItem('alc_consent_v1');
-  if (__alcStored === 'granted') {
-    gtag('consent', 'update', {
-      analytics_storage: 'granted',
-      functionality_storage: 'granted',
-      personalization_storage: 'granted',
-    });
-  }
-} catch(e) {}`}
-        </Script>
-
-        {/* Google Analytics 4 */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-8TDVMH13D7"
-          strategy="afterInteractive"
-        />
-        <Script id="ga-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){ dataLayer.push(arguments); }
-gtag('js', new Date());
-var __alcGaConfig = { send_page_view: true };
-try {
-  // Opt-in debug mode via ?gtm_debug=true on any URL — events from this
-  // session land in GA4 DebugView immediately. Off by default; no impact
-  // on normal visitors. Lets us verify tracking without the Chrome
-  // extension. Once set on config, debug_mode is inherited by every
-  // subsequent gtag('event', ...) call in the session.
-  if (new URLSearchParams(window.location.search).get('gtm_debug') === 'true') {
-    __alcGaConfig.debug_mode = true;
-  }
-} catch (e) { /* SSR / no URL — fall through to default config */ }
-gtag('config', 'G-8TDVMH13D7', __alcGaConfig);`}
-        </Script>
-
         {/* cal.com embed loader — lazyOnload: the homepage shows a facade and
             only mounts the calendar on click. The facade handler in
             SiteBehaviour retries for window.Cal for ~4s, so initialising Cal
