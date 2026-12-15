@@ -263,6 +263,29 @@ export function SiteBehaviour() {
       document.documentElement.style.removeProperty('--fab-footer-lift')
     })
 
+    // --- Police sticky pill: show when #policeBanner leaves the viewport -----
+    const policeBanner = document.getElementById('policeBanner')
+    const policePill = document.getElementById('policeStickyPill')
+    if (policeBanner && policePill && typeof IntersectionObserver !== 'undefined') {
+      const setPolicePill = (bannerVisible: boolean) => {
+        policePill.hidden = bannerVisible
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0]
+          setPolicePill(!!entry?.isIntersecting)
+        },
+        { threshold: 0 },
+      )
+      io.observe(policeBanner)
+      cleanups.push(() => {
+        io.disconnect()
+        policePill.hidden = true
+      })
+    } else if (policePill) {
+      policePill.hidden = true
+    }
+
     // --- Vercel Analytics delegated click tracking -----------------------
     const onClickCapture = (e: MouseEvent) => {
       const target = (e.target as HTMLElement)?.closest('a, button') as HTMLElement | null
