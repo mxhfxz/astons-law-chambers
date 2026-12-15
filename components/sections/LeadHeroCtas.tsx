@@ -1,5 +1,6 @@
 'use client'
 
+import { contact } from '@/lib/contact'
 import { homeHero } from '@/lib/home-hero'
 
 const calConfig =
@@ -78,6 +79,16 @@ export function LeadHeroCtas({
           className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2"
         >
           {bookInline.label}
+        </a>
+        {bookInline.mid}
+        <a
+          href={contact.whatsappHref}
+          aria-label="Message Astons Law Chambers on WhatsApp"
+          data-track="whatsapp_click"
+          data-track-location={`${trackLocation}_whatsapp_inline`}
+          className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2"
+        >
+          {bookInline.whatsappLabel}
         </a>
         {bookInline.after}
       </p>

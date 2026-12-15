@@ -1,3 +1,4 @@
+import { contact } from '@/lib/contact'
 import { heroMedia } from '@/lib/hero-media'
 import { homeHero } from '@/lib/home-hero'
 
@@ -54,7 +55,7 @@ export function leadHeroCtaStackHtml(
                   ${HERO_CTA_CHIP_HTML}
                 </a>
                 <p class="hero-cta-book-text text-base text-navy-700 leading-relaxed">
-                  ${bookInline.before}<a href="${bookingHref}" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='${CAL_CONFIG}' aria-label="${bookingAriaLabel}" data-track="book_click" data-track-location="${inlineLoc}" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">${bookInline.label}</a>${bookInline.after}
+                  ${bookInline.before}<a href="${bookingHref}" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='${CAL_CONFIG}' aria-label="${bookingAriaLabel}" data-track="book_click" data-track-location="${inlineLoc}" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">${bookInline.label}</a>${bookInline.mid}<a href="${contact.whatsappHref}" aria-label="Message Astons Law Chambers on WhatsApp" data-track="whatsapp_click" data-track-location="${trackLocation}_whatsapp_inline" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">${bookInline.whatsappLabel}</a>${bookInline.after}
                 </p>
                 <p class="hero-cta-or-call text-base text-navy-700 leading-relaxed">
                   ${orCall.before}<a href="${callHref}" aria-label="${callAriaLabel}" data-track="call_click" data-track-location="${orCallLoc}" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">${orCall.number}</a>${orCall.after}

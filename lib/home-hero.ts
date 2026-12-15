@@ -15,10 +15,12 @@ export const homeHero = {
   messageAriaLabel: 'Send a message to Astons Law Chambers',
   messageHref: '/contact',
   callLabel: 'Call Now',
-  /** Mobile ≤1023 — text link under the Call button. */
+  /** Mobile ≤1023 — text links under the Call button. Unlock 2026-12-15. */
   bookInline: {
-    before: 'Or ',
-    label: 'book a free consultation',
+    before: '',
+    label: 'Book a free consultation',
+    mid: ', or ',
+    whatsappLabel: 'message on Whatsapp',
     after: '',
   },
   orCall: {

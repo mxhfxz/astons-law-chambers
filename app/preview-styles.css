@@ -402,8 +402,16 @@
        Positioning and colours come from utility classes on the element;
        no transform, no scroll show/hide. */
 
-    /* Mobile header WhatsApp — borderless icon (matches menu weight), with
-       horizontal padding so the tap target doesn’t collide with the hamburger. */
+    /* Mobile header Call Now — secondary button, pill radius (unlock 2026-12-15).
+       Replaces former .header-wa-icon phone glyph. md:hidden cascade fixed via
+       .btn.md\:hidden below. */
+    .header-call-pill {
+      border-radius: 9999px;
+      flex-shrink: 0;
+      margin-inline-end: 0.125rem;
+    }
+
+    /* Legacy header phone icon — kept for any residual markup; unused on product. */
     .header-wa-icon {
       display: inline-flex;
       align-items: center;
@@ -746,11 +754,9 @@
 .list-none::-webkit-details-marker,
 .list-none::marker { display: none; }
 
-/* ── Mobile contact bubbles (bottom centre) ───────────────────────────────── */
-/* Two floating Secondary Buttons (.btn-secondary: white fill, grey outline, soft
-   shadow) anchored bottom-centre, stacked: round ⋮ (opens #contactSheet) then
-   "Call now" pill. Always visible on mobile. Clears the iOS home indicator via
-   env(safe-area-inset-bottom). Hidden on md+. */
+/* ── Mobile contact FAB (bottom-right) ────────────────────────────────────── */
+/* Green WhatsApp FAB (.btn-whatsapp + .contact-bubble) — label Message.
+   Replaces Call now + More sheet (unlock 2026-12-15). Hidden on md+. */
 
 #stickyBar {
   position: fixed;
@@ -797,6 +803,21 @@ footer[data-track-loc="footer"] {
   width: 3rem;
   height: 3rem;
   padding: 0;
+}
+/* WhatsApp FAB — keep brand green over .contact-bubble white fill */
+.sticky-wa-fab.contact-bubble {
+  background: var(--color-whatsapp);
+  color: #fff;
+  border-color: transparent;
+  min-height: 3rem;
+  padding-inline: 1rem;
+}
+.sticky-wa-fab.contact-bubble:hover {
+  background: var(--color-whatsapp-dark);
+}
+.sticky-wa-fab.contact-bubble:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 @media (min-width: 768px) {
