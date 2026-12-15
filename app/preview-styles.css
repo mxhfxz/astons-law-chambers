@@ -815,20 +815,14 @@ footer[data-track-loc="footer"] {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
-/* WhatsApp FAB — icon-only round bubble; keep brand green over .contact-bubble white fill */
+/* WhatsApp FAB — icon-only round bubble; btn-secondary + .contact-bubble white fill */
 .sticky-wa-fab.contact-bubble {
-  background: var(--color-whatsapp);
-  color: #fff;
-  border-color: transparent;
   min-height: 3rem;
   padding-inline: 0;
   justify-content: center;
 }
-.sticky-wa-fab.contact-bubble:hover {
-  background: var(--color-whatsapp-dark);
-}
 .sticky-wa-fab.contact-bubble:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--color-navy-900);
   outline-offset: 3px;
 }
 

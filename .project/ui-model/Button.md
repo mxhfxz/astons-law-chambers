@@ -10,7 +10,7 @@ enum Button {
     btn-secondary         // outline                    — secondary on LIGHT surfaces
     btn-emergency         // red                        — police-station hero / red call box / mobile sticky-police-pill
     btn-inverse-emergency // white bg / red text        — call button inside the red box
-    btn-whatsapp          // green fill                 — sticky/FAB WhatsApp chrome ONLY
+    btn-whatsapp          // green fill                 — legacy WhatsApp chrome (sticky FAB now uses btn-secondary + contact-bubble)
 }
 ```
 
