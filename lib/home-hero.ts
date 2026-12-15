@@ -8,7 +8,7 @@ export const homeHero = {
     'For emergency support or police station representation? Call us on 07922 247 999',
   /** Mobile ≤1023 — urgency banner (tel: link). */
   leadSupportMobile:
-    'Press to call for Emergency or Police Station Representation',
+    'Press for 24/7 police station representation',
   bookingLabel: 'Book a Free Initial Call',
   bookingAriaLabel: 'Book a consultation with Astons Law Chambers',
   bookingHref: 'https://cal.com/astonslaw/callback?overlayCalendar=true',
