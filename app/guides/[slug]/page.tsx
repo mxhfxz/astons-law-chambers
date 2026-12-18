@@ -11,8 +11,8 @@ export function generateStaticParams() {
 // Slugs outside generateStaticParams resolve to the 404 page.
 export const dynamicParams = false
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const guide = getGuide(params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const guide = getGuide((await params).slug)
   if (!guide) return {}
   return {
     title: { absolute: guide.metaTitle },
@@ -21,8 +21,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default function GuidePage({ params }: { params: { slug: string } }) {
-  const guide = getGuide(params.slug)
+export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
+  const guide = getGuide((await params).slug)
   if (!guide) notFound()
   return (
     <>

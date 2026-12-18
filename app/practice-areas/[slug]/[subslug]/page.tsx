@@ -11,12 +11,12 @@ export function generateStaticParams() {
 
 export const dynamicParams = false
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string; subslug: string }
-}): Metadata {
-  const area = getSubPracticeArea(params.slug, params.subslug)
+  params: Promise<{ slug: string; subslug: string }>
+}): Promise<Metadata> {
+  const area = getSubPracticeArea((await params).slug, (await params).subslug)
   if (!area) return {}
   return {
     title: { absolute: area.metaTitle },
@@ -25,12 +25,12 @@ export function generateMetadata({
   }
 }
 
-export default function SubPracticeAreaPage({
+export default async function SubPracticeAreaPage({
   params,
 }: {
-  params: { slug: string; subslug: string }
+  params: Promise<{ slug: string; subslug: string }>
 }) {
-  const area = getSubPracticeArea(params.slug, params.subslug)
+  const area = getSubPracticeArea((await params).slug, (await params).subslug)
   if (!area) notFound()
 
   const parent = getPracticeArea(area.parentSlug)

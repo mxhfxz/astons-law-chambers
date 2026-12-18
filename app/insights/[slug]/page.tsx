@@ -10,8 +10,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const insight = getInsight(params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const insight = getInsight((await params).slug)
   if (!insight) return {}
   return {
     title: { absolute: insight.metaTitle },
@@ -26,8 +26,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default async function InsightPage({ params }: { params: { slug: string } }) {
-  const insight = getInsight(params.slug)
+export default async function InsightPage({ params }: { params: Promise<{ slug: string }> }) {
+  const insight = getInsight((await params).slug)
   if (!insight) notFound()
 
   return (

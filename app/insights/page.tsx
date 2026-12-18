@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
 import { insights, formatInsightDate } from '@/lib/insights'
 import { updates } from '@/lib/updates'
@@ -47,9 +48,9 @@ export default function InsightsPage() {
           {hubPosts.length === 0 ? (
             <p className="text-base text-navy-700 leading-relaxed max-w-prose">
               There are no articles yet. In the meantime, the{' '}
-              <a href="/guides" className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">
+              <Link href="/guides" className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">
                 guides
-              </a>{' '}
+              </Link>{' '}
               cover arrest, police custody and police interviews.
             </p>
           ) : (

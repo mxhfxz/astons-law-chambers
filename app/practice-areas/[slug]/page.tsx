@@ -11,8 +11,8 @@ export function generateStaticParams() {
 // Slugs outside generateStaticParams resolve to the 404 page.
 export const dynamicParams = false
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const area = getPracticeArea(params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const area = getPracticeArea((await params).slug)
   if (!area) return {}
   return {
     title: { absolute: area.metaTitle },
@@ -21,8 +21,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default function PracticeAreaPage({ params }: { params: { slug: string } }) {
-  const area = getPracticeArea(params.slug)
+export default async function PracticeAreaPage({ params }: { params: Promise<{ slug: string }> }) {
+  const area = getPracticeArea((await params).slug)
   if (!area) notFound()
   return (
     <>

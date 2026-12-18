@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Link from 'next/link'
 import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
 import { HomeLeadForm } from '@/components/sections/HomeLeadForm'
 import type { Insight } from '@/lib/insights'
@@ -257,7 +258,7 @@ export async function InsightArticleView({
                     </li>
                   ))}
                   <li>
-                    <a href="/insights" className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">All articles →</a>
+                    <Link href="/insights" className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">All articles →</Link>
                   </li>
                 </ul>
               </div>

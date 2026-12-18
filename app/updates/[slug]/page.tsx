@@ -9,8 +9,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const update = getUpdate(params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const update = getUpdate((await params).slug)
   if (!update) return {}
   const ogImg = update.ogImage ?? update.heroImage
   const twitterImg = update.twitterImage ?? ogImg
@@ -30,8 +30,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default async function UpdatePage({ params }: { params: { slug: string } }) {
-  const update = getUpdate(params.slug)
+export default async function UpdatePage({ params }: { params: Promise<{ slug: string }> }) {
+  const update = getUpdate((await params).slug)
   if (!update) notFound()
 
   return (
