@@ -1290,6 +1290,24 @@ footer[data-track-loc="footer"] {
 .hero--lead.hero--image::before {
   display: none; /* image is painted on the content panel only */
 }
+.hero--bg-image .hero__panel--content {
+  overflow: hidden;
+}
+.hero--bg-image .hero__bg-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.18;
+  pointer-events: none;
+}
+.hero--bg-image .hero__panel-inner {
+  position: relative;
+  z-index: 1;
+}
 .hero__panel {
   position: relative;
   display: flex;

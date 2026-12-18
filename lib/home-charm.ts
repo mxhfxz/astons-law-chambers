@@ -68,6 +68,22 @@ const INSIGHT_SLIDES: Record<string, CharmSlide> = {
   'first-hearing-magistrates-court': SITE.firstHearing,
 }
 
+/** Update slug → related existing slides (titles = target page H1s). */
+const UPDATE_RELATED: Record<string, CharmSlide[]> = {
+  'directed-acquittal-encouraging-or-assisting-crime': [
+    {
+      href: '/insights/how-long-does-a-crown-court-trial-last',
+      title: 'How long does a Crown Court trial last?',
+    },
+    {
+      href: '/insights/instructing-a-barrister-directly-for-crown-court-trial',
+      title: 'Instructing a barrister directly for Crown Court trial',
+    },
+    SITE.privateCriminalDefence,
+    SITE.directAccess,
+  ],
+}
+
 /** PA slug → related existing slides (custody-heavy areas lean CRO + police). */
 const PA_RELATED: Record<string, CharmSlide[]> = {
   'criminal-defence': [
@@ -180,6 +196,11 @@ export function getCharmSlidesForPath(pathname: string): CharmSlide[] {
       SITE.policeStation,
     ]
     return withCroFill(preferred, self?.href ?? path)
+  }
+
+  const updateMatch = path.match(/^\/updates\/([^/]+)$/)
+  if (updateMatch) {
+    return withCroFill(UPDATE_RELATED[updateMatch[1]] ?? [], path)
   }
 
   if (path === '/insights') {

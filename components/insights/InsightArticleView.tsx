@@ -80,9 +80,19 @@ function PreviewLeadForm() {
 export async function InsightArticleView({
   insight,
   isPreviewCompact,
+  basePath = '/insights',
+  authorIsOrganization,
+  heroBgImage,
+  schemaOpts,
+  accurateTo = 'November 2026',
 }: {
   insight: Insight
   isPreviewCompact: boolean
+  basePath?: string
+  authorIsOrganization?: boolean
+  heroBgImage?: string
+  schemaOpts?: { articleId?: boolean; image?: string }
+  accurateTo?: string
 }) {
   const bodyHtml = await renderInsightBody(insight.body)
   const heroDims = insight.heroImage ? imageDimensions(insight.heroImage) : null
@@ -92,11 +102,21 @@ export async function InsightArticleView({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: insightJsonLd(insight, isPreviewCompact) }}
+        dangerouslySetInnerHTML={{ __html: insightJsonLd(insight, authorIsOrganization ?? isPreviewCompact, basePath, schemaOpts) }}
       />
-      <LeadHeroCharmStack slides={getCharmSlidesForPath(`/insights/${insight.slug}`)}>
-        <section className={`hero hero--image hero--lead hero--page${isPreviewCompact ? ' hero--compact-preview' : ''}`}>
+      <LeadHeroCharmStack slides={getCharmSlidesForPath(`${basePath}/${insight.slug}`)}>
+        <section className={`hero hero--image hero--lead hero--page${isPreviewCompact ? ' hero--compact-preview' : ''}${heroBgImage ? ' hero--bg-image' : ''}`}>
           <div className="hero__panel hero__panel--content">
+            {heroBgImage && (
+              <img
+                src={heroBgImage}
+                alt=""
+                aria-hidden="true"
+                className="hero__bg-img"
+                decoding="async"
+                fetchPriority="high"
+              />
+            )}
             <div className="hero__panel-inner">
               <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">
                 {insight.title}
@@ -180,7 +200,7 @@ export async function InsightArticleView({
               <p className="mt-12 text-sm text-grey-600 leading-relaxed border-t border-grey-300 pt-6">
                 Written and published{' '}
                 <time dateTime={insight.datePublished}>{formatInsightDate(insight.datePublished)}</time>
-                . Information is accurate to November 2026. None of this is legal advice; it is for
+                . Information is accurate to {accurateTo}. None of this is legal advice; it is for
                 information purposes only. Speak to a legal professional.
               </p>
             </div>
@@ -212,7 +232,7 @@ export async function InsightArticleView({
                 <div className="bg-offwhite border border-grey-300 rounded p-6">
                   <p className="text-xs font-semibold tracking-[0.12em] uppercase text-grey-600">Speak to a barrister</p>
                   <p className="mt-2 text-lg font-semibold tracking-tightish text-navy-950">
-                    If a case is live, call 07922 247 999 now for immediate support.
+                    Contact Astons Law for support with your case
                   </p>
                   <a
                     href="tel:+447922247999"

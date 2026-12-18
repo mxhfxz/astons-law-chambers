@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
 import { insights, formatInsightDate } from '@/lib/insights'
+import { updates } from '@/lib/updates'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
 import { insightsHubJsonLd } from '@/lib/render-insight'
 import { LeadHeroCtas } from '@/components/sections/LeadHeroCtas'
@@ -13,6 +14,11 @@ export const metadata: Metadata = {
     'Expert commentary and insights on UK criminal law, court procedures, and defence strategies from London criminal defence lawyers.',
   alternates: { canonical: '/insights' },
 }
+
+const hubPosts = [
+  ...updates.map((p) => ({ ...p, href: `/updates/${p.slug}` })),
+  ...insights.map((p) => ({ ...p, href: `/insights/${p.slug}` })),
+].sort((a, b) => (a.datePublished < b.datePublished ? 1 : a.datePublished > b.datePublished ? -1 : 0))
 
 export default function InsightsPage() {
   return (
@@ -38,7 +44,7 @@ export default function InsightsPage() {
       <article className="bg-white">
         {/* Article cards */}
         <div className="max-w-wide mx-auto px-6 py-8 md:py-20">
-          {insights.length === 0 ? (
+          {hubPosts.length === 0 ? (
             <p className="text-base text-navy-700 leading-relaxed max-w-prose">
               There are no articles yet. In the meantime, the{' '}
               <a href="/guides" className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">
@@ -48,10 +54,10 @@ export default function InsightsPage() {
             </p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {insights.map((post) => (
+              {hubPosts.map((post) => (
                 <a
-                  key={post.slug}
-                  href={`/insights/${post.slug}`}
+                  key={post.href}
+                  href={post.href}
                   className="block bg-offwhite border border-grey-300 rounded p-6 md:p-8 h-full hover:bg-white transition-colors group"
                 >
                   <p className="text-sm text-grey-600">

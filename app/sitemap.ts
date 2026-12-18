@@ -5,6 +5,7 @@ import { practiceAreas } from '@/lib/practice-areas'
 import { subPracticeAreas } from '@/lib/sub-practice-areas'
 import { guides } from '@/lib/guides'
 import { insights } from '@/lib/insights'
+import { updates } from '@/lib/updates'
 
 const BASE = 'https://astonslaw.com'
 
@@ -86,5 +87,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
   ]
-  return [...staticEntries, ...areaEntries, ...subAreaEntries, ...guideEntries, ...insightEntries]
+  // Case update pages render from content/updates/*.md (no /updates index).
+  const updateEntries: MetadataRoute.Sitemap = updates.map((post) => ({
+    url: `${BASE}/updates/${post.slug}`,
+    lastModified: new Date(post.dateModified),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+  return [...staticEntries, ...areaEntries, ...subAreaEntries, ...guideEntries, ...insightEntries, ...updateEntries]
 }

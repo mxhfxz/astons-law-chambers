@@ -146,11 +146,17 @@ export function imageDimensions(src: string): { width: number; height: number } 
  *  CMS profile: Article only (+ FAQPage when faqs are set — existing behaviour).
  *  Hand profile: Article + FAQPage (when faqs set) + BreadcrumbList (guide-level).
  *  authorIsOrganization: compact articles attribute authorship to the firm node. */
-export function insightJsonLd(insight: Insight, authorIsOrganization = false): string {
-  const url = `${BASE}/insights/${insight.slug}`
+export function insightJsonLd(
+  insight: Insight,
+  authorIsOrganization = false,
+  basePath = '/insights',
+  opts: { articleId?: boolean; image?: string } = {},
+): string {
+  const url = `${BASE}${basePath}/${insight.slug}`
   const article: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    ...(opts.articleId ? { '@id': `${url}#article` } : {}),
     headline: insight.title,
     description: insight.description,
     datePublished: insight.datePublished,
@@ -160,10 +166,9 @@ export function insightJsonLd(insight: Insight, authorIsOrganization = false): s
     author: { '@id': authorIsOrganization ? `${BASE}/#organization` : `${BASE}/#principal` },
     publisher: { '@id': `${BASE}/#organization` },
   }
-  if (insight.heroImage) {
-    article.image = insight.heroImage.startsWith('http')
-      ? insight.heroImage
-      : `${BASE}${insight.heroImage}`
+  const image = insight.heroImage ?? opts.image
+  if (image) {
+    article.image = image.startsWith('http') ? image : `${BASE}${image}`
   }
   const graph: Record<string, unknown>[] = [article]
   // FAQPage only when visible faqs exist (SCHEMA-LOCK: character-for-character).

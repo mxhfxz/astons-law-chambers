@@ -31,6 +31,8 @@ export interface Insight {
   /** Optional hero image path under /insights/. null when absent. */
   heroImage: string | null
   heroAlt: string
+  ogImage: string | null
+  twitterImage: string | null
   /**
    * Optional per-article aside CTA box. null → the default "Speak to a
    * barrister" box. `emphasis` switches to the red station-urgency styling
@@ -138,10 +140,10 @@ function warn(file: string, msg: string): void {
   console.warn(`[insights] skipped content/insights/${file}: ${msg}`)
 }
 
-function parseInsightFromFile(file: string): Insight | null {
+function parseInsightFromFile(file: string, dir = DIR): Insight | null {
   const slug = file.replace(/\.md$/, '')
   try {
-    const { data, content } = matter(fs.readFileSync(path.join(DIR, file), 'utf-8'))
+    const { data, content } = matter(fs.readFileSync(path.join(dir, file), 'utf-8'))
 
     if (data.draft === true) return null
     if (!SLUG_RE.test(slug)) {
@@ -177,6 +179,8 @@ function parseInsightFromFile(file: string): Insight | null {
       dateModified: isValidISODate(data.dateModified) ? data.dateModified : data.datePublished,
       heroImage: strOr(data.heroImage, '') || null,
       heroAlt: strOr(data.heroAlt, ''),
+      ogImage: strOr(data.ogImage, '') || null,
+      twitterImage: strOr(data.twitterImage, '') || null,
       asideCta: parseAsideCta(data.asideCta),
       related: parseRelated(data.related),
       faqs: parseFaqs(data.faqs),
@@ -189,10 +193,10 @@ function parseInsightFromFile(file: string): Insight | null {
   }
 }
 
-function loadAll(): Insight[] {
+export function loadAll(dir = DIR): Insight[] {
   let files: string[]
   try {
-    files = fs.readdirSync(DIR).filter((f) => f.endsWith('.md') && !f.startsWith('.'))
+    files = fs.readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('.'))
   } catch {
     return [] // directory missing -> no insights; build unaffected
   }
@@ -201,7 +205,7 @@ function loadAll(): Insight[] {
   const seen = new Set<string>()
 
   for (const file of files) {
-    const parsed = parseInsightFromFile(file)
+    const parsed = parseInsightFromFile(file, dir)
     if (!parsed) continue
     if (seen.has(parsed.slug)) {
       warn(file, `duplicate slug "${parsed.slug}"`)

@@ -15,6 +15,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/updates', destination: '/insights', permanent: false },
       // --- legacy top-level URLs from the previous site ---
       { source: '/about-us', destination: '/about', permanent: true },
       { source: '/criminal-defence', destination: '/practice-areas/criminal-defence', permanent: true },
