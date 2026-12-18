@@ -170,6 +170,12 @@ export function SiteBehaviour() {
     const onMobileToggle = () => {
       if (!mobileMenu || !mobileToggle) return
       const willOpen = mobileMenu.classList.contains('hidden')
+      if (willOpen && header) {
+        document.documentElement.style.setProperty(
+          '--mobile-menu-top',
+          `${Math.max(0, Math.round(header.getBoundingClientRect().bottom))}px`,
+        )
+      }
       mobileMenu.classList.toggle('hidden')
       mobileToggle.setAttribute('aria-expanded', String(willOpen))
       mobileToggle.setAttribute('aria-label', willOpen ? 'Close menu' : 'Open menu')
