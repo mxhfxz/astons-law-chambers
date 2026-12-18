@@ -83,4 +83,4 @@ Astons Law Chambers works with criminal defence solicitor firms and refers where
 
 - [Bar Standards Board — Conducting litigation](https://www.barstandardsboard.org.uk/for-barristers/conducting-litigation.html)
 - [Bar Standards Board — How to instruct a barrister (Public Access)](https://www.barstandardsboard.org.uk/for-the-public/finding-and-using-a-barrister/how-to-instruct-a-barrister.html)
-- [Bar Standards Board — Public Access Guidance for Lay Clients (PDF)](https://www.barstandardsboard.org.uk/static/20f0db2a-a40c-4af9-95b1b9557ad748e9/Public-Access-Guidance-for-Lay-Clients.pdf)
+- [Bar Standards Board — Public Access Guidance for Lay Clients](https://www.barstandardsboard.org.uk/resources/public-access-guidance-for-lay-clients.html)

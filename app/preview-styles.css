@@ -477,6 +477,10 @@
     @media (max-width: 767px) { body.menu-open { overflow: hidden; } }
     /* Lift the header (and its full-screen menu) above the z-40 call pill. */
     body.menu-open #siteHeader { z-index: 50; }
+    /* Narrow fits: at 768–799px the md nav + Book CTA, and below 360px the
+       logo + Call pill + burger, are a few px wider than the viewport. */
+    @media (min-width: 768px) and (max-width: 799px) { #siteHeader nav[aria-label="Primary"] { gap: 1.25rem; } }
+    @media (max-width: 359px) { #siteHeader > div:first-child { gap: 1rem; } }
 
     /* Availability pulse — green ring around the "available" dot in the sticky pill */
     @keyframes avail-pulse {
@@ -761,6 +765,11 @@
     }
     .insight-body tbody tr:last-child th,
     .insight-body tbody tr:last-child td { border-bottom: 0; }
+    /* Below 360px a long unbreakable word can still push a table past the
+       container; scroll the table itself rather than the page. */
+    @media (max-width: 359px) {
+      .insight-body table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
 
 /* Hide <details> summary marker — list-none handles Firefox; WebKit needs the vendor selector */
 .list-none::-webkit-details-marker,
