@@ -15,10 +15,9 @@ function escapeHtmlAttr(s: string): string {
 }
 
 export function heroMediaPanelHtml(): string {
-  const { src, alt, width, height, attribution } = heroMedia
+  const { attribution } = heroMedia
   const attr = escapeHtmlAttr(attribution)
   return `<div class="hero__panel hero__panel--media">
-        <img class="hero__media-img" src="${src}" alt="${alt}" width="${width}" height="${height}" decoding="async" fetchpriority="high" />
         <details class="hero__media-attribution">
           <summary class="hero__media-attribution-btn" aria-label="Hero image attribution">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>

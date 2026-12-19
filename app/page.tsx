@@ -20,9 +20,6 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Preload the hero background photo. Homepage-only — keeping this in the
-          root layout made every other route fetch an unused image. */}
-      <link rel="preload" as="image" href="/images/hero-old-bailey.webp" type="image/webp" />
       <LeadHeroCharmStack>
         <HomeHero />
       </LeadHeroCharmStack>

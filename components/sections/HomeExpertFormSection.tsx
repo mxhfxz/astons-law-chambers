@@ -97,7 +97,18 @@ export function HomeExpertFormSection() {
           </div>
 
           <div className="home-expert-form-col home-body-split__rail">
-            <div id="cal-callback-inline" className="cal-inline" />
+            <a
+              href="https://cal.com/astonslaw/callback?overlayCalendar=true"
+              data-cal-link="astonslaw/callback"
+              data-cal-namespace="callback"
+              data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
+              aria-label="Book a consultation with Astons Law Chambers"
+              data-track="book_click"
+              data-track-location="booking_rail"
+              className="btn btn-md btn-primary w-full flex"
+            >
+              Book a Free Consultation
+            </a>
             <p className="mt-3 text-xs text-grey-600">
               Booking does not imply instruction.
             </p>
