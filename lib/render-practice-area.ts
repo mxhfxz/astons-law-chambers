@@ -2,7 +2,12 @@
 // renderPracticeAreaDetail / renderPracticeAreaIndex (preview/index.html),
 // but produces the markup at build time instead of in the browser.
 import { PracticeArea, practiceAreas, getAreaTitle } from './practice-areas'
-import { SubPracticeArea, getSubAreaBySlug, subPracticeAreas } from './sub-practice-areas'
+import {
+  SubPracticeArea,
+  GrandchildPracticeArea,
+  getSubAreaBySlug,
+  subPracticeAreas,
+} from './sub-practice-areas'
 import { readSection } from './content'
 import { contact } from './contact'
 
@@ -103,8 +108,8 @@ function instructBlockHtml(): string {
                 <div class="mt-6 space-y-4 text-navy-700 leading-relaxed max-w-3xl">
                   <p>Astons Law Chambers is the barrister's practice of <a href="/about" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Ghulam Humayun</a>, a defence professional with nearly 20 years of experience handling criminal cases including violent offences, drug charges, fraud and more.</p>
                   <p>Barristers are usually instructed through a solicitor, however Astons Law Chambers may also be instructed directly from members of the public under the <a href="/direct-access" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Direct Access</a> scheme, meaning a client may instruct without first engaging a solicitor. On a suitable case the practice can conduct the litigation as well as the advocacy under its <a href="/authorised-to-conduct-litigation" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">litigation authorisation</a>.</p>
-                  <p>Astons Law Chambers is regulated by the Bar Standards Board. Ghulam Humayun&rsquo;s practising authorisations &mdash; Public Access, conduct of litigation, and Youth Courts &mdash; appear on the Barristers&rsquo; Register.</p>
-                  <p>Where legal aid applies, the case is referred to a partner solicitor firm. See <a href="/legal-aid" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">how legal aid works</a> for more information. Suitability for Direct Access is assessed during the first call.</p>
+                  <p>Astons Law Chambers is regulated by the Bar Standards Board. Ghulam Humayun&rsquo;s practising authorisations for Public Access, conduct of litigation and Youth Courts appear on the Barristers&rsquo; Register.</p>
+                  <p>Suitability for Direct Access is assessed during the first call.</p>
                   <ul class="space-y-2 text-sm">
                     <li><a href="${BSB_REGISTER_HREF}" target="_blank" rel="noopener" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">BSB Barristers&rsquo; Register entry &rarr;</a></li>
                     <li><a href="/about" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">About &rarr;</a></li>
@@ -120,9 +125,6 @@ function directAccessFooterHtml(): string {
   return `<div class="pt-4 border-t border-grey-300">
                 <p class="text-navy-700 leading-relaxed">
                   Astons Law Chambers is authorised under the Bar Standards Board's Public Access scheme to accept instructions directly from members of the public. The practice is also <a href="/authorised-to-conduct-litigation" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">authorised to conduct litigation</a>, so the case can be run end-to-end without a separate solicitor. Suitability is assessed during the first call; where a solicitor is needed, Astons Law Chambers will say so and refer where useful.
-                </p>
-                <p class="mt-3 text-navy-700 leading-relaxed">
-                  For matters that qualify for public funding, see <a href="/legal-aid" class="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">how legal aid works at Astons Law Chambers</a> &mdash; eligible cases are referred to a partner solicitor firm at no cost.
                 </p>
                 <a href="/direct-access" class="mt-3 inline-block text-base font-medium text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2">Learn more about Direct Access &rarr;</a>
               </div>`
@@ -529,6 +531,14 @@ export function renderSubPracticeAreaDetail(
   return buildDetailHtml(area, { slug: area.parentSlug, title: parentTitle })
 }
 
+/** Third-level practice-area detail page (e.g. armed-robbery/sentencing). */
+export function renderGrandchildPracticeAreaDetail(
+  area: GrandchildPracticeArea,
+  parentTitle: string,
+): string {
+  return buildDetailHtml(area, { slug: area.parentSlug, title: parentTitle })
+}
+
 /** FAQPage + BreadcrumbList + Service JSON-LD for a practice-area detail
  *  page. The Service node is the T1.4 add (safety-aware-implementation-
  *  plan.md, 2026-05-21).
@@ -625,6 +635,53 @@ export function subPracticeAreaJsonLd(
   return JSON.stringify([faq, crumbs, service])
 }
 
+/** FAQPage + BreadcrumbList (5-level) + Service JSON-LD for third-level
+ *  practice-area pages (e.g. /practice-areas/violent-crimes/armed-robbery/sentencing). */
+export function grandchildPracticeAreaJsonLd(
+  area: GrandchildPracticeArea,
+  parentTitle: string,
+  subParentTitle: string,
+): string {
+  const parentUrl = `https://astonslaw.com/practice-areas/${area.parentSlug}`
+  const subParentUrl = `${parentUrl}/${area.parentSubSlug}`
+  const pageUrl = `${subParentUrl}/${area.slug}`
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: area.faqs.map((f) => ({
+      '@type': 'Question',
+      name: plainFromRich(f.q),
+      acceptedAnswer: { '@type': 'Answer', text: plainFromRich(f.a) },
+    })),
+  }
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://astonslaw.com' },
+      { '@type': 'ListItem', position: 2, name: 'Defence work', item: 'https://astonslaw.com/practice-areas' },
+      { '@type': 'ListItem', position: 3, name: parentTitle, item: parentUrl },
+      { '@type': 'ListItem', position: 4, name: subParentTitle, item: subParentUrl },
+      { '@type': 'ListItem', position: 5, name: area.title, item: pageUrl },
+    ],
+  }
+  const service = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: area.title,
+    description: area.cardSummary,
+    serviceType: serviceTypeFor(area.slug),
+    provider: { '@id': 'https://astonslaw.com/#organization' },
+    areaServed: ['London', 'England', 'Wales'],
+    audience: {
+      '@type': 'Audience',
+      audienceType: 'Defendants in criminal proceedings, England and Wales',
+    },
+  }
+  return JSON.stringify([faq, crumbs, service])
+}
+
 /** serviceType is a short human-readable label for the legal service the
  *  page describes. Covers top-level PAs and sub-pages; defaults catch-all. */
 function serviceTypeFor(slug: string): string {
@@ -647,9 +704,17 @@ function serviceTypeFor(slug: string): string {
     'knife-crime': 'Criminal defence lawyer for knife and bladed article offences, London',
     'domestic-abuse': 'Criminal defence lawyer for domestic abuse allegations, London',
     'robbery': 'Criminal defence lawyer for robbery charges, London',
+    'armed-robbery': 'Criminal defence lawyer for armed robbery charges, London',
+    'common-assault': 'Criminal defence lawyer for common assault and battery charges, London',
+    'sentencing': 'Criminal defence for armed robbery sentencing, England and Wales',
     'possession-with-intent': 'Criminal defence lawyer for possession with intent to supply, London',
     'drug-supply': 'Criminal defence lawyer for drug supply charges, London',
     'county-lines': 'Criminal defence lawyer for county lines charges, London',
+    'rape': 'Criminal defence lawyer for rape allegations, London',
+    'sexual-assault': 'Criminal defence lawyer for sexual assault allegations, London',
+    'indecent-images': 'Criminal defence lawyer for indecent images allegations, London',
+    'historic-allegations': 'Criminal defence lawyer for historic sexual offence allegations, London',
+    'grooming': 'Criminal defence lawyer for sexual grooming allegations, London',
   }
   return types[slug] ?? 'Criminal defence lawyer (direct access), London'
 }

@@ -52,8 +52,8 @@ const nextConfig = {
       //     (Next.js applies the first matching redirect in array order). ---
       { source: '/offences/held-by-police', destination: '/police-station-representation', permanent: true },
       { source: '/offences/immediate-advice', destination: '/police-station-representation', permanent: true },
-      { source: '/offences/robbery-armed-robbery', destination: '/practice-areas/violent-crimes/robbery', permanent: true },
-      { source: '/offences/assault', destination: '/practice-areas/violent-crimes', permanent: true },
+      { source: '/offences/robbery-armed-robbery', destination: '/practice-areas/violent-crimes/armed-robbery', permanent: true },
+      { source: '/offences/assault', destination: '/practice-areas/violent-crimes/common-assault', permanent: true },
       { source: '/offences/murder-manslaughter', destination: '/practice-areas/violent-crimes', permanent: true },
       { source: '/offences/violence-against-emergency-workers', destination: '/practice-areas/violent-crimes', permanent: true },
       { source: '/offences/gang-related-violence', destination: '/practice-areas/violent-crimes', permanent: true },

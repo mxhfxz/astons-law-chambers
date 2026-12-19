@@ -4,6 +4,10 @@ export interface SubPracticeArea extends PracticeArea {
   parentSlug: string
 }
 
+export interface GrandchildPracticeArea extends SubPracticeArea {
+  parentSubSlug: string
+}
+
 /** Shared Related-aside links for driving sub-pages (existing titles only). */
 const DRIVING_ASIDE_ARTICLES: { href: string; label: string }[] = [
   {
@@ -84,11 +88,6 @@ export const subPracticeAreas: SubPracticeArea[] = [
         a: 'A ban is the normal outcome. [Special reasons](/practice-areas/driving-offences/exceptional-hardship-special-reasons) can ask the court not to disqualify in exceptional cases. A rehabilitation course, if offered, can shorten a ban of 12 months or more — it does not remove it.',
       },
     ],
-    context: {
-      eyebrow: 'Act before plea',
-      title: 'The licence is usually what this case is about.',
-      body: 'Excess alcohol: check the reading and the station procedure. Failure to provide: check whether there was a reasonable excuse. Call before you plead.',
-    },
     policeStation: {
       title: 'At the station for drink driving or failure to provide — call before the specimen process finishes.',
     },
@@ -123,7 +122,7 @@ export const subPracticeAreas: SubPracticeArea[] = [
     definition:
       'Section 5A of the Road Traffic Act 1988 makes it an offence to drive, attempt to drive, or be in charge of a vehicle with a specified controlled drug in blood above the limit set for that drug. The prosecution does not have to prove that driving was impaired. A separate offence covers driving while unfit through drugs. Both are heard in the [Magistrates’ Court](/insights/first-hearing-magistrates-court). A conviction for driving over the limit normally means a ban of at least 12 months.',
     situation:
-      'The licence — and often the job that depends on it — is usually what is at stake. Call before you enter a plea. The blood result, the station procedure, and any prescribed medication defence can still be examined.',
+      'The licence — and often the job that depends on it — is usually what is at stake. Call before you enter a plea. The blood result, the station procedure, and any prescribed medication defence can still be examined. Illegal drugs: limits are set very low. Prescribed medication: a medical defence may apply if the drug was taken as directed and driving was not against advice.',
     actions: [
       'Whether the drug is a specified controlled drug and the reading exceeds the limit for that drug.',
       'Blood specimen procedure — how the sample was taken, stored, transported, and analysed.',
@@ -159,11 +158,6 @@ export const subPracticeAreas: SubPracticeArea[] = [
         a: 'No. The drink-drive rehabilitation course that can shorten some [drink driving](/practice-areas/driving-offences/drink-driving) bans does not apply to section 5A drug driving. A ban is the normal outcome. [Special reasons](/practice-areas/driving-offences/exceptional-hardship-special-reasons) can ask the court not to disqualify, or to impose a shorter ban, only in exceptional cases connected with the offence.',
       },
     ],
-    context: {
-      eyebrow: 'Act before plea',
-      title: 'The reading is not the whole case.',
-      body: 'Illegal drugs: limits are set very low. Prescribed medication: a medical defence may apply if the drug was taken as directed and driving was not against advice. Call before you plead.',
-    },
     policeStation: {
       title: 'At the station for drug driving — call before the blood specimen is taken where possible.',
     },
@@ -198,7 +192,7 @@ export const subPracticeAreas: SubPracticeArea[] = [
     definition:
       'Speeding is driving above the limit for the road or vehicle. Many cases start with a fixed penalty of £100 and 3 points, or a speed awareness course where offered. Higher speeds go to the [Magistrates’ Court](/insights/first-hearing-magistrates-court), where the Sentencing Council bands point to a fine and either points or a short discretionary ban. Totting up is separate: once 12 or more penalty points fall to be taken into account within three years, the court must impose a minimum ban unless it finds [exceptional hardship](/practice-areas/driving-offences/exceptional-hardship-special-reasons). For new drivers, 6 or more points within two years of passing leads to licence revocation by the Secretary of State.',
     situation:
-      'The licence is usually what is at stake, whether the live issue is the speeding itself or the points total it would create. Call before you accept a fixed penalty or enter a plea. The reading, the notice process, and any exceptional hardship argument can still be examined.',
+      'The licence is usually what is at stake, whether the live issue is the speeding itself or the points total it would create. Call before you accept a fixed penalty or enter a plea. The reading, the notice process, and any exceptional hardship argument can still be examined. Accepting a fixed penalty adds points even when the speed itself looks minor. If those points tip you to twelve within three years, the next hearing is about a ban. Check the running total before you pay.',
     actions: [
       'Whether the speed alleged is proved — device type, calibration, and notice timing.',
       'Fixed penalty versus court: points risk if the licence is already close to twelve.',
@@ -235,11 +229,6 @@ export const subPracticeAreas: SubPracticeArea[] = [
         a: 'No. If you reach 6 or more points for offences in the two-year probationary period, the licence is revoked by the Secretary of State. That is not a totting-up hearing, and exceptional hardship does not stop the revocation. A provisional licence and a fresh theory and practical test are required to drive again.',
       },
     ],
-    context: {
-      eyebrow: 'Before you accept the points',
-      title: 'The ticket and the total are different problems.',
-      body: 'Accepting a fixed penalty adds points even when the speed itself looks minor. If those points tip you to twelve within three years, the next hearing is about a ban. Check the running total before you pay.',
-    },
     policeStation: undefined,
     showInstructBlock: true,
     asideArticles: DRIVING_ASIDE_ARTICLES,
@@ -362,9 +351,9 @@ export const subPracticeAreas: SubPracticeArea[] = [
     kicker: 'Violent Crimes',
     cardSummary: 'Actual bodily harm charge. Injury threshold, self-defence, Magistrates’ or Crown Court.',
     definition:
-      'Actual bodily harm is an assault that causes injury more than fleeting or trivial — bruising, cuts, or lasting pain that goes beyond a simple battery, but falls short of the really serious harm required for GBH. The charge is either-way: less serious cases stay in the Magistrates’ Court; more serious ones can go to the Crown Court.',
+      'Actual bodily harm is an assault that causes injury more than fleeting or trivial, such as severe bruising, a broken bone or a cut that needs stitches. It goes beyond a simple battery but falls short of the really serious harm required for GBH. The charge is either-way: less serious cases stay in the Magistrates’ Court; more serious ones can go to the Crown Court.',
     situation:
-      'An ABH charge turns on whether the injury meets the threshold and whether the force used was unlawful. Self-defence, accident, and the reliability of the medical and witness evidence are often the live issues. Those points are best tested before any plea is entered.',
+      'An ABH charge turns on whether the injury meets the threshold and whether the force used was unlawful. Self-defence, accident, and the reliability of the medical and witness evidence are often the live issues. Those points are best tested before any plea is entered. The charge, the court venue, and the defence approach all turn on the injury and how it was caused.',
     actions: [
       'Police station representation at arrest.',
       'Bail applications and contested remand hearings.',
@@ -404,18 +393,25 @@ export const subPracticeAreas: SubPracticeArea[] = [
       },
       {
         q: 'Will I go to prison for ABH?',
-        a: 'ABH can attract a custodial sentence, but it depends on the level of harm, the circumstances, and mitigation. Some cases result in community orders or other non-custodial outcomes. What applies to your facts is covered on the first call.',
+        a: 'ABH can attract a custodial sentence, but it depends on the level of harm, the circumstances, and mitigation. Some cases result in community orders or other non-custodial outcomes. For convictions on or after 22 March 2026, a prison sentence of 12 months or less must usually be suspended unless exceptional circumstances or a statutory exception apply. What applies to your facts is covered on the first call.',
       },
       {
         q: 'Can I get bail?',
         a: 'Bail is decided at the first hearing. The court weighs the seriousness, any risk to witnesses, and your circumstances. There is still an argument to be made, and how it is put matters.',
       },
+      {
+        q: 'Does a bruise or a broken nose count as ABH?',
+        a: 'A broken nose usually does. A bruise depends on how bad it is. ABH means an injury that is more than minor or short-lived, though it does not have to be permanent. Prosecutors treat damaged teeth or bones, extensive or severe bruising, cuts that need stitches and being knocked unconscious as likely ABH. Grazes, scratches, minor bruising, swelling and small surface cuts usually point to common assault instead. A recognised psychiatric illness backed by medical evidence can also count, and the injury is judged against the age and health of the person hurt.',
+      },
+      {
+        q: 'Will an ABH caution or conviction show on my DBS check?',
+        a: "A basic check only shows convictions and conditional cautions that are not yet spent. A simple caution is spent straight away, a conditional caution after 3 months, and a conviction after a period that depends on the sentence. ABH is on the government's list of offences that are never filtered, so any ABH conviction, and any caution given to an adult, will always show on standard and enhanced checks, however long ago it was.",
+      },
+      {
+        q: 'Can my ABH charge be reduced to common assault?',
+        a: 'It can, but it is not automatic. The prosecution must prove the injury reaches the ABH level, and where the evidence does not support that, prosecutors can review the charge or accept a guilty plea to common assault. Their guidance says a plea to a lesser offence should not normally be accepted unless the original charge was wrong or the circumstances have materially changed. In domestic cases, the complainant withdrawing their support does not on its own make the offence less serious.',
+      },
     ],
-    context: {
-      eyebrow: 'Injury threshold',
-      title: 'Whether the harm meets the ABH standard shapes the whole case.',
-      body: 'The charge, the court venue, and the defence approach all turn on the injury and how it was caused. Early instruction allows that to be framed before plea.',
-    },
     policeStation: {
       title: 'In custody for ABH — call before the interview begins.',
     },
@@ -434,11 +430,11 @@ export const subPracticeAreas: SubPracticeArea[] = [
     metaDescription:
       'Expert Crown Court defence for Grievous Bodily Harm (GBH) charges. We build robust self-defence and procedural challenges. Call for immediate advice.',
     kicker: 'Violent Crimes',
-    cardSummary: 'Grievous bodily harm charge. Crown Court. Intent, self-defence, serious injury.',
+    cardSummary: 'Grievous bodily harm charge. Magistrates’ or Crown Court. Intent, self-defence, serious injury.',
     definition:
       'Grievous bodily harm is the causing of really serious bodily harm to another person. There are two forms: causing GBH with intent, which is tried in the Crown Court; and recklessly inflicting GBH, which is either-way. The form charged determines the sentencing range and the court venue.',
     situation:
-      'A GBH charge carries a serious sentence and, for the more serious form, puts the case in the Crown Court. Whether the prosecution can prove the intent required for the more serious form is often the most important question in the case. The time to ask it is before plea.',
+      'A GBH charge carries a serious sentence and, for the more serious form, puts the case in the Crown Court. Whether the prosecution can prove the intent required for the more serious form is often the most important question in the case. The time to ask it is before plea. The form charged shapes the sentencing range, the court venue, and the approach to trial.',
     actions: [
       'Police station representation at arrest.',
       'Bail applications and contested remand hearings.',
@@ -480,12 +476,19 @@ export const subPracticeAreas: SubPracticeArea[] = [
         q: 'Can I get bail?',
         a: 'Bail is decided at the first hearing and is often contested in GBH cases, where the court weighs the seriousness and any risk to witnesses. There is still an argument to be made, and how it is put matters.',
       },
+      {
+        q: 'Can I get a suspended sentence for a first-offence GBH without intent?',
+        a: 'Yes, it is possible. For convictions on or after 22 March 2026, courts can suspend a prison sentence of up to 3 years, and there is a presumption that sentences of 12 months or less must be suspended unless exceptional circumstances or a statutory exception apply. For GBH without intent, sentences range from a community order up to 4 years and 6 months, so a first offence with strong mitigation or an early guilty plea can fall within the suspended range.',
+      },
+      {
+        q: 'Does one punch or a broken bone automatically mean a GBH charge?',
+        a: 'Not automatically. GBH requires really serious harm, and prosecutors assess the injury in context, including its effect on the victim and whether it needed significant medical treatment. A single punch that causes a serious fracture is often charged as GBH without intent rather than GBH with intent, because proving an intention to cause really serious harm from one blow is harder than proving recklessness as to some harm.',
+      },
+      {
+        q: 'Will a GBH conviction ever come off my DBS check?',
+        a: "It depends on the level of check. Once a conviction becomes spent, it no longer appears on a basic DBS check, though a prison sentence of more than 4 years for a serious violent offence is never spent. Both forms of GBH are on the government's specified list of offences that are never filtered from standard and enhanced DBS checks, so a conviction will always show on those checks.",
+      },
     ],
-    context: {
-      eyebrow: 'Intent vs recklessness',
-      title: 'What the prosecution has to prove determines the defence.',
-      body: 'The form charged shapes the sentencing range, the court venue, and the approach to trial. Early instruction allows the case to be framed correctly from the start.',
-    },
     policeStation: {
       title: 'In custody for GBH — call before the interview begins.',
     },
@@ -549,12 +552,19 @@ export const subPracticeAreas: SubPracticeArea[] = [
         q: 'I am under 18 — does it work differently?',
         a: 'Yes. A young person’s case is heard in the Youth Court under its own procedure, with reporting restrictions and a parent or guardian involved, and the approach to sentence is different from the adult courts.',
       },
+      {
+        q: 'Can I be arrested for carrying a lock knife or multi-tool if the blade is under 3 inches?',
+        a: 'It can be. A lock knife is not a folding pocketknife, so the 3 inch exception does not cover it. Carrying one in a public place is an offence unless the person can prove good reason or lawful authority. A multi-tool with a prohibited blade can also be an offence, even if it has other tools such as a screwdriver.',
+      },
+      {
+        q: 'I forgot my work knife was in my pocket or bag. Is that a defence?',
+        a: 'Forgetting on its own is not a defence. The person may have a defence if they had a good reason to carry the knife, such as use at work, and then genuinely forgot it was still there. Courts look at why the knife was in that place, not just at the forgetting.',
+      },
+      {
+        q: 'Can I still be arrested if my folding pocket knife is under 3 inches and non-locking?',
+        a: "It can be. A folding pocketknife with a non-locking blade of 3 inches or less is outside the bladed article offence. It can still be an offensive weapon if it was made or adapted to cause injury, or if the person carrying it intended to use it that way. The person carrying it must prove lawful authority or reasonable excuse. A constable may arrest without a warrant where they have reasonable cause to believe an offence is being committed and are not satisfied about the person's identity or address, or where arrest is needed to prevent another offence in which the weapon might be used.",
+      },
     ],
-    context: {
-      eyebrow: 'Custody risk',
-      title: 'Defences turn on what was found, where, and why.',
-      body: 'Lawful excuse and good reason must be argued with evidence.',
-    },
     policeStation: {
       title: 'Arrested for a knife offence — call before the interview begins.',
     },
@@ -621,11 +631,6 @@ export const subPracticeAreas: SubPracticeArea[] = [
         a: 'If the matter is dropped with no charge or caution, there is no conviction. An arrest can still be recorded, and a caution counts differently from a charge, so what shows up later depends on how the case ends.',
       },
     ],
-    context: {
-      eyebrow: 'Bail and conditions',
-      title: 'The arrest triggers consequences before any conviction.',
-      body: 'Bail conditions, non-molestation orders, and contact restrictions affect daily life immediately. Acting early keeps the options open.',
-    },
     policeStation: {
       title: 'Arrested for domestic abuse — call before the interview. The first account matters.',
     },
@@ -646,9 +651,9 @@ export const subPracticeAreas: SubPracticeArea[] = [
     kicker: 'Violent Crimes',
     cardSummary: 'Robbery charge. Crown Court. Identification, joint enterprise, force threshold.',
     definition:
-      'Robbery is theft using force or the threat of force against a person. It is an indictable offence tried in the Crown Court. Whether force or a threat of force was used — and the nature of it — is frequently a central issue in contested cases.',
+      'Robbery is theft using force or the threat of force against a person. It is an indictable offence tried in the Crown Court. Whether force or a threat of force was used, and the nature of it, is frequently a central issue in contested cases.',
     situation:
-      "A robbery charge puts the defendant in the Crown Court facing a custodial sentence as the likely outcome on conviction. The defences — identification, joint enterprise, the degree of force used — need to be assessed against the prosecution's evidence before any decision about plea is made.",
+      "A robbery charge puts the defendant in the Crown Court facing a custodial sentence as the likely outcome on conviction. The defences, such as identification, joint enterprise and the degree of force used, need to be assessed against the prosecution's evidence before any decision about plea is made. Who was there, what they knew, and what they did are each open to examination. Early disclosure review reveals what the prosecution has.",
     actions: [
       'Police station representation at arrest.',
       'Identification evidence challenges — CCTV, cell-site, and eyewitness evidence.',
@@ -679,27 +684,200 @@ export const subPracticeAreas: SubPracticeArea[] = [
         a: 'Possibly. Bail is contested in robbery cases, and the court weighs the seriousness and any risk to witnesses, so remand is a real prospect. There is still a bail argument to make, and how it is presented matters.',
       },
       {
-        q: 'The CCTV does not clearly show me — does that matter?',
+        q: 'The CCTV does not clearly show me. Does that matter?',
         a: 'Yes. Identification is often the weakest part of a robbery case. Unclear footage, a brief sighting, or a masked suspect all give grounds to test how safe the identification really is.',
       },
       {
-        q: 'I was there but I did not use force — will I still be convicted?',
+        q: 'I was there but I did not use force. Will I still be convicted?',
         a: 'Not automatically. The prosecution would have to show you shared the plan to use force and steal, not merely that you were present. What you knew and what you did are exactly what the defence examines.',
       },
       {
         q: 'What makes it robbery rather than theft?',
-        a: 'Robbery is theft combined with force, or the threat of force, used in order to steal. If force was not used to carry out the theft — for example a fight that happened to be followed by a taking — the right charges may be separate theft and assault, which are treated differently.',
+        a: 'Robbery is theft combined with force, or the threat of force, used in order to steal. If force was not used to carry out the theft, for example a fight that happened to be followed by a taking, the right charges may be separate theft and assault, which are treated differently.',
       },
     ],
-    context: {
-      eyebrow: 'Crown Court',
-      title: 'Identification and role are the two most important questions.',
-      body: 'Who was there, what they knew, and what they did are each open to examination. Early disclosure review reveals what the prosecution has.',
-    },
     policeStation: {
-      title: 'Arrested for robbery — call before the interview. The first account matters.',
+      title: 'Arrested for robbery: call before the interview. The first account matters.',
     },
     related: ['violent-crimes', 'gbh', 'knife-crime'],
+  },
+
+  {
+    parentSlug: 'violent-crimes',
+    slug: 'armed-robbery',
+    title: 'Armed Robbery',
+    heroHeading: 'Armed Robbery Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'In England and Wales, armed robbery is a robbery charge where a weapon is alleged, often alongside a separate firearm or weapon count, and Astons Law Chambers can take that defence under Direct Access on a suitable private case.',
+    metaTitle: 'Armed Robbery Defence Lawyers in London',
+    metaDescription:
+      'How weapon and firearm counts affect a robbery charge in England and Wales. Call Astons Law Chambers on 07922 247 999 or email info@astonslaw.com.',
+    kicker: 'Violent Crimes',
+    cardSummary: 'Robbery with a weapon alleged. Firearm counts. Crown Court.',
+    definition:
+      'Robbery is stealing while using force on someone, or putting them in fear of force, at the time of the theft and in order to steal. It is an offence under section 8 of the Theft Act 1968 and carries a maximum of life imprisonment. There is no separate offence of armed or aggravated robbery. A weapon matters in two ways: it moves the offence up the [sentencing guidelines](/practice-areas/violent-crimes/armed-robbery/sentencing), and it can lead to a separate firearm or weapon charge.',
+    situation:
+      'An armed robbery allegation means a Crown Court case, often a contested bail hearing, and a real prospect of custody on conviction.',
+    detailSections: [
+      {
+        heading: 'What makes a robbery “armed”',
+        paragraphs: [
+          'The sentencing guidelines place a robbery in the highest culpability band where a weapon was used to inflict violence, or where a knife, a firearm or an imitation firearm was produced to threaten violence. Producing a different kind of weapon, or threatening violence with a weapon that was never shown, usually places the offence one band lower.',
+          'An imitation firearm is anything that looks like a firearm, whether or not it can fire. A replica or a convincing toy can therefore be treated in the same way as a real gun for these purposes.',
+        ],
+        bullets: [
+          'Used to inflict violence: any weapon, highest band.',
+          'Knife, firearm or imitation firearm produced to threaten: highest band.',
+          'Another weapon produced, or a weapon threatened but not shown: usually the middle band.',
+          'The weapon cannot be counted a second time as an aggravating factor once it has set the band.',
+        ],
+      },
+      {
+        heading: 'Firearm and weapon charges that may be added',
+        paragraphs: [
+          'Where a firearm or imitation firearm is alleged, the prosecution may add a count under the Firearms Act 1968. Having a firearm or imitation firearm while committing a robbery (section 17(2)) and carrying one with intent to commit an indictable offence (section 18) each carry a maximum of life. Possessing one with intent to cause fear of violence (section 16A) carries up to 10 years.',
+          'Robbery itself has no minimum sentence. A minimum of five years for adults, or three years at 16 or 17, applies only where a separate count involves a prohibited firearm, unless the court finds exceptional circumstances. It does not apply to imitation firearms. Credit for a guilty plea cannot take that count below the minimum.',
+          'A knife or other weapon may lead to a separate charge of having a bladed article or an offensive weapon in public.',
+        ],
+      },
+      {
+        heading: 'Where the defence usually focuses',
+        paragraphs: [
+          'The weapon itself is often the first question: whether there was one, what it was, and whether it was actually shown. Whether a gun was real, an imitation or a prohibited weapon can decide which counts are on the indictment and whether any minimum sentence is in play.',
+          'Identification comes next. Masks, brief sightings, unclear CCTV and phone location data can each be tested, as can the way any identification procedure was run under PACE Code D.',
+          'Where several people are charged, being present is not the same as taking part. The prosecution has to prove that a person intentionally assisted or encouraged the robbery; foreseeing that someone else might use a weapon is not enough on its own. The same question arises where only one person in a group is said to have carried the weapon.',
+          'Two narrower points can also matter. Force used after the theft was over, or for a reason unconnected with stealing, is not robbery, though it may be theft and an assault. And a genuine belief in a legal right to the property removes the dishonesty that theft, and so robbery, requires.',
+        ],
+      },
+      {
+        heading: 'Sentencing',
+        paragraphs: [
+          'Where a knife, firearm or imitation firearm is produced, guideline starting points run from four years to 16 years, depending on whether the robbery was in the street or a shop, in a home, or professionally planned, and on the harm caused. Judges may move up or down from the starting point to reflect the facts and the defendant’s circumstances, and credit for a guilty plea comes off afterwards. [How armed robbery sentences are decided](/practice-areas/violent-crimes/armed-robbery/sentencing).',
+        ],
+      },
+    ],
+    processHeading: 'How an armed robbery case usually runs',
+    process: [
+      'Arrest and police interview. The account given at interview can matter later.',
+      'Charge, then a first hearing at the Magistrates’ Court. The court decides bail under the ordinary test, weighing the seriousness of the allegation and any risk to witnesses.',
+      'The case is sent to the Crown Court, because robbery is indictable only for adults. Under-18s may stay in the youth court unless the case is sent up as a grave crime.',
+      'Plea and Trial Preparation Hearing, where the plea is entered and a timetable is set. A defendant held in custody can normally be kept there for up to 182 days before trial unless the court extends the limit.',
+      'Prosecution evidence is served, including CCTV, phone data and any forensic work on the weapon.',
+      'Trial, or sentence after a guilty plea.',
+    ],
+    actionsHeading: 'What to have clear early',
+    actions: [
+      'Every count on the charge sheet, including any firearm or weapon count.',
+      'What the weapon is said to have been, and whether one has been recovered.',
+      'The CCTV, phone and identification evidence the prosecution relies on.',
+      'In a group case, what each person is said to have done.',
+      'Age at the date of the alleged offence, which can decide the court and the sentencing guideline.',
+      'Bail conditions and the next court date.',
+    ],
+    faqs: [
+      {
+        q: 'Is armed robbery a separate offence from robbery?',
+        a: 'No. In England and Wales the charge is robbery. A weapon affects where the offence sits in the sentencing guidelines and can lead to a separate firearm or weapon charge.',
+      },
+      {
+        q: 'Does an imitation gun count?',
+        a: 'It can. An imitation firearm is anything that looks like a firearm, whether or not it can fire. Producing one to threaten violence places a robbery in the highest culpability band, and having one during a robbery can be charged separately with a maximum of life.',
+      },
+      {
+        q: 'Is there a minimum sentence for armed robbery?',
+        a: 'Not for robbery itself. A five-year minimum for adults can apply to a separate count involving a prohibited firearm, unless the court finds exceptional circumstances. It does not apply to imitation firearms.',
+      },
+      {
+        q: 'What if the weapon was never found?',
+        a: 'The prosecution can still rely on witness accounts, CCTV and other evidence that a weapon was used or shown. What that evidence actually shows, and how reliable it is, can be tested by the defence.',
+      },
+      {
+        q: 'Can an armed robbery case stay in the Magistrates’ Court?',
+        a: 'Not for an adult. Robbery is indictable only, so the case is sent to the Crown Court after the first hearing. Under-18s may be tried in the youth court unless the case is sent to the Crown Court as a grave crime.',
+      },
+    ],
+    policeStation: {
+      title: 'Arrested for armed robbery: call before the interview. The first account matters.',
+    },
+    showInstructBlock: true,
+    related: ['robbery', 'knife-crime', 'violent-crimes'],
+  },
+
+  {
+    parentSlug: 'violent-crimes',
+    slug: 'common-assault',
+    title: 'Common Assault',
+    heroHeading: 'Common Assault Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      "Common assault and battery allegations often turn on disputed accounts, CCTV, and self-defence, and Astons Law Chambers can defend a suitable private case on Direct Access from police interview to the Magistrates' Court.",
+    metaTitle: 'Common Assault Defence Lawyers in London',
+    metaDescription:
+      "Common assault and battery charges are heard in the Magistrates' Court. To discuss the allegation, call Astons Law Chambers on 07922 247 999.",
+    kicker: 'Violent Crimes',
+    cardSummary: "Common assault and battery allegations. Police interview and Magistrates' Court.",
+    definition:
+      "Common assault and battery are summary-only offences under the Criminal Justice Act 1988, meaning they are heard in the Magistrates' Court unless linked to a more serious Crown Court charge. Common assault is intentionally or recklessly causing someone to fear immediate unlawful violence, even without physical contact. Battery is intentionally or recklessly applying unlawful force, including a push or slight contact where no injury is caused.",
+    situation:
+      'An arrest or voluntary interview under caution often follows a domestic dispute, a confrontation in public, or an incident at work. Bail conditions may restrict where a person can live or who they can contact while police enquiries continue.',
+    detailSections: [
+      {
+        heading: 'Time limits and aggravated charges',
+        paragraphs: [
+          'For most summary-only offences, proceedings must start within six months of the alleged incident. Where the allegation amounts to domestic abuse, the law extends that limit to up to two years from the incident, provided proceedings begin within six months of the report to police.',
+          'Where the complainant is an emergency worker acting in the course of their duties, or where the assault is alleged to be racially or religiously aggravated, the offence is triable either way and may be sent to the Crown Court.',
+        ],
+      },
+    ],
+    processHeading: 'How a common assault case proceeds',
+    processProse: [
+      'After an arrest or voluntary interview under caution, police gather witness statements, body-worn video, and any available CCTV before deciding whether to charge or take no further action.',
+      "If charged, the first hearing takes place in the Magistrates' Court. Where a not guilty plea is entered, the case is listed for a summary trial before magistrates or a District Judge.",
+    ],
+    process: [
+      'Arrest or voluntary interview under caution',
+      'Police gather statements, body-worn video, and CCTV',
+      "Magistrates' Court first hearing and summary trial",
+    ],
+    actionsHeading: 'What the defence examines',
+    actionsProse: [
+      'The defence tests whether unlawful force or fear of immediate violence occurred, and whether the accused acted in lawful self-defence using reasonable force in the circumstances as they genuinely believed them to be.',
+      'Early steps include preserving CCTV, 999 recordings, and body-worn video before they are overwritten, and challenging unreliable witness accounts or disproportionate bail conditions.',
+    ],
+    actions: [
+      'Testing self-defence, accident, and disputed accounts',
+      'Preserving CCTV, 999 audio, and body-worn video',
+      'Representations on bail conditions and charging decisions',
+    ],
+    faqs: [
+      {
+        q: 'Can someone be charged with common assault if there was no physical contact?',
+        a: 'Yes. Common assault does not require physical contact if the prosecution can prove the accused intentionally or recklessly caused the other person to fear immediate unlawful violence. Physical contact is charged as battery.',
+      },
+      {
+        q: 'What is the difference between common assault and ABH?',
+        a: 'Common assault and battery cover cases with no injury or only minor injuries, such as grazes, scratches, minor bruising, swelling or small surface cuts. Actual bodily harm (ABH) is charged where the injury is more serious, and ABH can be tried in either the Magistrates’ Court or the Crown Court.',
+      },
+      {
+        q: "I've withdrawn my statement. Will the common assault case still go ahead?",
+        a: 'It can. The decision to prosecute rests with the Crown Prosecution Service, not the complainant. In domestic cases, prosecutors must review the case after a withdrawal and consider whether it can continue using other evidence, such as 999 calls, body-worn video, CCTV or independent witnesses, and they may consider a witness summons. If there is no longer enough evidence for a realistic prospect of conviction, the case must be dropped.',
+      },
+      {
+        q: 'Can I still contact them while on bail for common assault?',
+        a: 'It depends on the bail conditions. Police bail before charge, and court bail after charge, can include conditions limiting who a person may contact. Police can arrest without a warrant where they suspect a condition has been broken, and the contact may also be investigated as a separate offence such as harassment or witness intimidation.',
+      },
+      {
+        q: "What does it mean if I've been released under investigation?",
+        a: 'It means a person has been released from the police station without charge, without bail and without a no further action decision, while police continue to investigate. Unlike pre-charge bail, no conditions can be attached and there is no time limit. In domestic cases, statutory guidance says police must give serious consideration to bail with conditions instead.',
+      },
+      {
+        q: 'How long will a common assault conviction stay on my criminal record?',
+        a: 'It depends on the sentence and the type of check. For an adult, a fine becomes spent after 12 months, a community order or conditional discharge at the end of the order, and a prison sentence of under a year, including a suspended sentence, 12 months after it ends. Once spent, it no longer appears on a basic DBS check, but standard and enhanced checks still show an adult common assault conviction for 11 years, and always if it led to a prison sentence.',
+      },
+    ],
+    showInstructBlock: true,
+    related: ['violent-crimes', 'abh', 'domestic-abuse'],
   },
 
   // ── DRUG OFFENCES ────────────────────────────────────────────────────────
@@ -711,16 +889,48 @@ export const subPracticeAreas: SubPracticeArea[] = [
     heroHeading: 'Possession with Intent to Supply Lawyers',
     heroLocationPill: 'London and UK',
     heroLead:
-      'Criminal defence for possession with intent to supply (PWITS) charges, challenging forensic, phone, and disclosure evidence from interview to Crown Court.',
+      'Possession with intent to supply is charged when the prosecution says drugs were meant for other people, not just for personal use.',
     metaTitle: 'Possession with Intent to Supply Lawyers in London',
     metaDescription:
       'Charged with Possession with Intent to Supply (PWITS)? We challenge police intent assumptions and phone evidence to fight for downgrading or acquittal.',
     kicker: 'Drug Offences',
-    cardSummary: 'Possession with intent to supply. Intent is the central issue. Crown Court.',
+    cardSummary: 'Possession with intent to supply. Intent is the central issue. Magistrates’ or Crown Court.',
     definition:
-      'Possession with intent to supply is a more serious charge than simple possession. The prosecution must prove both that the defendant possessed a controlled drug and that they intended to supply it to another person. The evidence used to establish intent is frequently challenged.',
+      'Possession with intent to supply means having a controlled drug with the intention of supplying it to another person. Supply covers sharing or passing on a drug, whether or not any money changes hands. The prosecution must prove both the possession and the intention.',
     situation:
-      'The charge puts the defendant in a different sentencing bracket from simple possession. The prosecution builds the case for intent from the quantity, the packaging, digital messages, and cash. Each of those elements can be examined. The difference between possession and intent to supply is often where the defence is found.',
+      "The charge is more serious than simple possession, and the sentence depends on the class of drug, the quantity and the role the person played. Most cases can be tried in either the Magistrates' Court or the Crown Court. Some can only go to the Crown Court, for example where a statutory minimum applies for a third drug trafficking offence.",
+    detailSections: [
+      {
+        heading: 'What the prosecution has to prove',
+        paragraphs: [
+          'The prosecution must prove that the person had the drug in their possession and that they intended to supply it to another person. Both elements must be proved. If the evidence only shows possession, the charge is simple possession, which carries a lower maximum sentence.',
+          'The intention must relate to future supply. If the evidence only points to past supply, the prosecution may choose a supply charge instead.',
+        ],
+      },
+      {
+        heading: 'How intent is usually inferred',
+        paragraphs: [
+          'Intent can be proved directly, for example by an admission or by surveillance. More often it is inferred from several factors together. A quantity that is inconsistent with personal use is one. Drugs cut into small portions, or wrapped in foil or film, can suggest they were being prepared for sale. Scales, cutting agents and bags can support that inference, but only where they are not consistent with ordinary domestic use.',
+          'Phone and digital evidence is often central. Customer records, phone numbers linked to quantities, and messages about drugs can all point to supply. Cash on its own is not proof of an intention to supply in the future, and a large amount of money may only show past dealing.',
+        ],
+      },
+      {
+        heading: 'Sharing drugs with friends',
+        paragraphs: [
+          "Supply does not need payment or profit, so sharing a drug with friends can still be supply in law. Prosecutors do have guidance for cases where two people buy drugs together and one simply hands over the other's share. In those cases it is undesirable to charge supply, and the person would normally be dealt with as for simple possession.",
+          'Making little or no money from a supply points to a lesser role. That can lower the sentence even where the supply charge stands.',
+        ],
+      },
+      {
+        heading: 'How sentencing works',
+        paragraphs: [
+          'Sentencing starts with the class of drug, the quantity and the role. The Sentencing Council guideline for supply and possession with intent sets out how culpability and harm are assessed.',
+          "For Class A drugs, the guideline range runs from a high level community order up to 16 years' custody, depending on the role, the harm and the mitigation. The statutory maximum is life. For Class B drugs the range runs from a fine up to 10 years' custody, and for Class C up to 8 years' custody, again depending on the same factors.",
+          "A lesser role, such as acting under direction or being pressured or exploited, moves the range down. For a Class A case with a lesser role and category 3 harm, the range is 2 to 4 years and 6 months' custody. Where the harm is category 4, it runs from a high level community order to 3 years' custody.",
+          'For convictions on or after 22 March 2026, a prison sentence of 12 months or less must usually be suspended, unless an exception applies. A prison sentence of up to three years can be suspended. Whether a court suspends depends on the class of drug, the quantity, the role and the mitigation.',
+        ],
+      },
+    ],
     actions: [
       'Intent challenges — quantity, packaging, messages, and cash evidence.',
       "Forensic challenges — purity analysis, weight, and attribution to the defendant.",
@@ -736,39 +946,42 @@ export const subPracticeAreas: SubPracticeArea[] = [
     ],
     processHeading: 'How a possession with intent case proceeds',
     processProse: [
-      'These cases usually follow a stop, a vehicle search, or a search of a property that turns up drugs alongside items the police read as signs of dealing — packaging, scales, cash, or a second phone. What you say at interview about why those things were there matters from the start.',
-      'Because intent to supply is alleged, the case is usually sent to the Crown Court, which puts it in a far higher sentencing bracket than simple possession. Phones and devices are examined for messages, and that analysis can take months.',
+      'A case usually starts with a stop, a vehicle search, or a search of a property where drugs are found alongside items the police link to dealing, such as scales, packaging, cash or a second phone. What the person says at the police station about those items is recorded from the start.',
+      "The drugs are then tested to confirm their type and weight, and any seized phones are examined for messages and contacts. The first hearing in the Magistrates' Court decides bail. For most possession with intent cases, the court then decides whether the case stays in the Magistrates' Court or goes to the Crown Court.",
     ],
     actionsHeading: 'How the defence is built',
     actionsProse: [
-      'The dividing line between possession and intent to supply is where most of these cases are won or lost. The prosecution builds intent from circumstantial evidence — the quantity, how it was packaged, cash, and messages — and each strand can be examined and explained.',
-      'Where the drugs were genuinely for personal use, even in a larger quantity bought to save money, that account can be put forward. The forensic evidence on weight and purity, and whether the items can be attributed to you at all, are also open to challenge.',
+      'The defence usually starts with intent. Each strand of the evidence, including the quantity, the packaging, the scales, the cash and the messages, can be examined on its own and then as a whole. Where the drugs were held for personal use, even in a larger amount bought to save money, that account can be put forward and tested against the phone and other evidence.',
+      'Other points include whether the items can be attributed to the person at all, the forensic evidence on weight and purity, and whether the search was lawful. Where the person was holding drugs under pressure or exploitation, that evidence is raised early, because it bears on both the charge and the sentence.',
     ],
     faqs: [
       {
-        q: 'How does the prosecution prove intent to supply?',
-        a: 'Rarely by catching someone in the act. Intent is usually inferred from the surrounding evidence — the quantity, individual packaging, scales, cash, and messages on a phone. Because it is built on inference, each part of it can be questioned.',
+        q: 'How can the prosecution prove I intended to supply?',
+        a: 'Intent is rarely proved by catching someone in the act. It is usually inferred from the surrounding evidence, such as the quantity, individual packaging, scales, cash and messages on a phone. Because the case is built on inference, each part of that evidence can be questioned.',
       },
       {
-        q: 'What if I was holding them for someone else?',
+        q: 'What if I was holding the drugs for someone else?',
         a: 'Holding drugs for another person can still be supply in law, but the circumstances matter a great deal, including whether you were pressured or exploited into doing it. How that is presented can change the charge or the sentence.',
       },
       {
-        q: 'What if they were for my own use?',
-        a: 'Personal use, even of a larger amount bought in bulk, is a recognised answer to an intent to supply allegation. Whether it succeeds depends on the quantity and the rest of the evidence, but it can reduce the charge to simple possession.',
+        q: 'What if the drugs were for my own use?',
+        a: 'Personal use, even of a larger amount bought in bulk, is a recognised answer to an intent to supply allegation. Whether it succeeds depends on the quantity and the rest of the evidence. If it does, the outcome is usually simple possession rather than supply.',
       },
       {
-        q: 'Will legal aid cover this?',
-        a: 'Astons Law Chambers is not a legal aid contract holder. Where legal aid applies, it is arranged through a partner solicitor firm at no cost to you.',
+        q: 'I was only sharing drugs with friends and made no money. Is that still intent to supply?',
+        a: "In law, supply includes distributing or sharing drugs and does not require payment or profit, so sharing with friends can still lead to an intent to supply charge. However, prosecutors have guidance that where two people buy drugs together for themselves and one simply hands over the other's share, it should normally be treated as simple possession rather than supply. Even where supply is charged, making little or no money is a factor that points to a lesser role at sentence.",
+      },
+      {
+        q: 'Will I go to prison for possession with intent to supply on a first offence?',
+        a: 'It depends heavily on the class of drug, the amount and your role. For Class B drugs such as cannabis, a first offence in a lesser role with a small amount often results in a community order or a short suspended sentence. For Class A drugs, starting points are much higher, so immediate prison is a real risk even on a first offence. For convictions on or after 22 March 2026, courts can suspend a prison sentence of up to 3 years, and must usually suspend one of 12 months or less unless an exception applies. Mitigation and an early guilty plea can both bring the sentence down.',
+      },
+      {
+        q: 'Can I be charged with intent to supply just because police found cash or scales, or a larger amount of drugs?',
+        a: 'Police can arrest and prosecutors can charge based on a combination of factors such as quantity, snap bags, scales, cash or phone messages, because intent is usually inferred from the surrounding evidence. However, cash on its own is not proof of an intent to supply in the future, and items like scales or bags only support that inference if they are not consistent with normal domestic or personal use. The prosecution still has to prove beyond reasonable doubt that you intended to supply the drugs, not just that you possessed them.',
       },
     ],
-    context: {
-      eyebrow: 'Intent is the issue',
-      title: 'Personal use and supply are different charges with different sentences.',
-      body: 'The prosecution must prove intent. That case is built from circumstantial evidence — and each element can be examined. Early disclosure review sets the defence strategy.',
-    },
     policeStation: {
-      title: 'In custody for possession or supply — call before the interview begins.',
+      title: 'In custody for possession or supply: call before the interview begins.',
     },
     related: ['drug-offences', 'drug-supply', 'county-lines'],
   },
@@ -789,7 +1002,7 @@ export const subPracticeAreas: SubPracticeArea[] = [
     definition:
       "Drug supply is the offence of supplying or offering to supply a controlled drug to another person. It includes actual supply and being concerned in supply. The sentence depends heavily on the defendant's role — whether they were an organiser, a runner, or somewhere in between.",
     situation:
-      'A supply charge puts the case in the Crown Court and carries a custodial sentence in most circumstances. The most important question is role: organiser, supplier, courier, or street dealer. Role determines the sentencing range and is often where the defence is built.',
+      'A supply charge puts the case in the Crown Court and carries a custodial sentence in most circumstances. The most important question is role: organiser, supplier, courier, or street dealer. Role determines the sentencing range and is often where the defence is built. What the defendant did, what they knew, and what they gained from it all form part of the case.',
     actions: [
       "Role challenges — contesting the prosecution's characterisation of the defendant's position in the supply chain.",
       'Disclosure review for digital, cell-site, and surveillance evidence.',
@@ -827,16 +1040,7 @@ export const subPracticeAreas: SubPracticeArea[] = [
         q: 'Can I be convicted on text messages alone?',
         a: 'Potentially. Messages offering or arranging drugs, linked to a phone said to be yours, can support a conviction even without drugs being found on you. That makes attribution — proving the phone was actually yours — a key area of challenge.',
       },
-      {
-        q: 'Is legal aid available for a supply case?',
-        a: 'Astons Law Chambers is not a legal aid contract holder. Where legal aid applies, it is arranged through a partner solicitor firm at no cost to you.',
-      },
     ],
-    context: {
-      eyebrow: 'Role in the supply chain',
-      title: 'Role is the most important argument in most supply cases.',
-      body: 'What the defendant did, what they knew, and what they gained from it all form part of the case.',
-    },
     policeStation: {
       title: 'In custody for drug supply — call before the interview begins.',
     },
@@ -901,16 +1105,345 @@ export const subPracticeAreas: SubPracticeArea[] = [
         q: 'My child has been arrested — what should I do?',
         a: 'Call as early as possible, and raise any sign that they were pressured or exploited before the interview takes place. Children drawn into county lines are often victims first, and that has to be identified from the outset. A parent or guardian can be present.',
       },
+      {
+        q: 'Does a positive NRM decision automatically drop my county lines charges?',
+        a: 'No, not automatically. Prosecutors must take a positive National Referral Mechanism decision into account when deciding whether to continue a case, but it does not bind the Crown Prosecution Service or give automatic immunity. There still needs to be a link between the exploitation and the offence. If the case goes to trial, the NRM decision itself cannot be used as expert evidence, so the jury decides whether the modern slavery defence applies.',
+      },
+      {
+        q: 'I had no drugs on me, only a phone or I was just driving. Can I still be charged with county lines supply?',
+        a: 'Yes. You do not need to be caught holding drugs to be charged with being concerned in the supply of drugs or conspiracy to supply. In county lines cases, prosecutors often rely on phone messages, call data, location records and journeys to link a person to a deal line or a supply network. What matters is what the evidence actually proves about your knowledge and your role, not just whether drugs were found on you.',
+      },
+      {
+        q: 'Will I go to prison for county lines if it is my first offence and I was only a runner?',
+        a: 'Prison is a real risk for Class A drug supply even on a first offence, because courts treat supplying directly to users seriously. However, your role makes a big difference. If you performed a limited function under direction, pressure or exploitation, the sentencing guidelines treat that as a lesser role, where starting points for Class A supply are much lower than for organisers. For convictions on or after 22 March 2026, a court can suspend a prison sentence of up to 3 years, and must usually suspend one of 12 months or less unless an exception applies, so strong mitigation and an early guilty plea can sometimes keep a lesser-role first offender out of immediate custody.',
+      },
     ],
-    context: {
-      eyebrow: 'Modern Slavery Act',
-      title: 'Exploitation can be a complete defence.',
-      body: 'Where someone was forced into carrying drugs, recognising the exploitation early can change the case.',
-    },
     policeStation: {
       title: 'Arrested for county lines — signs of exploitation should be raised before the interview.',
     },
     related: ['drug-offences', 'drug-supply', 'possession-with-intent'],
+  },
+
+  // ── SEXUAL OFFENCES ───────────────────────────────────────────────────────
+
+  {
+    parentSlug: 'sexual-offences',
+    slug: 'rape',
+    title: 'Rape',
+    heroHeading: 'Rape Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Rape cases go from police interview through to a Crown Court jury trial, and a suitable private case can be defended on Direct Access by Astons Law Chambers.',
+    metaTitle: 'Rape Defence Lawyers in London',
+    metaDescription:
+      'Rape charges are tried only in the Crown Court. To ask whether Astons Law Chambers can defend the charge, call 07922 247 999 or email info@astonslaw.com.',
+    kicker: 'Sexual Offences',
+    cardSummary: 'Indictable-only rape allegations. Police interview, pre-charge advice and trial.',
+    definition:
+      'Under the Sexual Offences Act 2003, rape is committed where a person intentionally penetrates another person\'s vagina, anus, or mouth with their penis, the other person does not consent, and the accused does not reasonably believe they consent. Rape is an indictable-only offence, so any trial takes place in the Crown Court.',
+    situation:
+      'A rape allegation usually begins with an arrest or a request to attend a police interview under caution. Phones and other devices may be seized, and pre-charge bail conditions may restrict where a person can live or who they can contact while the investigation continues.',
+    detailSections: [
+      {
+        heading: 'Consent and reasonable belief',
+        paragraphs: [
+          'Under the Sexual Offences Act 2003, a person consents if they agree by choice and have the freedom and capacity to make that choice. Whether a belief in consent was reasonable is assessed having regard to all the circumstances, including any steps the accused took to check whether the other person consented.',
+          'The Act sets out evidential and conclusive presumptions that may apply in specific situations, such as where violence was used or the complainant was asleep or unconscious.',
+        ],
+      },
+    ],
+    processHeading: 'How a rape case proceeds',
+    processProse: [
+      'Following interview under caution, the police investigate and refer the file to the Crown Prosecution Service for a charging decision. Investigations may take many months while digital material and witness accounts are reviewed.',
+      "If charged, the defendant makes a brief first appearance in the Magistrates' Court before the case is sent to the Crown Court. A trial is heard before a judge and jury.",
+    ],
+    process: [
+      'Interview under caution and police investigation',
+      'CPS charging decision',
+      "First appearance in the Magistrates' Court, then Crown Court trial",
+    ],
+    actionsHeading: 'What the defence examines',
+    actionsProse: [
+      "The defence reviews the prosecution case in detail, including the complainant's video-recorded interview and digital messages around the alleged incident. Where relevant third-party records exist, disclosure may be sought through the proper process.",
+      'Where the evidence does not meet the CPS charging test, the defence may make written pre-charge representations to the police and CPS.',
+    ],
+    actions: [
+      "Review of the complainant's recorded interview and messages",
+      'Third-party disclosure requests',
+      'Pre-charge representations',
+    ],
+    faqs: [
+      {
+        q: 'Should legal advice be taken before a rape interview?',
+        a: 'An interview under caution is recorded and may be played at trial. Advice beforehand allows police disclosure to be reviewed and a decision to be made on how to answer questions.',
+      },
+      {
+        q: "Can the complainant's sexual history be raised at trial?",
+        a: "Only with the court's permission. The defence must make a formal application, and the court allows questions or evidence about previous sexual behaviour only in limited circumstances set by statute.",
+      },
+      {
+        q: 'Does a defendant have anonymity in a rape case?',
+        a: 'An adult defendant has no automatic statutory anonymity once charged. Under the Sexual Offences (Amendment) Act 1992, the complainant has lifelong anonymity from the moment an allegation is made.',
+      },
+    ],
+    showInstructBlock: true,
+    related: ['sexual-offences', 'sexual-assault', 'historic-allegations'],
+  },
+
+  {
+    parentSlug: 'sexual-offences',
+    slug: 'sexual-assault',
+    title: 'Sexual Assault',
+    heroHeading: 'Sexual Assault Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Sexual assault charges often turn on whose account is believed, so Astons Law Chambers examines the evidence behind each account in suitable private Direct Access cases.',
+    metaTitle: 'Sexual Assault Defence Lawyers in London',
+    metaDescription:
+      "A sexual assault charge may stay in the Magistrates' Court or go to the Crown Court. To discuss the allegation, call Astons Law Chambers on 07922 247 999.",
+    kicker: 'Sexual Offences',
+    cardSummary: "Either-way sexual assault allegations in the Magistrates' and Crown Court.",
+    definition:
+      'Under the Sexual Offences Act 2003, sexual assault is committed where a person intentionally touches another person, the touching is sexual, the other person does not consent, and the accused does not reasonably believe they consent. The touching can be with any part of the body or with an object.',
+    situation:
+      'Police may arrest a suspect at the scene or invite them to a voluntary interview under caution later. Pre-charge bail conditions may restrict contact with colleagues or family members while enquiries continue.',
+    detailSections: [
+      {
+        heading: 'Where the case is heard',
+        paragraphs: [
+          "Sexual assault is an either-way offence. If charged, the case starts in the Magistrates' Court, which decides whether the allegation is suitable to be tried there or must be sent to the Crown Court. At present, where the magistrates decide the case can be tried in their court, the defendant can still choose trial by jury in the Crown Court.",
+        ],
+      },
+      {
+        heading: 'Notification requirements',
+        paragraphs: [
+          'Depending on the sentence and the ages of the defendant and the complainant, a conviction for sexual assault may trigger notification requirements under Part 2 of the Sexual Offences Act 2003.',
+        ],
+      },
+    ],
+    processHeading: 'How a sexual assault case proceeds',
+    processProse: [
+      'After an interview under caution, the police gather available CCTV and witness statements before deciding whether to refer the case to the CPS. The CPS then decides whether there is enough evidence to charge.',
+    ],
+    process: [
+      'Interview under caution',
+      'Police gather CCTV and witness statements',
+      'CPS charging decision',
+    ],
+    actionsHeading: 'What the defence examines',
+    actionsProse: [
+      'The defence examines whether the alleged touching took place and whether it was intentional and sexual. It also tests whether the complainant consented or the accused reasonably believed they consented.',
+      'CCTV footage and contemporaneous messages are often central to testing an account and may be lost if not preserved early. Where appropriate, the defence makes pre-charge representations to the police or CPS.',
+    ],
+    actions: [
+      'Testing each element of the offence',
+      'Early preservation of CCTV and messages',
+      'Pre-charge representations',
+    ],
+    faqs: [
+      {
+        q: 'Does touching over clothing count as sexual assault?',
+        a: 'Yes. Under the Sexual Offences Act 2003, touching includes touching through clothing, provided the prosecution can prove the other elements of the offence.',
+      },
+      {
+        q: 'Is legal advice needed before a voluntary interview about sexual assault?',
+        a: 'The interview is often the first time a suspect gives an account of the disputed event, and it is recorded under caution. Reviewing police disclosure beforehand shows what is alleged and what evidence officers say they hold.',
+      },
+    ],
+    showInstructBlock: true,
+    related: ['sexual-offences', 'rape', 'historic-allegations'],
+  },
+
+  {
+    parentSlug: 'sexual-offences',
+    slug: 'indecent-images',
+    title: 'Indecent Images',
+    heroHeading: 'Indecent Images Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'After devices are seized, the forensic report often shapes an indecent images case, and from that point Astons Law Chambers can take a suitable private case to any court hearing.',
+    metaTitle: 'Indecent Images Defence Lawyers in London',
+    metaDescription:
+      'After devices are seized, ask Astons Law Chambers to review the forensic report on 07922 247 999 or at info@astonslaw.com.',
+    kicker: 'Sexual Offences',
+    cardSummary: 'Indecent images allegations. Device seizures, forensic review and court defence.',
+    definition:
+      'Indecent images offences cover taking, making, distributing, showing, or possessing indecent photographs or pseudo-photographs of a child under 18. The main offences sit under the Protection of Children Act 1978 and the Criminal Justice Act 1988. Both are triable either way.',
+    situation:
+      'Forensic examination of seized devices may take many months. During that time a person may be on bail with restrictions on internet use or contact with children.',
+    detailSections: [
+      {
+        heading: 'What making and possession mean',
+        paragraphs: [
+          'In law, "making" is interpreted broadly and may include downloading an image or opening an attachment, even if the file was later deleted. "Possession" requires that the images were within a person\'s custody or control and that they knew they possessed them.',
+          'Statutory defences exist under both Acts, including where a person had not seen the images and had no cause to suspect they were indecent. The 1988 Act also covers an image that was unsolicited and not kept for an unreasonable time.',
+        ],
+      },
+      {
+        heading: 'How the guideline sorts images',
+        paragraphs: [
+          'The Sentencing Council guideline places images in one of three categories according to the activity shown, with Category A the most serious. Simple downloading is treated as possession for sentencing purposes. From 29 June 2026, grooming is a statutory aggravating factor where it applies.',
+        ],
+      },
+    ],
+    processHeading: 'How an indecent images investigation proceeds',
+    processProse: [
+      'After devices are seized, police may hold an initial interview under caution. Suspects are often released on bail or under investigation while forensic examination is completed, with a further interview once reports are ready.',
+      "If charged, the case starts in the Magistrates' Court and may remain there or be sent to the Crown Court depending on the category and alleged conduct.",
+    ],
+    process: [
+      'Device seizure and initial interview',
+      'Bail or release under investigation during forensic examination',
+      "Further interview, then Magistrates' Court or Crown Court",
+    ],
+    actionsHeading: 'What the defence examines',
+    actionsProse: [
+      'The defence reviews the forensic report, including file paths and who used each device. Attribution needs close attention where a device or network was shared.',
+      'Where a conviction or guilty plea occurs, the defence addresses the categorisation of images and the scope of any proposed Sexual Harm Prevention Order so that restrictions on work or devices are proportionate.',
+    ],
+    actions: [
+      'Review of the forensic report and attribution',
+      'Categorisation of images',
+      'Scope of any Sexual Harm Prevention Order',
+    ],
+    faqs: [
+      {
+        q: 'Should legal advice be taken before an indecent images interview?',
+        a: 'Anything said in interview may later be compared with what the forensic examination finds. Advice beforehand allows police disclosure to be reviewed before any questions are answered.',
+      },
+      {
+        q: 'Can a person be charged if images were deleted or in a cache?',
+        a: 'The prosecution would have to prove knowledge and, for possession, custody or control. Deleted or cached files raise technical questions that a defence forensic review can examine.',
+      },
+    ],
+    showInstructBlock: true,
+    related: ['sexual-offences', 'sexual-assault', 'criminal-defence'],
+  },
+
+  {
+    parentSlug: 'sexual-offences',
+    slug: 'historic-allegations',
+    title: 'Historic Allegations',
+    heroHeading: 'Historic Sexual Offence Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Where the events happened years or decades ago, surviving records and witnesses decide much of the case, which Astons Law Chambers can examine on a suitable private Direct Access basis.',
+    metaTitle: 'Historic Sexual Offence Defence Lawyers in London',
+    metaDescription:
+      'For events years ago, call Astons Law Chambers on 07922 247 999 to ask whether the records and witnesses can still be tested.',
+    kicker: 'Sexual Offences',
+    cardSummary: 'Non-recent sexual offence allegations. Voluntary interviews and Crown Court.',
+    definition:
+      'Historic (or non-recent) sexual offence allegations are complaints about conduct said to have taken place years or decades earlier.',
+    situation:
+      'Because the events are said to have happened long ago, memories may have faded and witnesses or records may no longer exist. Reviewing police disclosure before a voluntary interview under caution reduces the risk of guessing when memory and old records are incomplete.',
+    detailSections: [
+      {
+        heading: 'Which law and sentence applies',
+        paragraphs: [
+          'Allegations are charged under the law in force at the time the conduct is said to have occurred. Pre-May 2004 allegations are often charged under the Sexual Offences Act 1956, and later allegations under the Sexual Offences Act 2003.',
+          "Under the Sentencing Council's historical sexual offences principles, a court sentences under the regime in force today, capped at the maximum sentence available at the date of the alleged offence. Where the accused was under 18 at the time of the alleged offence, courts take as their starting point the sentence likely to have been imposed on a child at that time. Certain historic offences, including rape and indecent assault under the 1956 Act, are excluded from the Sentencing Act 2026 early-release changes.",
+        ],
+      },
+    ],
+    processHeading: 'How a historic allegation proceeds',
+    processProse: [
+      'Police may begin by inviting the suspect to a voluntary interview under caution rather than making an immediate arrest. Officers may ask detailed questions about events from many years earlier.',
+      'After interview, the investigation may continue for months while officers trace witnesses and request historic records before referring the file to the CPS.',
+    ],
+    process: [
+      'Voluntary interview under caution',
+      'Police trace witnesses and historic records',
+      'File referred to the CPS',
+    ],
+    actionsHeading: 'What the defence examines',
+    actionsProse: [
+      'The defence examines what documentary evidence still exists, such as employment or medical records, and identifies what material has been lost over time.',
+      'Inconsistencies across accounts and the circumstances in which the allegation came to light are assessed closely.',
+    ],
+    actions: [
+      'Surviving documentary evidence',
+      'Material lost over time',
+      'Inconsistencies and how the allegation came to light',
+    ],
+    faqs: [
+      {
+        q: 'Is there a time limit for historic sexual offence allegations?',
+        a: 'There is no general statutory time limit for prosecuting indictable-only or either-way sexual offences in England and Wales. For some conduct before 1 May 2004, the older law set a shorter limit for certain offences.',
+      },
+      {
+        q: 'What if key witnesses or documents from the time no longer exist?',
+        a: 'The defence identifies missing records and witnesses and assesses how their absence affects the reliability of the prosecution case. In rare cases where a fair trial is no longer possible, the court may be asked to stay proceedings.',
+      },
+    ],
+    showInstructBlock: true,
+    related: ['sexual-offences', 'rape', 'sexual-assault'],
+  },
+
+  {
+    parentSlug: 'sexual-offences',
+    slug: 'grooming',
+    title: 'Grooming',
+    heroHeading: 'Grooming Defence Lawyers',
+    heroLocationPill: 'London and UK',
+    heroLead:
+      'Grooming allegations usually rest on chat logs, device data, and whether the accused reasonably believed the other person was 16 or over, all of which Astons Law Chambers can test on a suitable private Direct Access case.',
+    metaTitle: 'Grooming Defence Lawyers in London',
+    metaDescription:
+      'After a grooming arrest or decoy investigation, ask Astons Law Chambers to review the chat logs on 07922 247 999 or at info@astonslaw.com.',
+    kicker: 'Sexual Offences',
+    cardSummary: 'Meeting a child after grooming and sexual communication allegations.',
+    definition:
+      'Under the Sexual Offences Act 2003, grooming covers two main offences. Meeting a child following sexual grooming applies where an adult communicates with or meets someone under 16 on one or more occasions and then meets, travels to meet, or arranges to meet them intending to commit a sexual offence. Sexual communication with a child applies where an adult intentionally sends a sexual message to someone under 16, or encourages one, for sexual gratification. Both offences are triable either way.',
+    situation:
+      'Investigations often begin with an arrest, a home search, and the seizure of phones or computers. Pre-charge bail conditions may restrict internet access or contact with children while devices are examined.',
+    detailSections: [
+      {
+        heading: 'Undercover and decoy investigations',
+        paragraphs: [
+          'Some allegations arise from undercover police operations or online decoy groups where no real child was involved. Prosecutors may still bring an attempt charge if they say the accused believed they were communicating with someone under 16.',
+          'In decoy cases, the defence examines how the online profile was presented, who initiated the sexual content, and whether the full chat history has been preserved without edits or omissions.',
+        ],
+      },
+      {
+        heading: 'Reasonable belief as to age and intent',
+        paragraphs: [
+          'For both offences, the prosecution would have to prove that the accused did not reasonably believe the other person was 16 or over. For a meeting charge, it would also have to prove an intention to commit a sexual offence, and for sexual communication, that the message was sent for sexual gratification.',
+        ],
+      },
+    ],
+    processHeading: 'How a grooming investigation proceeds',
+    processProse: [
+      'After arrest or a voluntary interview under caution, police examine seized devices and platform records before referring the file to the Crown Prosecution Service for a charging decision.',
+      "If charged, the case starts in the Magistrates' Court and may stay there or be sent to the Crown Court depending on the alleged conduct.",
+    ],
+    process: [
+      'Arrest or voluntary interview under caution',
+      'Forensic examination of devices and platform records',
+      "CPS charging decision, then Magistrates' Court or Crown Court",
+    ],
+    actionsHeading: 'What the defence examines',
+    actionsProse: [
+      'The defence reviews the complete message thread, account attribution, and any evidence about how the other person described their age. Where a decoy group was involved, the reliability and admissibility of their material are scrutinised.',
+      'Where a conviction or guilty plea occurs, the defence addresses notification requirements under Part 2 of the Sexual Offences Act 2003 and the scope of any proposed Sexual Harm Prevention Order so that restrictions on work or devices remain proportionate.',
+    ],
+    actions: [
+      'Full review of chat logs and account attribution',
+      'Scrutiny of decoy or undercover material',
+      'Representations on notification and Sexual Harm Prevention Orders',
+    ],
+    faqs: [
+      {
+        q: 'Can someone be charged with grooming if no real child was involved?',
+        a: 'Yes. Where the other person was an adult undercover officer or a decoy, the prosecution may charge an attempt to commit the offence, provided it can prove the accused believed the person was under 16 and intended the prohibited conduct.',
+      },
+      {
+        q: 'Does a grooming charge require an actual meeting to have taken place?',
+        a: 'No. Travelling with the intention of meeting, or arranging a meeting after prior communication, can be enough for the meeting offence. Sexual communication with a child requires no meeting at all.',
+      },
+    ],
+    showInstructBlock: true,
+    related: ['sexual-offences', 'indecent-images', 'sexual-assault'],
   },
 ]
 
@@ -923,4 +1456,147 @@ export function getSubPracticeArea(
 
 export function getSubAreaBySlug(slug: string): SubPracticeArea | undefined {
   return subPracticeAreas.find((a) => a.slug === slug)
+}
+
+export const grandchildPracticeAreas: GrandchildPracticeArea[] = [
+  {
+    parentSlug: 'violent-crimes',
+    parentSubSlug: 'armed-robbery',
+    slug: 'sentencing',
+    title: 'Armed Robbery Sentencing',
+    heroHeading: 'Armed Robbery Sentencing',
+    heroLocationPill: 'England and Wales',
+    heroLead:
+      'How judges in England and Wales reach a sentence for robbery with a weapon, and how Astons Law Chambers can present mitigation under Direct Access on a suitable private case.',
+    metaTitle: 'Armed Robbery Sentences in England and Wales',
+    metaDescription:
+      'How judges sentence armed robbery in England and Wales. To discuss mitigation, call Astons Law Chambers on 07922 247 999 or email info@astonslaw.com.',
+    kicker: 'Armed Robbery',
+    cardSummary: 'Guideline starting points, plea credit, youth sentencing.',
+    definition:
+      'Robbery carries a maximum of life imprisonment and has no minimum sentence. Judges must follow one of three Sentencing Council guidelines, chosen by where and how the robbery happened, unless that would be contrary to the interests of justice. All three were last updated on 5 October 2026; the starting points did not change.',
+    situation:
+      'A weapon usually places a robbery in the top band of the guideline. From there, the harm caused, the wider facts and the defendant’s own circumstances may move the figure up or down. Whether a weapon was produced, what it was and how much harm was caused decide the category. Those facts are often worth contesting before any figure is discussed.',
+    detailSections: [
+      {
+        heading: 'Which guideline applies',
+        paragraphs: [
+          'The court first decides which of the three guidelines fits the facts.',
+        ],
+        bullets: [
+          'Street and less sophisticated commercial: robberies in public places, taxis and public transport, and unsophisticated robberies of shops or businesses.',
+          'Dwelling: robberies in a home.',
+          'Professionally planned commercial: robberies with a significant degree of planning, sophistication or organisation.',
+        ],
+      },
+      {
+        heading: 'Culpability and harm',
+        paragraphs: [
+          'Culpability has three bands. The highest covers a weapon used to inflict violence, a knife, firearm or imitation firearm produced to threaten violence, very significant force, and hostility towards the victim based on a protected characteristic; the dwelling and professionally planned guidelines add a leading role in a group and abuse of position. The middle band covers another weapon produced, a weapon threatened but not shown, and a significant role in a group. The lowest covers minimal force, involvement through coercion or exploitation, and a linked mental or learning disability.',
+          'Harm also has three categories, from serious physical or psychological harm, or a serious effect on a business, down to little or no harm. In the dwelling and professionally planned guidelines the value targeted counts too.',
+        ],
+      },
+      {
+        heading: 'Starting points where a weapon is involved',
+        paragraphs: [
+          'Where a knife, firearm or imitation firearm is produced, or any weapon is used to inflict violence, the starting points are:',
+        ],
+        bullets: [
+          'Street or less sophisticated commercial: four years where harm is minimal, five years in other cases, eight years where harm is serious. Range three to 12 years.',
+          'Dwelling: five, eight or 13 years. Range four to 16 years.',
+          'Professionally planned commercial: five, nine or 16 years. Range four to 20 years.',
+          'Where a weapon is threatened but not shown, or a different weapon is produced, the case usually falls in the middle band, with starting points from two to nine years.',
+          'The guidelines allow for sentences above the top of the range: in a dwelling robbery with extremely serious violence, and in professionally planned robberies involving multiple offences or a particularly serious conspiracy.',
+        ],
+      },
+      {
+        heading: 'What may move the sentence up or down',
+        paragraphs: [
+          'After setting the starting point, the judge looks at other factors. Factors that may increase the sentence include relevant previous convictions, offending on bail or licence, targeting a vulnerable victim, significant planning, restraining the victim, and concealing identity. In a dwelling robbery, a child at home or a victim forced to leave their home can add weight.',
+          'Factors that may reduce it include no relevant previous convictions, genuine remorse, good character, age or lack of maturity, a mental disorder not linked to the offence, being a sole or primary carer, and steps taken to address offending. A weapon that has already set the culpability band should not be counted again.',
+        ],
+      },
+      {
+        heading: 'Credit for a guilty plea',
+        paragraphs: [
+          'A guilty plea indicated at the first stage of proceedings, normally the first hearing at which a plea or indication is sought, attracts a reduction of up to one third. After that, the maximum is one quarter, falling to one tenth on the first day of trial, and possibly lower once the trial is under way. If a defendant pleads guilty on a version of events that the judge rejects after hearing evidence, the reduction is normally halved.',
+        ],
+      },
+      {
+        heading: 'Suspended, extended and life sentences',
+        paragraphs: [
+          'For anyone convicted on or after 22 March 2026, a term of 12 months or less must be suspended unless an exception applies, such as a significant risk of harm to someone. A term over 12 months and up to three years may be suspended. With starting points of four years or more where a knife or gun is produced, suspension is open only if mitigation and plea credit bring the final term down to three years or less.',
+          'Robbery is a specified violent offence. Where the court finds a significant risk of serious harm from further offending, it may pass an extended sentence, adding up to five years on licence. A life sentence is available where the offence and the risk are serious enough. A further rule applies where a firearm or imitation firearm was involved: for a defendant aged 21 or over, a new offence that would merit 10 years or more, and a previous sentence of 10 years or more for a listed offence, the court must impose life unless that would be unjust.',
+        ],
+      },
+      {
+        heading: 'Under-18s',
+        paragraphs: [
+          'Children are sentenced under a separate guideline. Minimal force, little or no harm, or involvement through coercion may point to a sentence in the community. Very significant force, a knife, firearm or imitation firearm produced, or significant harm may justify custody or an intensive youth rehabilitation order.',
+          'Where the court looks at the adult guideline, it may take roughly half to two thirds of the adult sentence for 15 to 17 year olds, and less for younger children. The guideline describes this as a rough guide, not a formula.',
+        ],
+      },
+      {
+        heading: 'Other orders, and time already served',
+        paragraphs: [
+          'The court may also order compensation, and in some weapons cases a Serious Crime Prevention Order. Time spent in custody on remand counts towards the sentence, and a qualifying electronically monitored curfew on bail counts at half a day for each day. How much of the sentence is spent in prison is a separate question, covered in [how much time can be served for armed robbery](/insights/time-served-armed-robbery).',
+        ],
+      },
+    ],
+    processHeading: 'How the sentencing hearing usually runs',
+    process: [
+      'Sentence follows a guilty plea or a conviction at trial. If the plea is on a different version of events from the prosecution’s, the judge may hear evidence to decide which is right.',
+      'The court may ask for a pre-sentence report from the Probation Service.',
+      'The prosecution sets out the facts and any victim personal statement.',
+      'The defence presents mitigation, with any references, reports and documents.',
+      'The judge works through the guideline: the category, the starting point, the other factors, plea credit, any risk assessment, and the total where there is more than one offence.',
+      'The sentence and the reasons are given in open court.',
+    ],
+    actionsHeading: 'What can help at a sentencing hearing',
+    actions: [
+      'Character references from people who know the defendant well.',
+      'Evidence of work, study or caring responsibilities.',
+      'Medical or mental health evidence, where relevant to the offence or to custody.',
+      'Steps taken since the offence, such as courses, treatment or work.',
+      'A written basis of plea, if the plea is on agreed facts different from the prosecution’s case.',
+    ],
+    faqs: [
+      {
+        q: 'What is the sentence for armed robbery?',
+        a: 'There is no fixed sentence. In England and Wales, where a knife, gun or imitation gun is produced, guideline starting points run from four to 16 years, and the maximum is life. Judges may go above or below a starting point depending on the facts and the defendant.',
+      },
+      {
+        q: 'What is the minimum sentence for armed robbery?',
+        a: 'Robbery has no minimum sentence. A separate count involving a prohibited firearm can carry a five-year minimum for adults, unless the court finds exceptional circumstances.',
+      },
+      {
+        q: 'Can an armed robbery sentence be suspended?',
+        a: 'Only if the final term is three years or less. Because starting points where a knife or gun is produced begin at four years, that usually depends on strong mitigation and plea credit.',
+      },
+      {
+        q: 'How much does a guilty plea reduce the sentence?',
+        a: 'Up to one third if the plea is indicated at the first stage. After that, up to one quarter, falling to one tenth on the first day of trial.',
+      },
+      {
+        q: 'How much of the sentence is spent in prison?',
+        a: 'For most fixed sentences under seven years, release on licence is at the one-third point. For seven years or more, it is at the halfway point. See [how much time can be served for armed robbery](/insights/time-served-armed-robbery).',
+      },
+    ],
+    policeStation: undefined,
+    showInstructBlock: true,
+    related: ['armed-robbery', 'robbery', 'violent-crimes'],
+  },
+]
+
+export function getGrandchildPracticeArea(
+  parentSlug: string,
+  parentSubSlug: string,
+  slug: string,
+): GrandchildPracticeArea | undefined {
+  return grandchildPracticeAreas.find(
+    (a) =>
+      a.parentSlug === parentSlug &&
+      a.parentSubSlug === parentSubSlug &&
+      a.slug === slug,
+  )
 }

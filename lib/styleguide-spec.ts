@@ -264,6 +264,7 @@ export const codeInventory: {
       { path: 'app/practice-areas/page.tsx', role: 'PA index', connects: 'Hero / HomeTrustBand / FinalStrip', status: 'active' },
       { path: 'app/practice-areas/[slug]/page.tsx', role: 'PA detail', connects: 'Hero / Body / PracticeAside / FinalStrip', status: 'active' },
       { path: 'app/practice-areas/[slug]/[subslug]/page.tsx', role: 'Sub-service detail', connects: 'Hero / Body / PracticeAside / FinalStrip', status: 'active' },
+      { path: 'app/practice-areas/[slug]/[subslug]/[grandslug]/page.tsx', role: 'Third-level sub-service detail (e.g. sentencing)', connects: 'Hero / Body / PracticeAside / FinalStrip', status: 'active' },
       { path: 'app/guides/page.tsx', role: 'Guides hub', connects: 'Hero / Card / FinalStrip', status: 'active' },
       { path: 'app/guides/[slug]/page.tsx', role: 'Guide detail', connects: 'Hero / Body / Aside / FinalStrip', status: 'active' },
       { path: 'app/insights/page.tsx', role: 'Insights hub (TSX)', connects: 'Hero / Card / FinalStrip', status: 'active' },

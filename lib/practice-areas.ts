@@ -68,6 +68,8 @@ export interface PracticeArea {
    */
   showInstructBlock?: boolean
   faqs: PracticeAreaFaq[]
+  /** Banned 2026-12-19. Do not set: filling it hijacks the light Get-in-touch
+   *  CTA slot with a grey fact card. Put any content into the page sections. */
   context?: { eyebrow: string; title: string; body: string }
   policeStation?: { title: string }
   related: string[]
@@ -89,7 +91,7 @@ export const practiceAreas: PracticeArea[] = [
     definition:
       'Criminal defence is the representation of someone accused of a crime. It starts at the police station and runs through the Magistrates’ Court and, for serious cases, the Crown Court, through to trial.',
     situation:
-      'Astons Law Chambers serves as the entity acting as criminal defence support provided by Barrister Ghulam Humayun.',
+      'Astons Law Chambers serves as the entity acting as criminal defence support provided by Barrister Ghulam Humayun. Police station support is available at any hour.',
     actions: [
       'Police station representation, at any hour.',
       'Bail applications and contested bail hearings.',
@@ -115,15 +117,9 @@ export const practiceAreas: PracticeArea[] = [
     faqs: [
       { q: 'Can I instruct a barrister directly?', a: 'Yes. Astons Law Chambers is authorised under the Bar Standards Board Public Access scheme to take instructions directly from members of the public. A solicitor is not required.' },
       { q: 'What if I am at a police station now?', a: 'Police station support can be arranged straight away. You can ask the custody officer to hold the interview until a representative is present.' },
-      { q: 'Is legal aid available?', a: 'Astons Law Chambers is not a legal aid contract holder. Where legal aid applies to a case, it is arranged through a partner solicitor firm.' },
       { q: 'Will I have a criminal record?', a: 'A conviction creates a record on the Police National Computer. A caution does too. Out-of-court disposals — community resolution, fixed penalty, conditional caution — appear on enhanced DBS checks for the periods set by the Rehabilitation of Offenders Act. Whether a matter results in a conviction, caution, out-of-court disposal, or no further action depends on the offence and how the police and CPS exercise their discretion at each stage.' },
       { q: 'Will I have to go to court?', a: 'Some matters are dealt with out of court — community resolution, fixed penalty notice, conditional caution — without any court appearance. Where the matter is charged, the first hearing is in the Magistrates’ Court. Summary offences stay there. Indictable-only offences go to the Crown Court. Either-way offences are allocated to one or the other depending on seriousness.' },
     ],
-    context: {
-      eyebrow: 'Custody — 24/7',
-      title: 'Speak to the barrister before the interview begins.',
-      body: 'Police station support is available at any hour.',
-    },
     policeStation: { title: 'If you or a family member is at a police station, call before the interview.' },
     related: ['violent-crimes', 'drug-offences', 'fraud'],
   },
@@ -140,7 +136,7 @@ export const practiceAreas: PracticeArea[] = [
     definition:
       'Violent crime covers allegations involving violence or the threat of it: assault, actual and grievous bodily harm, affray, and robbery. The less serious are heard in the Magistrates’ Court. The most serious go to the Crown Court.',
     situation:
-      'Astons Law Chambers serves as the entity acting as criminal defence support provided by Barrister Ghulam Humayun.',
+      'Astons Law Chambers serves as the entity acting as criminal defence support provided by Barrister Ghulam Humayun. Identification, self-defence, and witness account are best framed in the first weeks after charge. Earlier is better.',
     actions: [
       'Assault, ABH and GBH allegations.',
       'Affray and public order matters.',
@@ -156,7 +152,7 @@ export const practiceAreas: PracticeArea[] = [
     processHeading: 'How an assault case proceeds',
     processProse: [
       'Most violence allegations begin with an arrest and a police interview soon after the incident, while accounts and CCTV are still being gathered. What you say at that stage, including any claim of self-defence, is recorded and used later.',
-      'If you are charged, the first hearing is at the Magistrates’ Court. Common assault stays there; actual and grievous bodily harm, and robbery, are heard in the Crown Court before a jury. Bail conditions often forbid contact with the complainant while the case runs.',
+      'If you are charged, the first hearing is at the Magistrates’ Court. Common assault stays there. Actual bodily harm and grievous bodily harm without intent can be tried there or sent to the Crown Court. Grievous bodily harm with intent, and robbery by an adult, are always sent to the Crown Court, where any trial is before a jury. Bail conditions often forbid contact with the complainant while the case runs.',
     ],
     actionsHeading: 'How the defence is built',
     actionsProse: [
@@ -170,11 +166,6 @@ export const practiceAreas: PracticeArea[] = [
       { q: 'Will I go to prison?', a: 'Assault sentencing follows the Sentencing Council guideline for the specific charge. The guideline works on two factors: the harm caused to the victim (level of injury, whether the attack was sustained or repeated, whether the victim was particularly vulnerable) and the culpability (whether a weapon was used, whether the attack was targeted, whether the defendant played a leading role in a group). The combination produces a starting point. Previous convictions, plea timing, and personal mitigation move the sentence within the range. Whether the court crosses the custody threshold — and whether any custodial sentence is suspended — turns on the totality of those factors.' },
       { q: 'I was acting in self-defence — does that matter?', a: 'Yes. Self-defence is a complete defence to most assault charges in England and Wales. It applies where the force used was honestly believed to be necessary and was reasonable in the circumstances as the person believed them to be. The law gives some latitude for the pressure of the moment — the person isn’t expected to have got the level of force exactly right. Whether self-defence runs in a given case turns on the evidence, witness accounts, forensic findings, and the defendant’s own account.' },
     ],
-    context: {
-      eyebrow: 'Charge to trial',
-      title: 'Early decisions shape the case.',
-      body: 'Identification, self-defence, and witness account are best framed in the first weeks after charge. Earlier is better.',
-    },
     policeStation: { title: 'In custody for assault, ABH or GBH — speak to the barrister before the interview.' },
     // Sibling links: youth ↔ violent (assault by under-18s); inquests ↔ violent
     // (death from violence); sub-pages for offence subtypes.
@@ -195,7 +186,7 @@ export const practiceAreas: PracticeArea[] = [
     definition:
       'Youth crime is a criminal allegation against someone under 18. Most cases are heard in the Youth Court, which has its own procedure and considers the young person’s welfare. The most serious go to the Crown Court.',
     situation:
-      'Astons Law Chambers serves as the entity acting as criminal defence support provided by Barrister Ghulam Humayun.',
+      'Astons Law Chambers serves as the entity acting as criminal defence support provided by Barrister Ghulam Humayun. The Youth Court runs on its own timetable. Early instruction creates room to prepare to it, not against it.',
     actions: [
       'Youth Court trials and sentencing.',
       'Crown Court representation where the case is allocated up.',
@@ -223,11 +214,6 @@ export const practiceAreas: PracticeArea[] = [
       { q: 'Will the case stay in the Youth Court?', a: 'Most youth matters remain in the Youth Court. Some are sent to the Crown Court depending on the allegation and the client’s age.' },
       { q: 'Can a parent instruct on the young person’s behalf?', a: 'A parent or guardian is involved throughout, but the young person remains the client. The first conference is taken with both on the line.' },
     ],
-    context: {
-      eyebrow: 'Youth Court',
-      title: 'A different court, a different procedure.',
-      body: 'The Youth Court runs on its own timetable. Early instruction creates room to prepare to it, not against it.',
-    },
     policeStation: { title: 'If a young person is at a police station, a parent should be on the same call.' },
     related: ['criminal-defence', 'violent-crimes', 'drug-offences'],
   },
@@ -246,7 +232,7 @@ export const practiceAreas: PracticeArea[] = [
     definition:
       'Driving offences range from fixed-penalty matters to charges tried in the Crown Court. They include drink and drug driving, speeding, careless and dangerous driving, and losing a licence through totting-up. Many carry penalty points or a disqualification.',
     situation:
-      'Astons Law Chambers serves as the entity acting as criminal defence support provided by Barrister Ghulam Humayun.',
+      'Astons Law Chambers serves as the entity acting as criminal defence support provided by Barrister Ghulam Humayun. After a short conversation you receive a client-care letter setting out the scope and the fee.',
     actions: [
       'Drink and drug driving defence.',
       'Speeding, careless, and dangerous driving cases.',
@@ -274,11 +260,6 @@ export const practiceAreas: PracticeArea[] = [
       { q: 'I’m over the limit — is there any defence?', a: 'There can be, depending on procedure at the roadside and at the station. The disclosure is reviewed before any plea is advised.' },
       { q: 'Will I lose my job if I lose my licence?', a: 'For many clients the answer drives the case. Hardship arguments are built around exactly this kind of personal consequence.' },
     ],
-    context: {
-      eyebrow: 'Hearing date set',
-      title: 'A written fee before any work begins.',
-      body: 'After a short conversation you receive a client-care letter setting out the scope and the fee.',
-    },
     policeStation: { title: 'Held for drink driving or failure to provide — call before the interview.' },
     related: [
       'criminal-defence',
@@ -304,7 +285,7 @@ export const practiceAreas: PracticeArea[] = [
     definition:
       'Drug offences cover the possession, supply, production, and importation of controlled drugs. Simple possession is usually dealt with in the Magistrates’ Court. Supply, conspiracy, and importation are tried in the Crown Court.',
     situation:
-      'Astons Law Chambers serves as the entity acting as criminal defence support provided by Barrister Ghulam Humayun.',
+      'Astons Law Chambers serves as the entity acting as criminal defence support provided by Barrister Ghulam Humayun. Drug cases turn on what is in the disclosure schedules and what is missing from them. Early review sets the strategy.',
     actions: [
       'Possession allegations, including with intent to supply.',
       'Supply, conspiracy, and importation cases.',
@@ -332,11 +313,6 @@ export const practiceAreas: PracticeArea[] = [
       { q: 'Can the forensic evidence be challenged?', a: 'Often, yes. Purity, weight, and attribution to the defendant are all open to challenge. The route depends on the disclosure and what an independent expert says.' },
       { q: 'I’ve been told to expect a long sentence — is that right?', a: 'It is too early to know. Sentence depends on the role accepted, the weight, and personal mitigation.' },
     ],
-    context: {
-      eyebrow: 'Disclosure',
-      title: 'Drug cases turn on the disclosure.',
-      body: 'Drug cases turn on what is in the disclosure schedules and what is missing from them. Early review sets the strategy.',
-    },
     policeStation: { title: 'In custody for possession or supply — call before the interview begins.' },
     // Sibling rebalance 2026-05-21: driving-offences adjacency via drug-driving.
     related: ['criminal-defence', 'driving-offences', 'violent-crimes', 'possession-with-intent', 'drug-supply', 'county-lines'],
@@ -356,7 +332,7 @@ export const practiceAreas: PracticeArea[] = [
     definition:
       'An inquest is an inquiry in the Coroner’s Court into how someone died. It is not a trial and decides no one’s guilt. A family, or another interested person, can be represented at the pre-inquest review and at the inquest itself.',
     situation:
-      'Representation of families and interested persons in the Coroner’s Court — pre-inquest review hearings through to the substantive inquest.',
+      'Representation of families and interested persons in the Coroner’s Court — pre-inquest review hearings through to the substantive inquest. The pre-inquest review is where the questions the inquest will examine are decided.',
     actions: [
       'Pre-inquest review hearings and scope arguments.',
       'Examination of witnesses at the substantive inquest.',
@@ -381,14 +357,7 @@ export const practiceAreas: PracticeArea[] = [
     ],
     faqs: [
       { q: 'Can a family instruct directly?', a: 'Yes. Inquest instructions are accepted under the Direct Access scheme where suitable.' },
-      { q: 'What is a pre-inquest review?', a: 'It is the procedural hearing that fixes the scope, witnesses, and timetable for the substantive inquest. Position before the PIR matters.' },
-      { q: 'Is legal aid available for inquests?', a: 'In some cases, yes — typically through a solicitor with a legal aid contract. Astons Law Chambers can refer where this is the right route.' },
-    ],
-    context: {
-      eyebrow: 'Pre-inquest review',
-      title: 'Scope is set before the inquest.',
-      body: 'The pre-inquest review is where the questions the inquest will examine are decided.',
-    },
+      { q: 'What is a pre-inquest review?', a: 'It is the procedural hearing that fixes the scope, witnesses, and timetable for the substantive inquest. Position before the PIR matters.' },    ],
     related: ['criminal-defence', 'violent-crimes'],
   },
   {
@@ -402,11 +371,11 @@ export const practiceAreas: PracticeArea[] = [
     metaDescription:
       'Direct Access lawyers for fraud, money laundering and financial crime allegations, from interview under caution to the Crown Court.',
     kicker: 'Fraud',
-    cardSummary: 'Fraud, false representation, money laundering. Digital evidence. Crown Court.',
+    cardSummary: 'Fraud, false representation, money laundering. Digital evidence. Magistrates’ or Crown Court.',
     definition:
       "Fraud offences involve dishonesty and financial gain: fraud by false representation, fraud by abuse of position, money laundering, and conspiracy to defraud. Most are tried in the Crown Court. The prosecution's case is typically built from digital records and financial transactions.",
     situation:
-      'Fraud investigations are often long-running before any arrest or charge. By the time the defendant is interviewed, the prosecution may have months or years of financial records, device data, and communications. Early representation — at interview under caution, or before — determines the first account and how the case can be contested.',
+      'Fraud investigations are often long-running before any arrest or charge. By the time the defendant is interviewed, the prosecution may have months or years of financial records, device data, and communications. Early representation — at interview under caution, or before — determines the first account and how the case can be contested. The defence starts with what those records actually show.',
     actions: [
       'Interview under caution representation — fraud interviews are document-heavy and can be lengthy.',
       'Financial document and bank record analysis.',
@@ -453,11 +422,6 @@ export const practiceAreas: PracticeArea[] = [
         a: 'It covers dealing with money or property that is, or is suspected to be, the proceeds of crime. The prosecution usually has to prove you knew or suspected the source, and what counts as knowledge or suspicion is often the heart of the case.',
       },
     ],
-    context: {
-      eyebrow: 'Digital evidence',
-      title: 'Fraud cases are built on documents. Documents can be challenged.',
-      body: "Financial records, messages, and device data form the prosecution's case. The defence starts with what those records actually show.",
-    },
     policeStation: {
       title: 'Under caution for fraud — call before the interview. Fraud interviews are document-heavy.',
     },
@@ -469,66 +433,55 @@ export const practiceAreas: PracticeArea[] = [
     heroHeading: 'Sexual Offences Defence Lawyers',
     heroLocationPill: 'London and UK',
     heroLead:
-      'Confidential criminal defence for recent and historic sexual offence allegations, from pre-charge investigation and police interview to the Crown Court.',
+      'Astons Law Chambers can be instructed on a suitable private case from the first police contact, because sexual offence investigations can run for months before any charge.',
     metaTitle: 'Sexual Offences Defence Lawyers in London',
     metaDescription:
-      'Specialist criminal defence for historic and recent sexual offence allegations. Highly confidential pre-charge and Crown Court representation in London.',
+      'Recent or historic, a sexual offence allegation can be discussed with Astons Law Chambers on 07922 247 999 or at info@astonslaw.com.',
     kicker: 'Sexual Offences',
-    cardSummary: 'Sexual offence allegations. Pre-charge to Crown Court. Highly sensitive.',
+    cardSummary: 'Defence for recent and historic sexual offence allegations, pre-charge to trial.',
     definition:
-      'Sexual offences are among the most serious criminal allegations a person can face. They are tried in the Crown Court. The consequences of an allegation — on employment, relationships, and daily life — begin before any charge or conviction. An accused person has the right to representation at every stage.',
+      "Sexual offence allegations cover a wide range of charges under the Sexual Offences Act 2003 and earlier legislation. Indictable-only offences, such as rape, can only be tried in the Crown Court. Either-way offences, including sexual assault and indecent images offences, may be tried in the Magistrates' Court or the Crown Court.",
     situation:
-      'An allegation of a sexual offence has consequences immediately, before any charge or conviction. The investigation can take months or years, during which bail conditions may restrict daily life. Representation at interview under caution — and throughout the investigation — determines every decision that follows.',
-    actions: [
-      'Pre-charge representation — advice during the investigation before a decision to charge.',
-      'Police interview under caution — sexual offence interviews are conducted under specific procedures and can be extended.',
-      'Bail conditions: challenging conditions imposed during the investigation.',
-      'Digital evidence: devices and accounts are routinely examined in sexual offence investigations.',
-      'Complainant evidence: special measures, prior statements, and third-party disclosure.',
-      'Crown Court trial and, where relevant, Sexual Harm Prevention Order hearings.',
+      'An allegation can affect employment and family life long before any charging decision is made. Police investigations may run for months while devices are examined and witnesses are interviewed. Under the Sexual Offences (Amendment) Act 1992, a complainant has lifelong anonymity from the moment an allegation is made. An adult defendant has no automatic statutory anonymity once charged.',
+    detailSections: [
+      {
+        heading: 'Notification requirements',
+        paragraphs: [
+          'A conviction or caution for a listed sexual offence may trigger notification requirements under Part 2 of the Sexual Offences Act 2003.',
+        ],
+      },
+    ],
+    processHeading: 'How a sexual offence investigation proceeds',
+    processProse: [
+      'A suspect may be arrested or invited to attend a voluntary interview under caution. Police may impose pre-charge bail conditions or release a person under investigation while enquiries continue.',
+      'Where a case reaches trial, courts may allow a complainant to give evidence using special measures such as a screen or video link.',
     ],
     process: [
-      'A short call, in complete confidence, to understand the allegation, the stage of the investigation, and whether an interview has been requested.',
-      'A written client-care letter setting out scope and fee.',
-      "Review of the prosecution's case — the digital evidence, the complainant's account, and any third-party material.",
-      'Representation at every stage: police interview, bail hearings, and Crown Court through to verdict.',
+      'Arrest or voluntary interview under caution',
+      'Pre-charge bail or release under investigation',
+      'Special measures for the complainant at trial',
     ],
-    processHeading: 'How a sexual offence case proceeds',
-    processProse: [
-      'An allegation has consequences straight away, before any charge. Investigations are carried out by specialist officers and can last months, with bail conditions restricting daily life while they continue. What is said at the interview under caution shapes everything that follows.',
-      'These cases are tried in the Crown Court. The complainant has lifelong anonymity and usually gives evidence from behind a screen or by video link, and there are strict limits on how they can be questioned. A defendant has no automatic anonymity and may be named once charged.',
-    ],
-    actionsHeading: 'How the defence is built',
+    actionsHeading: 'How the defence is prepared',
     actionsProse: [
-      'Consent is most often the central issue: whether the prosecution can prove the complainant did not consent and that the defendant did not reasonably believe they did. The account each side gives, and the digital record around it, are examined closely.',
-      'Messages, social media, and other digital evidence frequently matter as much as oral testimony. Where a complainant’s previous behaviour is relevant, the court’s permission is needed before it can be raised, and that is a careful, separate application.',
+      'Preparation starts with the police interview under caution, where disclosure is reviewed and advice is given on how to respond to questions. Where bail conditions are disproportionate, representations may be made to vary them.',
+      "If the investigation continues, the defence examines digital records and third-party material alongside the complainant's account. Where consent is in issue, the prosecution would have to prove that the complainant did not consent and that the defendant did not reasonably believe they consented.",
+    ],
+    actions: [
+      'Disclosure review and advice before interview',
+      'Representations on bail conditions',
+      'Review of digital and third-party material',
     ],
     faqs: [
       {
-        q: 'I have been arrested but not charged — what happens now?',
-        a: 'The investigation can take many months, and bail conditions may restrict where you go and who you contact while it continues. You can be represented throughout, not only once charged, and acting early protects your account.',
-      },
-      {
-        q: 'Can the investigation be kept confidential?',
-        a: 'The first call is in complete confidence. A person under investigation is not usually named publicly, though that can change once a charge is brought. What can be kept private at each stage is explained on the call.',
+        q: 'Is a voluntary police interview less serious than an arrest?',
+        a: 'No. A voluntary interview is conducted under caution, and anything said may be used as evidence in the same way as in an interview after arrest.',
       },
       {
         q: 'What is a Sexual Harm Prevention Order?',
-        a: 'It is a court order that can be imposed after conviction and may restrict things such as internet use, travel, or contact with named people. Its terms can be argued, and how it would apply is addressed as part of the case.',
-      },
-      {
-        q: 'Is legal aid available for sexual offences?',
-        a: 'Astons Law Chambers is not a legal aid contract holder. Where legal aid applies, it is arranged through a partner solicitor firm at no cost to you.',
+        a: 'It is a court order that may be imposed on conviction for a listed offence where the court is satisfied it is necessary to protect the public from sexual harm. It can restrict internet use or contact with specified people. Its terms can be contested, and any restrictions must be proportionate.',
       },
     ],
-    context: {
-      eyebrow: 'Allegation',
-      title: 'The consequences start before any conviction.',
-      body: 'Employment, relationships, and bail conditions are all affected before the case reaches a court. Representation from the earliest stage keeps the options open and the process properly managed.',
-    },
-    policeStation: {
-      title: 'Under caution for a sexual offence — call before the interview. These interviews are long and consequential.',
-    },
+    showInstructBlock: true,
     related: ['criminal-defence', 'youth-crimes'],
   },
 ]

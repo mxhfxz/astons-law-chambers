@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import fs from 'fs'
 import path from 'path'
 import { practiceAreas } from '@/lib/practice-areas'
-import { subPracticeAreas } from '@/lib/sub-practice-areas'
+import { subPracticeAreas, grandchildPracticeAreas } from '@/lib/sub-practice-areas'
 import { guides } from '@/lib/guides'
 import { insights } from '@/lib/insights'
 import { updates } from '@/lib/updates'
@@ -65,6 +65,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly',
     priority: 0.7,
   }))
+  const grandchildEntries: MetadataRoute.Sitemap = grandchildPracticeAreas.map((a) => ({
+    url: `${BASE}/practice-areas/${a.parentSlug}/${a.parentSubSlug}/${a.slug}`,
+    lastModified: subAreaModified,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }))
   // Guide article pages render from content/sections/guide-*.html.
   const guideEntries: MetadataRoute.Sitemap = guides.map((g) => ({
     url: `${BASE}/guides/${g.slug}`,
@@ -94,5 +100,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }))
-  return [...staticEntries, ...areaEntries, ...subAreaEntries, ...guideEntries, ...insightEntries, ...updateEntries]
+  return [...staticEntries, ...areaEntries, ...subAreaEntries, ...grandchildEntries, ...guideEntries, ...insightEntries, ...updateEntries]
 }
