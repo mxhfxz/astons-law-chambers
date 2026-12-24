@@ -1,0 +1,108 @@
+{
+  "path": "/insights/no-comment-police-interview",
+  "canonical": "https://astonslaw.com/insights/no-comment-police-interview",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "Article",
+    "WebPage"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "What \"no comment\" means in a police interview",
+        "description": "What \"no comment\" actually means in a police interview, when silence is the right strategy and when it works against you, and the third option of a prepared statement.",
+        "datePublished": "2026-06-26",
+        "dateModified": "2026-06-26",
+        "inLanguage": "en-GB",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://astonslaw.com/insights/no-comment-police-interview"
+        },
+        "author": {
+          "@id": "https://astonslaw.com/#principal"
+        },
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ]
+  ]
+}

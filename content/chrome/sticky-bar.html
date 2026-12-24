@@ -1,20 +1,41 @@
   <div id="stickyBar" role="group" aria-label="Contact Astons Law Chambers">
-    <!-- Red police pill — shown when #policeBanner is off-screen (unlock 2026-12-15).
-         Lucide #i-phone + label. Classes: btn btn-sm btn-emergency contact-bubble sticky-police-pill. -->
+    <!-- Mobile <768: full-bleed three-option bar (Call Now, Book, WhatsApp), restored
+         from the version before 2026-11-29 (Mahfuz, 2026-12-24). Replaces the red police pill. -->
     <a
-      id="policeStickyPill"
       href="tel:+447922247999"
-      aria-label="24/7 Police Station Representation"
+      aria-label="Call Astons Law Chambers on 07922 247 999"
       data-track="call_click"
-      data-track-location="police_sticky_pill"
-      class="btn btn-sm btn-emergency contact-bubble sticky-police-pill md:hidden"
-      hidden
+      data-track-location="sticky_bar"
+      class="sticky-bar-call"
     >
       <svg class="w-[18px] h-[18px] shrink-0" aria-hidden="true"><use href="#i-phone"/></svg>
-      <span>24/7 Police Station Representation</span>
+      <span class="sticky-bar-call-text">Call Now</span>
     </a>
-    <!-- WhatsApp FAB — icon only, btn-secondary + white contact-bubble (unlock 2026-12-15). -->
     <a
+      href="https://cal.com/astonslaw/callback?overlayCalendar=true"
+      aria-label="Book a consultation with Astons Law Chambers"
+      data-track="book_click"
+      data-track-location="sticky_bar"
+      data-cal-link="astonslaw/callback"
+      data-cal-namespace="callback"
+      data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
+      class="sticky-bar-book"
+    >
+      <svg class="w-[18px] h-[18px]" aria-hidden="true"><use href="#i-calendar-plus"/></svg>
+      <span class="sr-only">Book a consultation</span>
+    </a>
+    <a
+      href="https://wa.me/447922247999?text=Please%20enter%20your%20name%2C%20and%20a%20brief%20explanation%20of%20your%20situation"
+      aria-label="Message Astons Law Chambers on WhatsApp"
+      data-track="whatsapp_click"
+      data-track-location="sticky_bar"
+      class="sticky-bar-wa"
+    >
+      <svg class="w-[18px] h-[18px]" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      <span class="sr-only">WhatsApp</span>
+    </a>
+    <!-- Desktop >=768: WhatsApp FAB only. -->
+        <a
       href="https://wa.me/447922247999?text=Please%20enter%20your%20name%2C%20and%20a%20brief%20explanation%20of%20your%20situation"
       aria-label="Message Astons Law Chambers on WhatsApp"
       data-track="whatsapp_click"

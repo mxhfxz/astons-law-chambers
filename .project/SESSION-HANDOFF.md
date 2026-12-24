@@ -1,3 +1,5 @@
+> **Newest work (2026-12-24):** homepage rebuild, local and uncommitted. UX research is done and the page reordered. Next task is making it more visual and less text-heavy. Start at [homepage-rebuild-2026-12-24/NEXT-CHAT.md](homepage-rebuild-2026-12-24/NEXT-CHAT.md).
+
 # Session Handoff — 2026-12-08 evening (EH hero fixed; CRO pause)
 
 ## Read first — CURRENT STATE

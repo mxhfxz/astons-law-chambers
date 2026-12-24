@@ -1,0 +1,173 @@
+{
+  "path": "/insights/instructing-a-barrister-directly-for-crown-court-trial",
+  "canonical": "https://astonslaw.com/insights/instructing-a-barrister-directly-for-crown-court-trial",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "Article",
+    "WebPage",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Instructing a barrister directly for Crown Court trial",
+        "description": "Crown Court trial advocacy is usually briefed through a solicitor. Under Direct Access, you can instruct a barrister directly, including Ghulam Humayun at Astons Law Chambers, on a suitable private case.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "inLanguage": "en-GB",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://astonslaw.com/insights/instructing-a-barrister-directly-for-crown-court-trial"
+        },
+        "author": {
+          "@id": "https://astonslaw.com/#principal"
+        },
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I instruct a Crown Court barrister without a solicitor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, where the barrister is authorised for Public Access (Direct Access) and the case is suitable. The barrister can advise, draft, and appear at trial. Formal litigation steps still need a litigation extension, a solicitor, or the client acting as a litigant in person."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Direct Access cover the whole Crown Court trial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Direct Access covers the work the barrister agrees in the client-care letter — often advice, conferences, and advocacy at trial. It does not automatically include every filing or case-administration task unless litigation authorisation is also held and the case is suitable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Astons Law Chambers get legal aid for a Crown Court trial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Legal aid for criminal cases is arranged through a solicitor firm that holds a Legal Aid Agency contract. Astons Law Chambers does not hold that contract. Where legal aid applies, the practice refers to a partner solicitor firm."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://astonslaw.com/insights"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Instructing a barrister directly for Crown Court trial",
+            "item": "https://astonslaw.com/insights/instructing-a-barrister-directly-for-crown-court-trial"
+          }
+        ]
+      }
+    ]
+  ]
+}

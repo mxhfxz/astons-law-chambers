@@ -1,4 +1,6 @@
 import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
+import { SiteFinalContact } from '@/components/sections/SiteFinalContact'
+import { splitFinalStrip } from '@/lib/final-strip'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
 
 const CHARM_MARKER = '<!-- data-bind="charm-bar" -->'
@@ -8,6 +10,21 @@ function stripHeroUrgencyBanner(html: string): string {
   return html.replace(
     /<a\b[^>]*\bhero-urgency-banner\b[^>]*>[\s\S]*?<\/a>/gi,
     '',
+  )
+}
+
+/** Static HTML with each dark FinalStrip swapped for SiteFinalContact (phase 3, 2026-12-24). */
+export function HtmlWithFinal({ html }: { html: string }) {
+  return (
+    <>
+      {splitFinalStrip(html).map((seg, i) =>
+        seg.kind === 'final' ? (
+          <SiteFinalContact key={i} trackLocation={seg.trackLocation} />
+        ) : (
+          <div key={i} dangerouslySetInnerHTML={{ __html: seg.html }} />
+        ),
+      )}
+    </>
   )
 }
 
@@ -25,7 +42,7 @@ export function WithCharmBar({
   const cleaned = stripHeroUrgencyBanner(html)
   const idx = cleaned.indexOf(CHARM_MARKER)
   if (idx === -1) {
-    return <div dangerouslySetInnerHTML={{ __html: cleaned }} />
+    return <HtmlWithFinal html={cleaned} />
   }
 
   const before = cleaned.slice(0, idx)
@@ -41,9 +58,7 @@ export function WithCharmBar({
           dangerouslySetInnerHTML={{ __html: before }}
         />
       </LeadHeroCharmStack>
-      {after.trim() ? (
-        <div dangerouslySetInnerHTML={{ __html: after }} />
-      ) : null}
+      {after.trim() ? <HtmlWithFinal html={after} /> : null}
     </>
   )
 }

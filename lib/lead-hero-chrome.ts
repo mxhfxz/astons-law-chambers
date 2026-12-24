@@ -1,6 +1,7 @@
 import { contact } from '@/lib/contact'
 import { heroMedia } from '@/lib/hero-media'
 import { homeHero } from '@/lib/home-hero'
+import { leadHeroActionsHtml, leadHeroPhotoHtml } from '@/lib/lead-hero-actions'
 
 const CAL_CONFIG = '{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
 
@@ -72,25 +73,19 @@ function normalizeTrackLocation(block: string): string {
   return loc
 }
 
-function bookingLabelFromBlock(block: string): string {
-  const m = block.match(
-    /class="[^"]*hero-cta-book[^"]*"[^>]*>[\s\S]*?<span class="hero-cta__label">([^<]+)<\/span>/,
-  ) ?? block.match(/class="[^"]*hero-cta-book[^"]*"[^>]*>\s*([^<]+)/)
-  return m?.[1]?.trim() || homeHero.bookingLabel
-}
-
-/** Align static section heroes with HomeHero (media + CTA stack). */
+/** Align static section heroes with the homepage hero (sitewide phase 2, 2026-12-24):
+ *  Thames photo in place of the Old Bailey panel; Call + email square + BSB line in place of the old CTA stack. */
 export function patchLeadHeroHtml(html: string): string {
   if (!html.includes('hero--lead')) return html
 
-  html = html.replace(
-    /<div class="hero__panel hero__panel--media"[^>]*>[\s\S]*?<\/div>/g,
-    heroMediaPanelHtml(),
+  // Old Bailey media panel → homepage Thames photo (Mahfuz, 2026-12-24)
+  html = html.replace(/<div class="hero__panel hero__panel--media"[^>]*>[\s\S]*?<\/div>/g, () =>
+    leadHeroPhotoHtml(),
   )
 
   html = html.replace(
     /<div class="mt-8 btn-row hero-cta-stack">[\s\S]*?<\/div>/g,
-    (block) => leadHeroCtaStackHtml(normalizeTrackLocation(block), bookingLabelFromBlock(block)),
+    (block) => leadHeroActionsHtml(normalizeTrackLocation(block)),
   )
 
   html = html.replace(

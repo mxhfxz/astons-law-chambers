@@ -1,0 +1,191 @@
+{
+  "path": "/practice-areas/drug-offences/county-lines",
+  "canonical": "https://astonslaw.com/practice-areas/drug-offences/county-lines",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "Service",
+    "Audience"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the modern slavery defence for county lines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is a defence for people who committed an offence because they were forced to through exploitation or trafficking. If it is established, it can prevent a conviction altogether. Whether it applies depends on the individual’s circumstances."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know if the exploitation defence applies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on how the person came to be involved: whether they were coerced, threatened, or controlled, and how old they are, since the protection is stronger for under-18s. A formal assessment can help establish it, and that process can be started early."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is cuckooing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is where a gang takes over the home of a vulnerable person and uses it as a base for dealing. Recognising that someone was a victim of cuckooing, rather than a willing participant, can change the whole direction of their case."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My child has been arrested — what should I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Call as early as possible, and raise any sign that they were pressured or exploited before the interview takes place. Children drawn into county lines are often victims first, and that has to be identified from the outset. A parent or guardian can be present."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Defence work",
+            "item": "https://astonslaw.com/practice-areas"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Drug Offences",
+            "item": "https://astonslaw.com/practice-areas/drug-offences"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "County Lines Defence",
+            "item": "https://astonslaw.com/practice-areas/drug-offences/county-lines"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://astonslaw.com/practice-areas/drug-offences/county-lines#service",
+        "name": "County Lines Defence",
+        "description": "County lines supply network. Exploitation and modern slavery defence. Crown Court.",
+        "serviceType": "Criminal defence barrister for county lines charges, London",
+        "provider": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "areaServed": [
+          "London",
+          "England",
+          "Wales"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Defendants in criminal proceedings, England and Wales"
+        }
+      }
+    ]
+  ]
+}

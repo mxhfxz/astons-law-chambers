@@ -1,0 +1,191 @@
+{
+  "path": "/practice-areas/drug-offences/drug-supply",
+  "canonical": "https://astonslaw.com/practice-areas/drug-offences/drug-supply",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "Service",
+    "Audience"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does role affect the sentence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Heavily. Sentencing for supply is built around the part you played — from leading an operation down to acting as a runner under direction. Establishing the right role, rather than accepting the prosecution’s, is often the most valuable part of the defence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I was just delivering — will that help?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It can. Acting as a courier under direction is treated very differently from organising the supply. The prosecution’s characterisation of your role is not the final word, and it can be contested with the evidence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I be convicted on text messages alone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Potentially. Messages offering or arranging drugs, linked to a phone said to be yours, can support a conviction even without drugs being found on you. That makes attribution — proving the phone was actually yours — a key area of challenge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is legal aid available for a supply case?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Astons Law Chambers is not a legal aid contract holder. Where legal aid applies, it is arranged through a partner solicitor firm at no cost to you."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Defence work",
+            "item": "https://astonslaw.com/practice-areas"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Drug Offences",
+            "item": "https://astonslaw.com/practice-areas/drug-offences"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Drug Supply & Dealing Defence",
+            "item": "https://astonslaw.com/practice-areas/drug-offences/drug-supply"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://astonslaw.com/practice-areas/drug-offences/drug-supply#service",
+        "name": "Drug Supply & Dealing Defence",
+        "description": "Drug supply and dealing. Role in the supply chain determines the sentence.",
+        "serviceType": "Criminal defence barrister for drug supply charges, London",
+        "provider": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "areaServed": [
+          "London",
+          "England",
+          "Wales"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Defendants in criminal proceedings, England and Wales"
+        }
+      }
+    ]
+  ]
+}

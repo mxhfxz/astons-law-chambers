@@ -40,7 +40,6 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
       isPreviewCompact={false}
       basePath="/updates"
       authorIsOrganization
-      heroBgImage="/images/hero-update-courtroom.png"
       schemaOpts={{ articleId: true, image: '/images/hero-update-courtroom.png' }}
       accurateTo="December 2026"
     />

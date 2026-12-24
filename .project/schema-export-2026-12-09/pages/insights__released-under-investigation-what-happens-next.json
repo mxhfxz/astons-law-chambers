@@ -1,0 +1,155 @@
+{
+  "path": "/insights/released-under-investigation-what-happens-next",
+  "canonical": "https://astonslaw.com/insights/released-under-investigation-what-happens-next",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "Article",
+    "WebPage",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Released Under Investigation: What Happens Next?",
+        "description": "Released under investigation and unsure what it means? A clear guide to RUI in UK law: how long it lasts, what the police are doing, what you should do, and when you can be re-arrested.",
+        "datePublished": "2026-07-16",
+        "dateModified": "2026-07-16",
+        "inLanguage": "en-GB",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://astonslaw.com/insights/released-under-investigation-what-happens-next"
+        },
+        "author": {
+          "@id": "https://astonslaw.com/#principal"
+        },
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does \"released under investigation\" mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It means the police suspect an offence may have been committed but do not yet have enough evidence to ask the Crown Prosecution Service for a charging decision. You are neither charged nor cleared, and the investigation stays open."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long can released under investigation last?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no statutory time limit, unlike pre-charge bail. An investigation can run for many months, and in complex cases more than a year, particularly where seized digital devices need forensic examination."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the police re-arrest you while you are under investigation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can be re-arrested if compelling new evidence emerges, if you are suspected of committing a further offence, or if you are believed to be interfering with the investigation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a period of released under investigation end?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With no further action, an out-of-court disposal such as a caution, a re-arrest, or a charge, usually delivered by post as a postal requisition telling you when to attend court. You are normally notified of the decision in writing."
+            }
+          }
+        ]
+      }
+    ]
+  ]
+}

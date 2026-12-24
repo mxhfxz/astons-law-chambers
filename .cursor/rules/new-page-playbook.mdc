@@ -1,0 +1,12 @@
+---
+description: Always follow .project/NEW-PAGE-PLAYBOOK.md when researching, drafting, or building any new or rewritten page, and run its adversarial audit checklist before replying.
+alwaysApply: true
+---
+
+# New page playbook — always apply
+
+Whenever you research, draft, rewrite, or build any page on this site:
+
+1. Read and follow `.project/NEW-PAGE-PLAYBOOK.md` (which links all writing, hero, slug, SERP, schema, research-currency, and UI rules in one place).
+2. Use `.project/PAGE-EXPANSION-ROADMAP.md` for page hierarchy and police-station priority order.
+3. Run the **Mandatory adversarial audit checklist** in `.project/NEW-PAGE-PLAYBOOK.md` before presenting work to the user. Actively look for flaws in your own output — do not tick items from memory or rubber-stamp your own decisions.

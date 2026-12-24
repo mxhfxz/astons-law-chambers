@@ -150,14 +150,21 @@ function subPageCardHtml(a: SubPracticeArea): string {
  *  on childless pages and on the sub-pages themselves. */
 function subPageGridHtml(parentSlug: string): string {
   const subs = subPracticeAreas.filter((s) => s.parentSlug === parentSlug)
-  if (subs.length === 0) return ''
+  // Offences covered without a page yet: plain 6px tags in a soft panel under the grid
+  // (Mahfuz, 2026-12-24). No heading, so no new copy beyond the approved names.
+  const also = practiceAreas.find((a) => a.slug === parentSlug)?.alsoCovered ?? []
+  if (subs.length === 0 && also.length === 0) return ''
   const cards = subs.map(subPageCardHtml).join('')
+  const alsoHtml = also.length
+    ? `
+          <ul class="pa-also">${also.map((name) => `<li>${name}</li>`).join('')}</ul>`
+    : ''
   // Sub-offence cards now use the grey bordered card style (matching the aside
   // Related/Guides cards, user 2026-06-16), so the grid is separated cards, not
   // a gapless divider grid.
   return `<section>
           <h2 class="text-3xl md:text-4xl font-semibold tracking-tight2">Offences we defend in this area</h2>
-          <ul class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6">${cards}</ul>
+          ${cards ? `<ul class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6">${cards}</ul>` : ''}${alsoHtml}
         </section>`
 }
 

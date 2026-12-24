@@ -2,6 +2,11 @@
 
 Canonical light surface card. Reused everywhere a grey panel is needed.
 
+**Skin since 2026-12-24 (sitewide phase 1, homepage direction):** the same class string renders as a
+soft panel: `--color-surface-panel` (navy 4%), `--radius-panel` 12px, border transparent; `asLink`
+hover = `--color-surface-panel-hover` (7%). Titles are `h3` → IBM Plex Sans 600 (h3–h6 no longer
+Fraunces). Rules: end of `app/preview-styles.css`. Class strings unchanged.
+
 ```
 class Card {
     // CANONICAL — copy this string; do not invent a parallel card

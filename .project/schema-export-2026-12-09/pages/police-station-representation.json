@@ -1,0 +1,164 @@
+{
+  "path": "/police-station-representation",
+  "canonical": "https://astonslaw.com/police-station-representation",
+  "httpStatus": 200,
+  "scriptCount": 3,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://astonslaw.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Police station representation",
+          "item": "https://astonslaw.com/police-station-representation"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://astonslaw.com/police-station-representation#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How quickly can someone attend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Attendance is arranged from the same call. Travel time to the station depends on its location, but the request to delay interview is made immediately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the suspect entitled to a lawyer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Anyone held at a police station is entitled to free legal advice and to have a representative present at interview. They do not have to accept the duty solicitor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does private representation cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A single written fee is set out in a client-care letter before any attendance. Indicative ranges are on the Fees page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is legal aid available at the police station?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — and it is free at the police station, regardless of income. Private instruction is the choice clients make when they want a specific representative rather than the duty solicitor. See how legal aid works at Astons Law Chambers for the wider case."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the same barrister carry the case after the police station?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, where the case suits a single counsel. Astons Law Chambers is authorised to conduct litigation, so the practice can run the file end-to-end without a separate solicitor."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+---
+alwaysApply: true
+---
+# Direct workflow — no middleman friction, no false alarms
+
+**Set 2026-12-18. Non-negotiable.**
+
+1. **User instruction = approved.** When the user tells you to ship, publish, or change something, it is already approved (including by Ghulam). Never ask whether Ghulam needs to sign off or treat the user like a middleman. Just execute.
+2. **Don't alarm over intentionally held work.** Untracked local folders (`.project/`, `canvases/`, `.cursor/mcp.json`, in-progress page restructures) are held on purpose. Do not list them as urgent issues or emergencies.
+3. **Plain English.** When asked what needs looking at, give the actual facts concisely — no filler, no lecturing, no repeating things the user already knows.

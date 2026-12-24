@@ -1,0 +1,194 @@
+{
+  "path": "/practice-areas/violent-crimes",
+  "canonical": "https://astonslaw.com/practice-areas/violent-crimes",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "Service",
+    "Audience"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "I have been arrested but not charged — should I call now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The strongest moment to act is before charge. Decisions taken at the police station shape the rest of the case."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I get bail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bail turns on the allegation, prior history, and the conditions that can realistically be offered."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "The complainant is a family member — does that change things?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Domestic-related allegations attract specific procedures around protective measures, disclosure, and witness handling. These are addressed at the first conference."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I go to prison?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Assault sentencing follows the Sentencing Council guideline for the specific charge. The guideline works on two factors: the harm caused to the victim (level of injury, whether the attack was sustained or repeated, whether the victim was particularly vulnerable) and the culpability (whether a weapon was used, whether the attack was targeted, whether the defendant played a leading role in a group). The combination produces a starting point. Previous convictions, plea timing, and personal mitigation move the sentence within the range. Whether the court crosses the custody threshold — and whether any custodial sentence is suspended — turns on the totality of those factors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I was acting in self-defence — does that matter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Self-defence is a complete defence to most assault charges in England and Wales. It applies where the force used was honestly believed to be necessary and was reasonable in the circumstances as the person believed them to be. The law gives some latitude for the pressure of the moment — the person isn’t expected to have got the level of force exactly right. Whether self-defence runs in a given case turns on the evidence, witness accounts, forensic findings, and the defendant’s own account."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Defence work",
+            "item": "https://astonslaw.com/practice-areas"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Violent Crimes",
+            "item": "https://astonslaw.com/practice-areas/violent-crimes"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://astonslaw.com/practice-areas/violent-crimes#service",
+        "name": "Violent Crimes",
+        "description": "Assault, ABH, GBH, affray, robbery. Police station through trial.",
+        "serviceType": "Criminal defence barrister for violent crime allegations, London",
+        "provider": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "areaServed": [
+          "London",
+          "England",
+          "Wales"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Defendants in criminal proceedings, England and Wales"
+        }
+      }
+    ]
+  ]
+}

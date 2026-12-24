@@ -1,0 +1,191 @@
+{
+  "path": "/practice-areas/driving-offences/totting-up",
+  "canonical": "https://astonslaw.com/practice-areas/driving-offences/totting-up",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "Service",
+    "Audience"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will I automatically get a ban for speeding?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Many first or lower-end cases are dealt with by fixed penalty or a speed awareness course. At court, the guideline uses speed bands: lower excess often means 3 points; higher excess can mean more points or a short discretionary ban. A longer ban can follow if the speed is treated as grossly excessive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a totting-up ban?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When 12 or more penalty points are to be taken into account for offences within three years, the court must disqualify for at least six months unless it finds exceptional hardship. One earlier qualifying ban in that window can raise the minimum to one year; two or more can raise it to two years."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as exceptional hardship?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Almost every ban causes hardship. Losing your own job is not enough on its own. The court wants sworn evidence of exceptional consequences — often for people who depend on you — and whether other transport can avoid the harm. See Exceptional Hardship & Special Reasons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I passed my test less than two years ago — do the same rules apply?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. If you reach 6 or more points for offences in the two-year probationary period, the licence is revoked by the Secretary of State. That is not a totting-up hearing, and exceptional hardship does not stop the revocation. A provisional licence and a fresh theory and practical test are required to drive again."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Defence work",
+            "item": "https://astonslaw.com/practice-areas"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Driving Offences",
+            "item": "https://astonslaw.com/practice-areas/driving-offences"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Speeding & Totting-Up Bans",
+            "item": "https://astonslaw.com/practice-areas/driving-offences/totting-up"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://astonslaw.com/practice-areas/driving-offences/totting-up#service",
+        "name": "Speeding & Totting-Up Bans",
+        "description": "Speeding points or a totting-up ban. Exceptional hardship. New-driver revocation.",
+        "serviceType": "Criminal defence for speeding and totting-up bans",
+        "provider": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "areaServed": [
+          "London",
+          "England",
+          "Wales"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Defendants in criminal proceedings, England and Wales"
+        }
+      }
+    ]
+  ]
+}

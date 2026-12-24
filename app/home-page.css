@@ -1,0 +1,223 @@
+/* Rebuilt homepage (2026-12-24). Loaded by app/page.tsx only; every class is .hp-*.
+   On desktop each section takes the shape of its content; only steps and call-back split heading and content. One colour band, no cards. */
+.hp {
+  --rule: color-mix(in srgb, var(--color-navy-950) 14%, transparent);
+  color: var(--color-navy-800);
+  line-height: 1.6;
+}
+.hp-wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 1.5rem; }
+.hp p { margin: 0; }
+.hp-h1, .hp-h2 { margin: 0; font-family: var(--font-heading); font-weight: 500; color: var(--color-navy-950); }
+/* Option B (Mahfuz, 2026-12-24): Fraunces 500 for headings only; everything else IBM Plex Sans */
+.hp-h3, .hp-form__heading { margin: 0; font-family: var(--font-sans); font-weight: 600; color: var(--color-navy-950); }
+.hp-h2 { font-size: 1.875rem; letter-spacing: -0.02em; }
+.hp .hp-h2 { line-height: 1.05 !important; }
+.hp-h3 { font-size: 1.125rem; line-height: 1.35; }
+.hp-lead { font-size: 1.1875rem; color: var(--color-navy-950); }
+.hp-link { color: var(--color-navy-950); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.hp-link:hover { text-decoration-thickness: 2px; }
+.hp-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+.hp-stack { display: grid; gap: 1rem; align-content: start; justify-items: start; }
+.hp :is(a, button):focus-visible { outline: 3px solid var(--color-navy-950); outline-offset: 3px; }
+
+.hp-section { position: relative; padding-block: 3.5rem; }
+.hp-split, .hp-wide { display: grid; gap: 1.5rem; }
+.hp-headline { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }
+
+/* Hero: Thames in daylight on the white page (Old Bailey removed 2026-12-24) */
+.hp-hero { position: relative; overflow: hidden; background: var(--color-white); }
+.hp-hero__inner { position: relative; padding-block: 2.75rem 0; text-align: center; }
+.hp-h1 { display: flex; flex-direction: column; font-size: 2.25rem; letter-spacing: -0.02em; }
+.hp .hp-h1 { line-height: 1.15 !important; }
+.hp-h1 span { order: -1; margin-bottom: 0.75rem; font: 600 1rem/1.4 var(--font-sans); letter-spacing: 0; }
+.hp-hero__lead { margin-top: 1rem !important; font-size: 1.125rem; color: var(--color-navy-950); }
+.hp-hero__call { display: flex; width: 100%; margin-top: 1.5rem; font-size: 1.125rem; }
+.btn.hp-hero__email { display: none; }
+.hp-hero__other { margin-top: 1rem !important; color: var(--color-navy-950); }
+.hp-hero__other span { display: block; }
+.hp-hero__trust { display: grid; justify-items: center; gap: 0.125rem; margin: 1rem 0 0; padding: 0; list-style: none; font-size: clamp(0.9375rem, 4.1vw, 1.0625rem); font-weight: 600; line-height: 1.4; color: var(--color-navy-950); }
+.hp-hero__trust a { display: inline-flex; align-items: center; gap: 0.5rem; padding-block: 0.25rem; }
+.hp-hero__trust svg { flex: none; width: 1.25rem; height: 1.25rem; }
+.hp-hero__trust a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.hp-hero__other a { display: inline-block; padding-block: 0.25rem; }
+.hp-hero__court { position: relative; }
+.hp-hero__court img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+
+/* Who we are */
+.hp-statement { font: 500 1.5rem/1.4 var(--font-sans); letter-spacing: -0.01em; color: var(--color-navy-950); }
+
+/* Reviews: a row that moves along by one; the visitor can also swipe it */
+.hp-reviews { position: relative; width: 100%; min-width: 0; }
+.hp-reviews__row { position: relative; display: flex; column-gap: 1.5rem; margin: 0; padding: 0 0 0.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
+.hp-reviews__row::-webkit-scrollbar { display: none; }
+.hp-reviews__row:focus-visible { outline: 3px solid var(--color-navy-950); outline-offset: 3px; }
+.hp-reviews__row li { flex: 0 0 88%; scroll-snap-align: start; }
+.hp-reviews__row li:only-child { flex-basis: 100%; }
+.hp-reviews :is(figure, blockquote) { margin: 0; }
+.hp-reviews blockquote { font-size: 1.1875rem; color: var(--color-navy-950); }
+.hp-reviews figcaption { margin-top: 0.375rem; }
+.hp-reviews__foot { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-top: 0.75rem; }
+.hp-reviews__toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--color-navy-950); cursor: pointer; }
+.hp-reviews__toggle svg { width: 1rem; height: 1rem; }
+
+/* Visual pass, option B (2026-12-24): no rules anywhere. Grouping by soft tinted panels (12px), pill tags, and space. */
+.hp-icon { flex: none; width: 1.125rem; height: 1.125rem; }
+.hp { --ink: var(--color-navy-950); --tint: color-mix(in srgb, var(--color-navy-950) 7%, var(--color-white)); --panel: color-mix(in srgb, var(--color-navy-950) 4%, var(--color-white)); --radius: 12px; }
+
+/* Reviews: the words lead, set in the heading face; a short ink rule above each */
+.hp-review { display: grid; grid-template-rows: 1fr auto; gap: 1.25rem; height: 100%; padding: 1.5rem; border-radius: var(--radius); background: var(--panel); }
+.hp-reviews blockquote { font: 400 1.1875rem/1.5 var(--font-sans); }
+.hp-reviews figcaption { display: flex; align-items: center; gap: 0.5rem; margin-top: 0; font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
+.hp-review__mark svg { display: block; width: 1rem; height: 1rem; }
+.hp-reviews__row li { display: flex; }
+.hp-reviews__row li > .hp-review { flex: 1; }
+
+/* Offences: an index. Each group under an ink rule; charges as tinted tags, filled on hover */
+/* One gap for the six panels and the link row under them (Mahfuz, 2026-12-24) */
+.hp-wide { --tiles-gap: 0.75rem; --wide-gap: 1.5rem; }
+.hp-tiles { display: grid; gap: var(--tiles-gap); }
+.hp-tile { display: grid; gap: 1rem; align-content: start; padding: 1.5rem; border-radius: var(--radius); background: var(--panel); }
+.hp-tile__title { font-size: 1.125rem; }
+.hp-tile__title a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink); }
+.hp-tile__title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.hp-tile__title .hp-icon { width: 1rem; height: 1rem; transition: transform 0.2s ease; }
+.hp-tile__title a:hover .hp-icon { transform: translateX(3px); }
+.hp-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.hp-chips a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.375rem 1rem; border-radius: 6px; /* rounded rectangle, nested inside the 12px panel (Mahfuz, 2026-12-24) */ background: var(--color-white); color: var(--ink); font-size: 0.9375rem; font-weight: 500; line-height: 1.3; transition: background-color 0.15s ease, color 0.15s ease; }
+.hp-chips a:hover { background: var(--ink); color: var(--color-white); }
+.hp-chips a:active { transform: translateY(1px); }
+.hp-more { display: grid; gap: var(--tiles-gap); margin: calc(var(--tiles-gap) - var(--wide-gap)) 0 0; padding: 0; list-style: none; }
+.hp-more a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding-inline: 1.25rem; border-radius: var(--radius); background: var(--panel); transition: background-color 0.15s ease; font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
+.hp-more a:hover { background: var(--tint); }
+.hp-more a .hp-icon { transition: transform 0.2s ease; }
+.hp-more a:hover .hp-icon { transform: translateX(3px); }
+
+/* Who we are: the statement beside a detail of the same photo */
+.hp-about { display: grid; gap: 1.75rem; }
+/* Separators above and below the about block (Mahfuz, 2026-12-24) */
+.hp-about::before, .hp-about::after { content: ''; position: absolute; inset-inline: 1.5rem; border-top: 1px solid var(--color-grey-300); }
+.hp-about::before { top: 0; }
+.hp-about::after { bottom: 0; }
+.hp-about + .hp-banner { margin-top: 3.5rem; }
+/* Separator between How instruction works and Speak to someone today (Mahfuz, 2026-12-24) */
+.hp-how + .hp-final::before { content: ''; position: absolute; top: 0; inset-inline: 1.5rem; border-top: 1px solid var(--color-grey-300); }
+.hp-about__note { max-width: 48rem; }
+.hp-about__links { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin: 0; padding: 0; list-style: none; }
+.hp-about__links a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.hp-about__links a:hover { text-decoration-thickness: 2px; }
+.hp-about__links .hp-icon { width: 1rem; height: 1rem; }
+
+/* Google reviews on a light grey band, cards white */
+.hp-band { background: var(--color-grey-100); }
+.hp-band .hp-review { background: var(--color-white); }
+
+/* How instruction works: three steps on one line, then two columns under ink rules */
+/* Steps and the two panels are one group: one gap between and within them (Mahfuz, 2026-12-24) */
+.hp-how { --cards-gap: 0.75rem; --how-gap: 3rem; display: grid; gap: var(--how-gap); }
+.hp-steps { display: grid; gap: var(--cards-gap); margin: 0; padding: 0; list-style: none; }
+.hp-steps li { display: grid; gap: 0.375rem; align-content: start; padding: 1.5rem; border-radius: var(--radius); background: var(--panel); }
+.hp-panels { display: grid; gap: var(--cards-gap); margin-top: calc(var(--cards-gap) - var(--how-gap)); }
+.hp-panel { padding: 1.5rem; border-radius: var(--radius); background: var(--panel); }
+.hp-panel--urgent { background: color-mix(in srgb, var(--color-emergency-600) 7%, var(--color-white)); }
+.hp-checks { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.hp-checks li { display: flex; gap: 0.75rem; align-items: flex-start; }
+.hp-checks .hp-icon { margin-top: 0.15rem; padding: 0.1875rem; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: var(--color-white); color: var(--ink); }
+.hp-note { max-width: 48rem; }
+
+/* Banner */
+.hp-banner__inner { display: grid; gap: 1.25rem; align-items: center; }
+
+/* Speak to someone: three tap rows; the form sits on its own, no card */
+.hp-contact { display: flex; gap: 0.625rem; width: 100%; justify-content: flex-start; }
+.hp-form-card { padding: 1.5rem; border-radius: var(--radius); background: var(--panel); }
+
+/* Free consultation: Astons footer navy, edge to edge (Mahfuz, 2026-12-24; the sky blue was not a brand colour) */
+.hp-banner { padding-block: 3.5rem; background: #232536; color: var(--color-white); }
+.hp-banner :is(.hp-h2, .hp-lead, .hp-link) { color: var(--color-white); }
+.hp-banner :is(a, button):focus-visible { outline-color: var(--color-white); }
+
+/* Call back */
+.hp-final { padding-bottom: 5rem; scroll-margin-top: 4rem; }
+.hp-form { display: grid; gap: 1.125rem; }
+.hp-form__heading { font-size: 1.25rem; outline: none; }
+.hp-form__pair { display: grid; gap: 1.125rem; }
+.hp-field { display: grid; gap: 0.375rem; align-content: start; }
+.hp-field label { font-weight: 600; color: var(--color-navy-950); }
+.hp-input { width: 100%; min-height: 3rem; padding: 0.625rem 0.75rem; border: 1px solid var(--color-grey-600); border-radius: 4px; background: var(--color-white); color: var(--color-navy-950); font: inherit; }
+.hp-input:focus-visible { outline: 3px solid var(--color-navy-700); outline-offset: 1px; }
+.hp-input--error { border-color: var(--color-emergency-600); }
+.hp-error { font-size: 0.9375rem; color: var(--color-emergency-600); }
+.hp-small { font-size: 0.9375rem; }
+
+@media (max-width: 1023px) {
+  /* Statue and dome rise from the foot of the hero */
+  .hp-hero__court { display: flex; flex-direction: column; }
+  .hp-hero { display: flex; flex-direction: column-reverse; }
+  .hp-hero__court { height: clamp(17rem, 72vw, 34rem); overflow: hidden; }
+  .hp-hero__court img { -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); }
+}
+@media (max-width: 639px) {
+  /* Phones: tags keep a 44px tap height; tighter gaps keep the section short */
+  .hp-tile { padding: 1.25rem; }
+  .hp-chips { gap: 0.375rem; }
+  .hp-chips a { min-height: 2.75rem; padding-inline: 0.75rem; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hp-tiles { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .hp-panels { grid-template-columns: 1fr 1fr; }
+  .hp-wide { --tiles-gap: 1rem; }
+  .hp-how { --cards-gap: 1rem; }
+}
+@media (min-width: 640px) {
+  .hp-hero__call { display: inline-flex; width: auto; }
+  .hp-hero__other span { display: inline; }
+  .hp-form__pair { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .hp-section { padding-block: 4.5rem; }
+  .hp-split { grid-template-columns: 5fr 8fr; column-gap: 4.5rem; }
+  .hp-h2 { font-size: 2.5rem; }
+  .hp-h3 { font-size: 1.25rem; }
+  .hp-statement { max-width: 56rem; }
+  .hp-reviews__row { column-gap: 1.25rem; }
+  .hp-section { padding-block: 5.5rem; }
+  .hp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hp-wide { --tiles-gap: 1.25rem; --wide-gap: 2rem; }
+  .hp-tile { padding: 2rem; }
+  .hp-about + .hp-banner { margin-top: 5.5rem; }
+  .hp-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hp-statement { font-size: 2.125rem; line-height: 1.35; }
+  .hp-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hp-how { --cards-gap: 1.25rem; }
+  .hp-steps li { padding: 2rem; }
+  .hp-panels { grid-template-columns: 1fr 1fr; }
+  .hp-panel { padding: 2rem; }
+  .hp-review { padding: 2rem; }
+  .hp-form-card { padding: 2.25rem; }
+  .hp-final .hp-contact { width: 100%; max-width: 24rem; }
+  .hp-reviews__row li { flex-basis: calc((100% - (var(--show) - 1) * 1.25rem) / var(--show)); }
+  /* Offences: full width, three across */
+  .hp-wide { gap: 2rem; }
+  .hp-banner { padding-block: 5rem; }
+  .hp-banner .hp-h2 { font-size: 2.5rem; }
+  .hp-reviews blockquote { font-size: 1.25rem; }
+  .hp-split > .hp-h2, .hp-split > .hp-stack:first-child > .hp-h2 { margin-top: -0.5rem; }
+  .hp-final { padding-bottom: 6rem; scroll-margin-top: 7.5rem; }
+
+  .hp-hero { min-height: min(calc(100svh - 7.5rem), 46rem); display: flex; align-items: center; }
+  .hp-hero__inner { padding-block: 3.5rem; text-align: left; }
+  .hp-hero__copy { width: 44%; }
+  .hp-h1 { font-size: clamp(2.5rem, 3.4vw, 3.25rem); }
+  .hp-h1 span { font-size: 1.125rem; }
+  .hp-hero__lead { max-width: 28rem; margin-top: 1.25rem !important; font-size: 1.25rem; }
+  /* Call, then the regulator line underneath (Mahfuz, 2026-12-24) */
+  .hp-hero__act { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin-top: 2rem; }
+  .hp-hero__call { min-height: 4rem; margin-top: 0; padding-inline: 1.5rem; }
+  .hp-hero__trust { justify-items: start; margin: 0; }
+  /* Call + email square side by side (Mahfuz, 2026-12-24) */
+  .hp-hero__ctas { display: flex; gap: 0.75rem; }
+  .btn.hp-hero__email { display: inline-flex; width: 4rem; min-height: 4rem; }
+  .hp-hero__other { margin-top: 1.25rem !important; }
+  .hp-hero__court { position: absolute; inset: 0 0 0 auto; width: 50%; }
+  .hp-hero__court img { -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+}

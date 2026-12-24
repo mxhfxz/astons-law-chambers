@@ -723,15 +723,15 @@ export const colorSemantic = [
 ] as const
 
 /** Ranked type ladder — lower rank = larger / more dominant. One progression site-wide.
- *  Ranks 1–5 = Fraunces via --font-heading (h1–h6 / .fluid-h* / .font-heading).
- *  Ranks 6–9 = IBM Plex Sans (body stack).
- *  Title ranks 1–5: line-height 1.4 (140%) via .fluid-h* + .tracking-tight2/.tracking-tightish. */
+ *  2026-12-24 (sitewide phase 1, homepage direction): Ranks 1–2 = Fraunces 500 (h1/h2; .font-semibold
+ *  is lowered to 500 on h1/h2). Ranks 3–9 = IBM Plex Sans (h3–h6 now Plex 600).
+ *  Rank 1 LH 1.4 until the phase 2 hero; rank 2 section H2 LH 1.05. */
 export const typeLadder = [
   { rank: 1, role: 'Page title', recipe: 'fluid-h1 font-semibold tracking-tight2', note: 'Fraunces · Hero + ArticleHeader · LH 1.4 · mobile clamp max 2rem; ≥768 → clamp(2.25rem…3.25rem)' },
-  { rank: 2, role: 'Section / FinalStrip', recipe: 'text-3xl md:text-4xl font-semibold tracking-tight2', note: 'Fraunces · 30→36px · LH 1.4' },
-  { rank: 3, role: 'Channel card title', recipe: 'text-2xl font-semibold tracking-tightish font-heading', note: 'Fraunces · 24px; .font-heading if not an h* · LH 1.4' },
-  { rank: 4, role: 'Feature / callout title', recipe: 'text-xl font-semibold tracking-tight2 font-heading', note: 'Fraunces · 20px — never tightish · LH 1.4' },
-  { rank: 5, role: 'Step title / aside phone', recipe: 'text-lg font-semibold tracking-tightish font-heading', note: 'Fraunces · 18px; steps = pattern-steps only · LH 1.4' },
+  { rank: 2, role: 'Section / FinalStrip', recipe: 'text-3xl md:text-4xl font-semibold tracking-tight2', note: 'Fraunces 500 · 30px <1024, 40px ≥1024 · LH 1.05 (2026-12-24)' },
+  { rank: 3, role: 'Channel card title', recipe: 'text-2xl font-semibold tracking-tightish font-heading', note: 'Plex 600 · 24px (2026-12-24)' },
+  { rank: 4, role: 'Feature / callout title', recipe: 'text-xl font-semibold tracking-tight2 font-heading', note: 'Plex 600 · 20px — never tightish (2026-12-24)' },
+  { rank: 5, role: 'Step title / aside phone', recipe: 'text-lg font-semibold tracking-tightish font-heading', note: 'Plex 600 · 18px; steps = pattern-steps only (2026-12-24)' },
   { rank: 6, role: 'Article / Body intro lead', recipe: 'text-lg … leading-relaxed', note: 'Plex · Light intros; Hero uses fluid-lead' },
   { rank: 7, role: 'Body', recipe: 'text-base … leading-relaxed', note: 'Plex · 16px — not fluid-body' },
   { rank: 8, role: 'Channel dense', recipe: 'text-sm … leading-relaxed', note: 'Plex · 14px' },
@@ -928,8 +928,9 @@ export const components: ComponentDoc[] = [
     status: 'Stable',
     modelFile: '.project/ui-model/Hero.md',
     summary:
-      'Light lead hero. Desktop + mobile: stacked book/WhatsApp text CTAs; mobile also Call Now. Charm bar under hero. @≥1024: nav (72px) + hero + charm (5.5rem) = 100vh.',
+      'Sub-page hero in the homepage layout (sitewide phase 2, 2026-12-24): white, homepage Thames photo (.hero-photo: right 50% with left fade ≥1024, below the text on phones), no charm bar. Location label above a Fraunces 500 H1, the page\'s short line, then .hero-act (Call btn-lg primary + email square btn-icon-square ≥1024; BSB line moved to the band). Centred <1024, left on the 1280px body column ≥1024. Rules: phase 2 block, end of app/preview-styles.css. Older guidelines below describe the pre-2026-12-24 hero.',
     guidelines: [
+      'CURRENT (2026-12-24): actions = leadHeroActionsHtml() (lib/lead-hero-actions.ts) for HTML sections via patchLeadHeroHtml; <LeadHeroActions/> for TSX (insights hub, articles, updates). Old Bailey panel → leadHeroPhotoHtml() / <LeadHeroPhoto/> (Thames); .hero__bg-img removed; LeadHeroCharmStack renders the fold wrapper + HeroTrustBand (grey-100 band: BSB · 24/7 police station · 4.9 Google Reviews; each a link with a 2.5rem white-circle icon — check / phone / Google G — label and nudging arrow; thirds with hairline dividers ≥1024, 64px rows below) — the photo\'s floor, like Home\'s reviews band. The BSB line is no longer under the hero Call button on sub-pages (it lives in the band).',
       'Classes: hero hero--image hero--lead (+ hero--page on non-home).',
       'h1 = fluid-h1 font-semibold tracking-tight2 text-navy-950; lead = fluid-lead text-navy-700.',
       'Desktop ≥1024 CTAs: same .hero-cta-book-text stack as mobile — “Book a free consultation” + plain “Or ” + linked “message on Whatsapp” (Book btn + .hero-cta-or-call hidden; unlock 2026-12-15).',
@@ -937,7 +938,7 @@ export const components: ComponentDoc[] = [
       'Mobile ≤1023 fold: height = 100dvh − nav − #policeBanner (h-11); .hero-lead-fold__hero fills above logos; overflow scrolls in panel so BSB/Google stay above the fold. HTML: .hero-lead-fold__html. No :not() shortcuts.',
       'Police-station: urgency banner + Call Now + WhatsApp only.',
       'Charm: .home-charm-bar sitewide; slides via getCharmSlidesForPath (CRO fallback).',
-      'Home: data-home-hero, 80vh; pages: hero--page, same 80vh floor. Sticky WhatsApp FAB sitewide (desktop + mobile).',
+      'Home: data-home-hero, 80vh; pages: hero--page, same 80vh floor. Sticky chrome: mobile <768 three-option bar (Call Now, Book, WhatsApp); desktop WhatsApp FAB.',
     ],
     specs: [
       { label: 'Shell', value: 'hero hero--image hero--lead [hero--page]' },
@@ -1012,7 +1013,7 @@ export const components: ComponentDoc[] = [
     modelFile: '.project/ui-model/Aside.md',
     summary: 'Sticky right column. ContactAside (light card CTAs) or PracticeAside (red/navy boxes + related).',
     guidelines: [
-      'Card chrome: bg-offwhite border border-grey-300 rounded p-6.',
+      'Card chrome: bg-offwhite border border-grey-300 rounded p-6 — renders as a soft panel (navy 4%, 12px, no border) since 2026-12-24.',
       'Sticky via .pa-aside @≥1024.',
       'ContactAside: mobile Call btn-primary; desktop phone text + WA/Book secondary.',
       'PracticeAside: emergency or navy CTA box + related + guides (render-practice-area).',
@@ -1036,7 +1037,7 @@ export const components: ComponentDoc[] = [
     name: 'FinalStrip',
     status: 'Stable',
     modelFile: '.project/ui-model/FinalStrip.md',
-    summary: 'Dark closing CTA strip. Same h2 scale as Body section titles.',
+    summary: 'Replaced 2026-12-24 (sitewide phase 3) by SiteFinalContact: the homepage "Speak to someone today" section (white, grey rule above, Call/WhatsApp/Book + two-step HomeCallback form in a soft panel). Static HTML keeps the strip markup; WithCharmBar → HtmlWithFinal swaps it at render (lib/final-strip.ts). Insights TSX render SiteFinalContact directly. Guidelines below = legacy strip.',
     guidelines: [
       'bg-navy-950 text-white; inner max-w-wide px-6 py-16 md:py-24.',
       'h2: text-3xl md:text-4xl — never md:text-5xl.',
@@ -1076,7 +1077,8 @@ export const components: ComponentDoc[] = [
       { label: 'Light primary', value: 'btn-primary' },
       { label: 'Light secondary', value: 'btn-secondary' },
       { label: 'WhatsApp FAB', value: 'btn-secondary + contact-bubble--round sticky-wa-fab' },
-      { label: 'Police sticky pill', value: 'btn-emergency + contact-bubble sticky-police-pill' },
+      { label: 'Mobile bottom bar', value: 'sticky-bar-call (3/5) + sticky-bar-book + sticky-bar-wa, navy full-bleed' },
+      { label: 'Icon square (email)', value: 'btn btn-secondary btn-icon-square + #i-mail (header-email / hp-hero__email)' },
       { label: 'Sizes', value: 'btn-sm header · btn-md light · btn-lg hero/strip 2° · btn-xl strip Call' },
     ],
     code: [
@@ -1091,12 +1093,15 @@ export const components: ComponentDoc[] = [
     name: 'Card',
     status: 'Stable',
     modelFile: '.project/ui-model/Card.md',
-    summary: 'Canonical light grey surface. Feature title vs contact-channel title.',
+    summary: 'Canonical soft panel (2026-12-24: navy 4% tint --color-surface-panel, 12px --radius-panel, transparent border; same class string). Feature title vs contact-channel title.',
     guidelines: [
       'Chrome: bg-offwhite border border-grey-300 rounded p-6 (or md:p-8 comfortable).',
       'Feature/situation/grid: title text-xl tracking-tight2; body mt-3 text-base.',
       'Contact channel: title text-2xl tracking-tightish; body mt-2 text-sm; optional eyebrow.',
-      'Linked tile: block + comfortable + h-full hover:bg-white transition-colors group.',
+      'Linked tile: block + comfortable + h-full hover:bg-white transition-colors group (hover renders --color-surface-panel-hover, 7% tint).',
+      'Also-covered offences (.pa-also, 2026-12-24): soft panel of white 6px tags (homepage .hp-chips look), non-linking, under the PA parent offence grid; data = PracticeArea.alsoCovered.',
+      'Dark sibling (bg-navy-950 text-white rounded): 12px corners, renders footer navy (--color-bg-footer) — one dark navy sitewide (consistency pass 2026-12-24).',
+      'Emergency box (bg-emergency-500 text-white rounded): 12px. Callouts (border-l-2 blockquote, .insight-body blockquote) and .la-elig__q: soft panel 12px, no border/rule. Small card-title h2.text-xl: Plex 600 like h3 titles.',
       'Do not invent parallel radius/shadow/fill.',
     ],
     specs: [
@@ -1128,6 +1133,7 @@ export const components: ComponentDoc[] = [
       'Desktop content: centred copy + stacked book/WhatsApp text CTAs on mint field.',
       'Mobile ≤1023: LeadHeroCharmStack — .hero-lead-fold height caps to 100dvh − sticky nav − in-flow #policeBanner so BSB/Google logos stay above the fold; hero panel scrolls if CTAs overflow. WithCharmBar HTML uses .hero-lead-fold__html. Tickers below fold; desktop .home-charm-bar--desktop only.',
       'Desktop CTAs: same .hero-cta-book-text as mobile (“Book a free consultation” + plain “Or ” + “message on Whatsapp”); Book btn + .hero-cta-or-call hidden (unlock 2026-12-15).',
+      'Help form (.home-lead-grid__form): HomeHelpForm directly on --color-bg-hero-lead, no Card (.preview-lead-form for light field colours only) — five .home-help-form__option buttons (four situations + Something else; btn-md; arrest = btn-primary, rest = btn-secondary on white with navy-700 border; 2-column grid on desktop, stacked on mobile; no arrow, because arrows mean page links here). Home desktop hero copy is left-aligned on the max-w-wide grid (.home-lead-grid), then name / phone / details. Arrest option leads with a primary Call button. Copy: lib/home-help-form.ts. Desktop ≥1024 = right column beside the hero; mobile = directly after the hero. Home only. Home has no charm bar: .home-hero-pill--reviews (Google 4.9) sits beside the location pill, .home-hero-regulated under the CTAs.',
       'Message modal (.hero-lead-form-modal): HeroMessageDock in layout — sitewide via [data-open-home-message].',
       'Desktop ≥1024: message modal dock bottom-left when opened via [data-open-home-message]; grows upward; fields scroll; sticky submit stays visible. No backdrop. Close + Minimize.',
       'Mobile ≤1023: fullscreen below #siteHeader; bar = formHeading + Close × + separator; form below. No minimize.',
@@ -1154,6 +1160,8 @@ export const components: ComponentDoc[] = [
       { label: 'Charm', path: 'components/sections/HomeCharmBar.tsx', note: 'BSB + Google + ticker' },
       { label: 'Charm data', path: 'lib/home-charm.ts', note: 'CRO slide hrefs + titles' },
       { label: 'Form', path: 'components/sections/HomeLeadForm.tsx', note: 'Web3Forms + hCaptcha (modal only)' },
+      { label: 'Rebuilt homepage', path: 'components/home/HomePage.tsx', note: 'Local trial 2026-12-24, user unlock for Home only. Styles: app/home-page.css (.hp-*). Copy: lib/home-page.ts. Revert: .project/homepage-rebuild-2026-12-24/restore.sh before' },
+      { label: 'Help form', path: 'components/sections/HomeHelpForm.tsx', note: 'Situation options, then call-back request (home inline)' },
       { label: 'Copy', path: 'lib/home-hero.ts', note: 'Heading / brand / leads / CTA / form strings' },
       { label: 'Route', path: 'app/page.tsx', note: '<LeadHeroCharmStack><HomeHero /></LeadHeroCharmStack> + home.html' },
       { label: 'CSS', path: 'app/preview-styles.css', note: '.hero--lead / .home-charm-bar / modal' },
@@ -1195,8 +1203,8 @@ export const chromeDocs = [
     guidelines: [
       'Chrome is not Body Card chrome — do not reuse mega/Cal facade skins as page cards.',
       '#policeBanner sits above #siteHeader. Mobile: scrolls away + sticky-police-pill. Desktop md+: position sticky with nav (unlock 2026-12-15). Copy locked; tel:+447922247999; track police_banner_desktop / police_banner_mobile.',
-      'Desktop ≥md CTA: Book a Free Initial Call (btn-sm btn-primary) only. No Call / Message in the nav bar.',
-      'Mobile header: Call Now pill (btn btn-sm btn-secondary header-call-pill, tel:) next to burger — unlock 2026-12-15. Icons still allowed in sticky/FAB chrome only.',
+      'Desktop ≥md CTA: Book a Free Initial Call (btn-sm btn-primary), with an email square to its left (btn btn-sm btn-secondary btn-icon-square header-email, ≥1024 only (768–1023 overflows), 41px, Lucide #i-mail, mailto:info@astonslaw.com, aria-label only — 2026-12-24). No Call / Message in the nav bar.',
+      'Mobile header: logo + burger only. The Call Now pill was removed 2026-12-24; the mobile bottom bar carries Call Now. Icons still allowed in sticky/FAB chrome only.',
       'Mobile menu contact block (exact labels): Call Now · Book a Free Consultation · Send a Whatsapp Message · Complete a Consultation Form; under-copy reuses FinalStrip “Available 24/7 for police station representation. Call or WhatsApp any time.”',
       'Mobile Offences = plain link to /practice-areas (no accordion). Desktop mega: parent PAs in two md:col-span-4 columns (baked utilities only — no md:col-span-8); right = police CTA + eligibility.',
       'Hidden on /styleguide via middleware x-pathname + layout conditional.',
@@ -1226,10 +1234,10 @@ export const chromeDocs = [
   {
     id: 'sticky-fab',
     name: 'Sticky bar & FAB',
-    summary: 'Sitewide #stickyBar: white btn-secondary WhatsApp FAB (icon-only) on mobile + desktop; mobile-only btn-emergency police pill when #policeBanner off-screen. More sheet trigger removed (unlock 2026-12-15). z-index 25 (below #siteHeader z-30), parks above footer via --fab-footer-lift. MobileHeroCallPill and DesktopFab unmounted.',
+    summary: 'Sitewide #stickyBar: mobile <768 = full-bleed navy three-option bar (Call Now 3/5, Book icon, WhatsApp icon), restored 2026-12-24 in place of the red police pill; desktop ≥768 = white btn-secondary WhatsApp FAB (icon-only). More sheet trigger removed (unlock 2026-12-15). z-index 25 (below #siteHeader z-30), parks above footer via --fab-footer-lift. MobileHeroCallPill and DesktopFab unmounted.',
     guidelines: [
-      'Sticky WhatsApp FAB is live product chrome sitewide (user unlock 2026-12-15). Classes: btn btn-md btn-secondary contact-bubble contact-bubble--round sticky-wa-fab + #i-whatsapp (icon only; white bubble fill; aria-label for name). Visible on desktop too.',
-      'Police sticky pill (#policeStickyPill): mobile-only (md:hidden); btn btn-sm btn-emergency contact-bubble sticky-police-pill + #i-phone (Lucide) + label exactly “24/7 Police Station Representation”; side-by-side with WhatsApp FAB; hidden while #policeBanner intersects viewport (SiteBehaviour IntersectionObserver).',
+      'Sticky WhatsApp FAB is live product chrome sitewide (user unlock 2026-12-15). Classes: btn btn-md btn-secondary contact-bubble contact-bubble--round sticky-wa-fab + #i-whatsapp (icon only; white bubble fill; aria-label for name). Desktop ≥768 only; hidden under the mobile bar.',
+      'Mobile bottom bar (<768, 2026-12-24): .sticky-bar-call (#i-phone + “Call Now”, flex 3) | .sticky-bar-book (#i-calendar-plus, cal.com popup) | .sticky-bar-wa (#i-whatsapp); navy-950 full-bleed, 2px navy-900 top border, safe-area padding; body.has-sticky-bar gets 58px bottom padding. Shows once the hero clears (SiteBehaviour is-visible). The red police pill (#policeStickyPill) was removed from the markup.',
       'Do not remount More/contactSheet toggle, legacy desktop-fab.html, or home mobile FAB stack without a further unlock.',
       'Hero mobile primary Call may still carry chip (see Hero). Header Call Now is the secondary pill, not an icon.',
       'Markup: content/chrome/sticky-bar.html via components/site/chrome.tsx. contact-sheet.html remains mounted but has no trigger.',

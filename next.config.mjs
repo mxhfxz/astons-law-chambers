@@ -20,6 +20,16 @@ const nextConfig = {
       { source: '/about-us', destination: '/about', permanent: true },
       { source: '/criminal-defence', destination: '/practice-areas/criminal-defence', permanent: true },
       { source: '/criminal-defence-barrister', destination: '/practice-areas/criminal-defence', permanent: true },
+      // --- legacy /criminal-defence/* practice pages (Webflow, live 8 May 2026 per Wayback; 404 since launch).
+      //     Added 2026-12-24, see .project/homepage-rebuild-2026-12-24/may-2026-rebuild-check.md.
+      //     Appeals withdrawn (2026-10-15), so it goes straight to Criminal Defence, no second hop. ---
+      { source: '/criminal-defence/appeals', destination: '/practice-areas/criminal-defence', permanent: true },
+      { source: '/criminal-defence/driving-offences', destination: '/practice-areas/driving-offences', permanent: true },
+      { source: '/criminal-defence/drug-offences', destination: '/practice-areas/drug-offences', permanent: true },
+      { source: '/criminal-defence/inquests', destination: '/practice-areas/inquests', permanent: true },
+      { source: '/criminal-defence/police-station-representation', destination: '/police-station-representation', permanent: true },
+      { source: '/criminal-defence/violent-crimes', destination: '/practice-areas/violent-crimes', permanent: true },
+      { source: '/criminal-defence/youth-crimes', destination: '/practice-areas/youth-crimes', permanent: true },
       { source: '/motoring-law', destination: '/practice-areas/driving-offences', permanent: true },
       { source: '/motoring-offences', destination: '/practice-areas/driving-offences', permanent: true },
       { source: '/coroner-inquests', destination: '/practice-areas/inquests', permanent: true },

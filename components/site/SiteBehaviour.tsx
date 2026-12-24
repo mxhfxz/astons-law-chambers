@@ -251,7 +251,8 @@ export function SiteBehaviour() {
       )
       const anchor =
         tickers.find((el) => el.getBoundingClientRect().height > 0) ??
-        document.querySelector<HTMLElement>('main .hero')
+        // Home has no ticker: wait for the whole hero, so the bar never covers its options
+        document.querySelector<HTMLElement>('main .home-lead-grid, main #help.hp-section, main .hero')
       if (!anchor) {
         bar.classList.add('is-visible')
         return

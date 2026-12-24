@@ -1,0 +1,173 @@
+{
+  "path": "/insights/how-to-get-police-to-drop-charges",
+  "canonical": "https://astonslaw.com/insights/how-to-get-police-to-drop-charges",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "Article",
+    "WebPage",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to get the police to drop charges",
+        "description": "People searching how to get the police to drop charges usually want the investigation closed or a prosecution stopped. Timing and who decides matter. On a suitable private case, Ghulam Humayun at Astons Law Chambers can advise.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "inLanguage": "en-GB",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://astonslaw.com/insights/how-to-get-police-to-drop-charges"
+        },
+        "author": {
+          "@id": "https://astonslaw.com/#principal"
+        },
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can the police drop charges once the CPS has charged someone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once a case is with the CPS as a prosecution, continuing or stopping it is a CPS responsibility. The CPS can discontinue or otherwise terminate proceedings if the Code test is no longer met. The police do not simply “drop” a CPS prosecution on request."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does no further action mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No further action (NFA) usually means the investigation is closed without a charge for that allegation, often because the evidential test is not met and the case cannot usefully be strengthened. It is not always permanent if significant new evidence appears later."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Astons Law Chambers get the police to drop charges?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No practitioner can guarantee that outcome. On a suitable private case, Astons Law Chambers can advise and put representations to investigators or the CPS. Legal aid work of that kind is arranged through a contracted solicitor firm; Astons Law Chambers does not hold that contract."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://astonslaw.com/insights"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "How to get the police to drop charges",
+            "item": "https://astonslaw.com/insights/how-to-get-police-to-drop-charges"
+          }
+        ]
+      }
+    ]
+  ]
+}

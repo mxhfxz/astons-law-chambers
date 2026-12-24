@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { WithCharmBar } from '@/components/sections/WithCharmBar'
+import { HtmlWithFinal, WithCharmBar } from '@/components/sections/WithCharmBar'
 import { readSection } from '@/lib/content'
 import EligibilityIndicator from '@/components/legal-aid/EligibilityIndicator'
 
@@ -115,7 +115,7 @@ export default function LegalAidEligibilityPage() {
           <EligibilityIndicator />
         </div>
       </div>
-      <div dangerouslySetInnerHTML={{ __html: fragmentBottom }} />
+      <HtmlWithFinal html={fragmentBottom} />
     </>
   )
 }

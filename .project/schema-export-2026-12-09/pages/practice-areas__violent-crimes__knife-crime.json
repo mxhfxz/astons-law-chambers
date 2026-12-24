@@ -1,0 +1,191 @@
+{
+  "path": "/practice-areas/violent-crimes/knife-crime",
+  "canonical": "https://astonslaw.com/practice-areas/violent-crimes/knife-crime",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "Service",
+    "Audience"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "I had the knife for work — is that a defence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It can be. Needing a blade for work is a recognised good reason, but it has to fit the facts: what the item was, why you had it at that moment, and where you were stopped. The same does not apply to carrying something for protection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I did not know the knife was there — can I still be convicted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Knowledge matters. If you genuinely did not know the item was on you or in your vehicle, that goes to the heart of the case, though it has to be supported by the circumstances."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I go to prison for carrying a knife?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Custody is a real possibility. The courts treat knife possession as a deterrent matter, and a second possession offence in particular carries a minimum custodial sentence in most cases. The circumstances and mitigation still matter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I am under 18 — does it work differently?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A young person’s case is heard in the Youth Court under its own procedure, with reporting restrictions and a parent or guardian involved, and the approach to sentence is different from the adult courts."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Defence work",
+            "item": "https://astonslaw.com/practice-areas"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Violent Crimes",
+            "item": "https://astonslaw.com/practice-areas/violent-crimes"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Knife Crime",
+            "item": "https://astonslaw.com/practice-areas/violent-crimes/knife-crime"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://astonslaw.com/practice-areas/violent-crimes/knife-crime#service",
+        "name": "Knife Crime",
+        "description": "Bladed article possession, threatening with a knife. Custody is a realistic outcome.",
+        "serviceType": "Criminal defence barrister for knife and bladed article offences, London",
+        "provider": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "areaServed": [
+          "London",
+          "England",
+          "Wales"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Defendants in criminal proceedings, England and Wales"
+        }
+      }
+    ]
+  ]
+}

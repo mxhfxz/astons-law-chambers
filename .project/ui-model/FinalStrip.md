@@ -1,5 +1,12 @@
 # class FinalStrip
 
+**Replaced 2026-12-24 (sitewide phase 3):** the dark strip now renders as `SiteFinalContact`
+(`components/sections/SiteFinalContact.tsx`), the homepage "Speak to someone today" section: white,
+grey rule above, Call / WhatsApp / Book (homepage `final` copy, same as the strip's), and the two-step
+`HomeCallback` form in a soft panel. Static HTML is unchanged; `HtmlWithFinal` in `WithCharmBar.tsx`
+swaps each strip at render using `lib/final-strip.ts`. Form placement = `{page}_final_strip_callback`.
+
+
 Dark closing CTA strip at the bottom of content pages.
 
 ```

@@ -1,0 +1,716 @@
+diff --git a/app/page.tsx b/app/page.tsx
+index 1e07c0b..87621be 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -1,7 +1,7 @@
+ import type { Metadata } from 'next'
+ import { HomeExpertFormSection } from '@/components/sections/HomeExpertFormSection'
+ import { HomeHero } from '@/components/sections/HomeHero'
+-import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
++import { HomeHelpForm } from '@/components/sections/HomeHelpForm'
+ import { readSection } from '@/lib/content'
+ 
+ const HOME_EXPERT_FORM_MARKER = '<!-- data-bind="home-expert-form" -->'
+@@ -20,9 +20,12 @@ export default function HomePage() {
+ 
+   return (
+     <>
+-      <LeadHeroCharmStack>
++      <div className="home-lead-grid">
+         <HomeHero />
+-      </LeadHeroCharmStack>
++        <div className="home-lead-grid__form preview-lead-form">
++          <HomeHelpForm />
++        </div>
++      </div>
+       <div dangerouslySetInnerHTML={{ __html: before }} />
+       <HomeExpertFormSection />
+       {after.trim() ? <div dangerouslySetInnerHTML={{ __html: after }} /> : null}
+diff --git a/app/preview-styles.css b/app/preview-styles.css
+index ff0d78d..ca9e005 100644
+--- a/app/preview-styles.css
++++ b/app/preview-styles.css
+@@ -3529,3 +3529,195 @@ body:has([data-page="styleguide"]) #desktopFab {
+   }
+ }
+ /* END TEMPORARY PREVIEW — article-page-evidence */
++
++/* Homepage hero + help form as one layout: left copy, right option buttons,
++   both on the max-w-wide header grid. Home only.
++   No charm bar on Home, so the form follows the hero directly on mobile. */
++.home-lead-grid__form {
++  padding: 1.5rem 1.5rem 2.5rem;
++  background: var(--color-bg-hero-lead);
++}
++@media (max-width: 1023px) {
++  /* One field from headline to options, tight enough that they show on load */
++  .home-lead-grid .hero.hero--lead {
++    min-height: 0;
++  }
++  .home-lead-grid .hero--lead .hero__panel--content {
++    padding: 2.25rem 1.5rem 1rem;
++    background: var(--color-bg-hero-lead);
++  }
++  .home-lead-grid .home-hero-regulated {
++    margin-top: 1.25rem;
++  }
++}
++@media (min-width: 1024px) {
++  .home-lead-grid {
++    /* Each cell is half the page, so 100% - 616px lands on the header's rendered
++       edges (1280px container incl. 1.5rem padding) */
++    --home-lead-gutter: max(1.5rem, calc(100% - 616px));
++    display: grid;
++    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++    background: var(--color-bg-hero-lead);
++  }
++  .home-lead-grid .hero--lead .hero__panel--content {
++    padding: 2rem 1.25rem 2rem var(--home-lead-gutter);
++  }
++  .home-lead-grid .hero--lead .hero__panel-inner {
++    max-width: none;
++    margin-inline: 0;
++    text-align: left;
++  }
++  .home-lead-grid .hero--lead .hero-h1-split,
++  .home-lead-grid .hero--lead .hero-cta-stack {
++    align-items: flex-start;
++  }
++  .home-lead-grid .hero--lead .hero__panel-inner .fluid-lead {
++    max-width: 30rem;
++    margin-inline: 0;
++  }
++  .home-lead-grid .hero--lead .hero-cta-book-text {
++    margin-inline: 0;
++    text-align: left;
++  }
++  .home-lead-grid__form {
++    grid-column: 2;
++    grid-row: 1;
++    display: flex;
++    align-items: center;
++    padding: 2rem var(--home-lead-gutter) 2rem 1.25rem;
++  }
++  .home-lead-grid__form > * {
++    width: 100%;
++  }
++}
++.home-help-form {
++  display: grid;
++  gap: 1rem;
++}
++.preview-lead-form .home-help-form__heading {
++  margin: 0;
++  font-size: 1.5rem;
++  line-height: 1.25;
++  outline: none; /* focus is moved here by script; it is not a control */
++}
++/* Options are actions, not page links: solid Button shapes, no arrow, no hairline
++   rows. Arrest uses btn-primary because it is the urgent route. */
++.home-help-form__options {
++  display: grid;
++  gap: 0.75rem;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++.home-help-form__options li {
++  display: flex;
++}
++.btn.home-help-form__option {
++  width: 100%;
++  min-height: 3.5rem;
++  justify-content: flex-start;
++  text-align: left;
++  white-space: normal;
++  font-weight: 600;
++  line-height: 1.35;
++}
++.btn-secondary.home-help-form__option {
++  background: var(--color-white);
++  border-color: var(--color-navy-700);
++}
++.btn-secondary.home-help-form__option:hover {
++  background: var(--color-navy-100); /* tint, so it never matches the arrest button */
++  border-color: var(--color-navy-900);
++}
++@media (min-width: 1024px) {
++  .home-help-form__options {
++    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++  }
++  .btn.home-help-form__option {
++    min-height: 4.75rem;
++    font-size: 1.0625rem;
++  }
++}
++.home-help-form__pair {
++  display: grid;
++  gap: 0.75rem;
++}
++.home-help-form__chosen {
++  display: flex;
++  justify-content: space-between;
++  align-items: baseline;
++  gap: 1rem;
++  margin: 0;
++  color: var(--color-navy-700);
++}
++.home-help-form__text {
++  margin: 0;
++  color: var(--color-navy-700);
++}
++textarea.home-help-form__details {
++  min-height: 5rem;
++  padding-bottom: 0.625rem; /* no character ring here */
++}
++@media (min-width: 1024px) {
++  .preview-lead-form .home-help-form__heading {
++    font-size: 1.75rem;
++  }
++  .home-help-form__pair {
++    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++    align-items: start;
++  }
++}
++/* Home hero trust: rating pill above the h1, regulator line under the CTAs. */
++.home-hero-pills {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: center;
++  gap: 0.5rem;
++  margin-bottom: 1rem;
++}
++.home-hero-pill {
++  display: inline-flex;
++  align-items: center;
++  gap: 0.375rem;
++  min-height: 2rem;
++  padding: 0.25rem 0.875rem;
++  border: 1px solid transparent;
++  border-radius: 9999px;
++  font-size: 0.875rem;
++  line-height: 1.4;
++  color: var(--color-navy-900);
++  background: color-mix(in srgb, var(--color-navy-900) 12%, transparent);
++}
++.home-hero-pill--reviews {
++  border-color: var(--color-grey-300);
++  background: var(--color-white);
++}
++.home-hero-pill--reviews:hover {
++  border-color: var(--color-navy-900);
++}
++.home-hero-pill--reviews svg {
++  width: 1rem;
++  height: 1rem;
++}
++.home-hero-regulated {
++  display: inline-flex;
++  align-items: center;
++  gap: 0.5rem;
++  margin-top: 2rem;
++  font-size: 0.875rem;
++  color: var(--color-navy-700);
++}
++.home-hero-regulated:hover {
++  text-decoration: underline;
++  text-underline-offset: 4px;
++}
++.home-hero-regulated svg {
++  width: 1rem;
++  height: 1rem;
++}
++@media (min-width: 1024px) {
++  .home-hero-pills {
++    justify-content: flex-start;
++  }
++}
+diff --git a/components/sections/HomeHelpForm.tsx b/components/sections/HomeHelpForm.tsx
+new file mode 100644
+index 0000000..2e3aff6
+--- /dev/null
++++ b/components/sections/HomeHelpForm.tsx
+@@ -0,0 +1,308 @@
++'use client'
++
++import HCaptcha from '@hcaptcha/react-hcaptcha'
++import { useEffect, useRef, useState, type FormEvent } from 'react'
++import { contact } from '@/lib/contact'
++import { homeHelpForm, type HelpOption } from '@/lib/home-help-form'
++import {
++  homeHeroFormRules,
++  nationalPhoneDigits,
++  toE164UkPhone,
++} from '@/lib/home-hero'
++import { trackEvent } from '@/lib/track'
++import { HCAPTCHA_SITEKEY, submitToWeb3Forms } from '@/lib/web3forms'
++
++type FieldErrors = { name?: string; phone?: string; details?: string }
++
++const PLACEMENT = 'home_help_form'
++
++function CallLink({ location }: { location: string }) {
++  return (
++    <a
++      href={contact.phoneTel}
++      data-track="call_click"
++      data-track-location={location}
++      className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2"
++    >
++      {contact.phone}
++    </a>
++  )
++}
++
++/**
++ * Homepage help form: pick a situation, then leave a name and number.
++ * Being arrested leads with the phone. Same delivery (Web3Forms + hCaptcha) and
++ * same lead_form_* events as HomeLeadForm; copy from lib/home-help-form.ts only.
++ */
++export function HomeHelpForm() {
++  const { options, urgent, contact: copy, success, errors: errorCopy } = homeHelpForm
++  const [option, setOption] = useState<HelpOption | null>(null)
++  const [name, setName] = useState('')
++  const [phone, setPhone] = useState('')
++  const [details, setDetails] = useState('')
++  const [errors, setErrors] = useState<FieldErrors>({})
++  const [showCaptcha, setShowCaptcha] = useState(false)
++  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
++  const captchaRef = useRef<HCaptcha>(null)
++  const headingRef = useRef<HTMLHeadingElement>(null)
++  const nameRef = useRef<HTMLInputElement>(null)
++  const phoneRef = useRef<HTMLInputElement>(null)
++  const detailsRef = useRef<HTMLTextAreaElement>(null)
++  const hasMoved = useRef(false)
++
++  const track = (event: string, step?: string) =>
++    trackEvent(event, { placement: PLACEMENT, option: option?.id, step })
++
++  const isSent = status === 'sent'
++
++  // Move focus to the new heading after each step, never on first load.
++  useEffect(() => {
++    if (hasMoved.current) headingRef.current?.focus()
++  }, [option, isSent])
++
++  function choose(next: HelpOption) {
++    hasMoved.current = true
++    setOption(next)
++    trackEvent('lead_form_start', { placement: PLACEMENT, option: next.id })
++  }
++
++  function change() {
++    track('lead_form_step', 'change_option')
++    setErrors({})
++    setShowCaptcha(false)
++    setStatus('idle')
++    setOption(null)
++  }
++
++  function onSubmit(event: FormEvent<HTMLFormElement>) {
++    event.preventDefault()
++    if (status === 'sending') return
++    track('lead_form_submit_click')
++
++    const digits = nationalPhoneDigits(phone).length
++    const next: FieldErrors = {}
++    if (!name.trim()) next.name = errorCopy.name
++    if (digits < homeHeroFormRules.phoneNationalMin || digits > homeHeroFormRules.phoneNationalMax)
++      next.phone = errorCopy.phone
++    if (details.length > homeHeroFormRules.messageMax) next.details = errorCopy.details
++    setErrors(next)
++
++    if (Object.keys(next).length > 0) {
++      track('lead_form_invalid', Object.keys(next)[0])
++      if (next.name) nameRef.current?.focus()
++      else if (next.phone) phoneRef.current?.focus()
++      else detailsRef.current?.focus()
++      return
++    }
++
++    track('lead_form_captcha_show')
++    setStatus('sending')
++    setShowCaptcha(true)
++  }
++
++  async function send(captchaToken: string) {
++    if (!option) return
++    const result = await submitToWeb3Forms({
++      first_name: name.trim(),
++      last_name: '',
++      phone: toE164UkPhone(phone),
++      message: [option.label, details.trim()].filter(Boolean).join('\n\n'),
++      captchaToken,
++    })
++    setShowCaptcha(false)
++    track(result.ok ? 'lead_form_success' : 'lead_form_fail')
++    setStatus(result.ok ? 'sent' : 'failed')
++  }
++
++  if (isSent) {
++    return (
++      <div className="hero-lead-form__confirmation" role="status">
++        <span className="hero-lead-form__confirmation-icon" aria-hidden="true">
++          <svg focusable="false">
++            <use href="#i-check" />
++          </svg>
++        </span>
++        <h2 ref={headingRef} tabIndex={-1} className="hero-lead-form__form-heading home-help-form__heading">
++          {success.heading}
++        </h2>
++        <p className="hero-lead-form__confirmation-body">
++          {success.before}
++          {`0${nationalPhoneDigits(phone)}`}
++          {success.after}
++          <CallLink location="home_help_success" />.
++        </p>
++        <p className="hero-lead-form__field-hint">{success.legal}</p>
++      </div>
++    )
++  }
++
++  if (!option) {
++    return (
++      <div className="home-help-form">
++        <h2 ref={headingRef} tabIndex={-1} className="hero-lead-form__form-heading home-help-form__heading">
++          {homeHelpForm.heading}
++        </h2>
++        <ul className="home-help-form__options">
++          {options.map((item) => (
++            <li key={item.id}>
++              <button
++                type="button"
++                onClick={() => choose(item)}
++                className={`btn btn-md ${item.id === 'arrest' ? 'btn-primary' : 'btn-secondary'} home-help-form__option`}
++              >
++                {item.label}
++              </button>
++            </li>
++          ))}
++        </ul>
++      </div>
++    )
++  }
++
++  const isUrgent = option.id === 'arrest'
++  const isOther = option.id === 'other'
++
++  return (
++    <div className="home-help-form">
++      <p className="home-help-form__chosen">
++        <span>{option.label}</span>
++        <button
++          type="button"
++          onClick={change}
++          className="text-navy-950 underline underline-offset-4 decoration-1 hover:decoration-2"
++        >
++          {homeHelpForm.change}
++        </button>
++      </p>
++
++      <h2 ref={headingRef} tabIndex={-1} className="hero-lead-form__form-heading home-help-form__heading">
++        {isUrgent ? urgent.heading : copy.heading}
++      </h2>
++
++      {isUrgent ? (
++        <>
++          <p className="home-help-form__text">{urgent.body}</p>
++          <a
++            href={contact.phoneTel}
++            data-track="call_click"
++            data-track-location="home_help_arrest"
++            className="btn btn-md btn-primary btn-full"
++          >
++            {urgent.call}
++          </a>
++          <p className="home-help-form__text">{urgent.fallback}</p>
++        </>
++      ) : null}
++
++      <form className="hero-lead-form" onSubmit={onSubmit} noValidate>
++        <div className="home-help-form__pair">
++          <div className="hero-lead-form__field">
++            <label htmlFor="home-help-name">{copy.name}</label>
++            <input
++              ref={nameRef}
++              id="home-help-name"
++              name="name"
++              type="text"
++              autoComplete="name"
++              required
++              value={name}
++              onChange={(event) => setName(event.target.value)}
++              className={`hero-lead-form__control${errors.name ? ' hero-lead-form__control--error' : ''}`}
++              aria-invalid={errors.name ? true : undefined}
++              aria-describedby={errors.name ? 'home-help-name-error' : undefined}
++            />
++            {errors.name ? (
++              <p id="home-help-name-error" className="hero-lead-form__error" role="alert">
++                {errors.name}
++              </p>
++            ) : null}
++          </div>
++
++          <div className="hero-lead-form__field">
++            <label htmlFor="home-help-phone">{copy.phone}</label>
++            <input
++              ref={phoneRef}
++              id="home-help-phone"
++              name="phone"
++              type="tel"
++              inputMode="tel"
++              autoComplete="tel"
++              required
++              value={phone}
++              onChange={(event) => setPhone(event.target.value)}
++              className={`hero-lead-form__control${errors.phone ? ' hero-lead-form__control--error' : ''}`}
++              aria-invalid={errors.phone ? true : undefined}
++              aria-describedby={errors.phone ? 'home-help-phone-error' : undefined}
++            />
++            {errors.phone ? (
++              <p id="home-help-phone-error" className="hero-lead-form__error" role="alert">
++                {errors.phone}
++              </p>
++            ) : null}
++          </div>
++
++        </div>
++
++        <div className="hero-lead-form__field">
++          <label htmlFor="home-help-details">{isOther ? copy.detailsOther : copy.details}</label>
++          <textarea
++            ref={detailsRef}
++            id="home-help-details"
++            name="details"
++            rows={3}
++            value={details}
++            onChange={(event) => setDetails(event.target.value)}
++            className={`hero-lead-form__control home-help-form__details${errors.details ? ' hero-lead-form__control--error' : ''}`}
++            aria-invalid={errors.details ? true : undefined}
++            aria-describedby={errors.details ? 'home-help-details-error' : undefined}
++          />
++          {errors.details ? (
++            <p id="home-help-details-error" className="hero-lead-form__error" role="alert">
++              {errors.details}
++            </p>
++          ) : null}
++        </div>
++
++        {showCaptcha ? (
++          <div className="hero-lead-form__captcha">
++            <HCaptcha
++              ref={captchaRef}
++              sitekey={HCAPTCHA_SITEKEY}
++              reCaptchaCompat={false}
++              onVerify={(token) => void send(token)}
++            />
++          </div>
++        ) : null}
++
++        <button
++          type="submit"
++          className={`btn btn-md ${isUrgent ? 'btn-secondary' : 'btn-primary'} btn-full${status === 'sending' ? ' is-sending' : ''}`}
++          disabled={status === 'sending'}
++          aria-busy={status === 'sending'}
++        >
++          {status === 'sending' ? (
++            <>
++              <span className="hero-lead-form__spinner" aria-hidden="true" />
++              {copy.sending}
++            </>
++          ) : (
++            copy.submit
++          )}
++        </button>
++
++        {status === 'failed' ? (
++          <p className="hero-lead-form__error" role="alert">
++            {errorCopy.failed}
++            <CallLink location="home_help_failed" />.
++          </p>
++        ) : null}
++        {!isUrgent ? (
++          <p className="home-help-form__text">
++            {copy.urgentNote}
++            <CallLink location="home_help_note" />.
++          </p>
++        ) : null}
++      </form>
++    </div>
++  )
++}
+diff --git a/components/sections/HomeHero.tsx b/components/sections/HomeHero.tsx
+index fbffad2..3c89fbc 100644
+--- a/components/sections/HomeHero.tsx
++++ b/components/sections/HomeHero.tsx
+@@ -2,10 +2,35 @@ import { homeHero } from '@/lib/home-hero'
+ import { LeadHeroCtas } from '@/components/sections/LeadHeroCtas'
+ import { LeadHeroMediaPanel } from '@/components/sections/LeadHeroMediaPanel'
+ 
++function GoogleIcon() {
++  return (
++    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
++      <path
++        fill="#4285F4"
++        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
++      />
++      <path
++        fill="#34A853"
++        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
++      />
++      <path
++        fill="#FBBC05"
++        d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.07H2.18A10.97 10.97 0 0 0 1 12c0 1.77.43 3.45 1.18 4.93l3.66-2.83z"
++      />
++      <path
++        fill="#EA4335"
++        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.83C6.71 7.31 9.14 5.38 12 5.38z"
++      />
++    </svg>
++  )
++}
++
+ /**
+  * Homepage Hero — media | light content panel (styleguide HomeHero).
+  * Desktop + mobile: stacked book/WhatsApp text CTAs; mobile also Call Now (tel:).
+- * Trust badges live in HomeCharmBar under the hero. Copy from lib/home-hero.ts only.
++ * Home has no charm bar (user 2026-12-24): the Google rating is a pill above the h1 and
++ * the regulator line sits under the CTAs. Other pages keep HomeCharmBar.
++ * Copy from lib/home-hero.ts only.
+  * Red emergency strip is #policeBanner (sticky md+; mobile scroll-away + sticky-police-pill).
+  */
+ export function HomeHero() {
+@@ -13,17 +38,43 @@ export function HomeHero() {
+     <section className="hero hero--image hero--lead" data-home-hero>
+       <div className="hero__panel hero__panel--content">
+         <div className="hero__panel-inner">
+-          <h1 className="hero-h1-split fluid-h1 font-semibold tracking-tight2 text-navy-950">
+-            <span>{homeHero.brand}</span>{' '}
+-            <span className="hero-location-pill">
++          <div className="home-hero-pills">
++            {/* Visual copy only: the h1 below still reads "… London and UK". */}
++            <span className="home-hero-pill" aria-hidden="true">
+               {homeHero.heading}
+             </span>
++            <a
++              href="https://share.google/afMXn5mcTqsIlZAaA"
++              target="_blank"
++              rel="noopener noreferrer"
++              aria-label="Astons Law Chambers Google reviews — rated 4.9 out of 5"
++              className="home-hero-pill home-hero-pill--reviews"
++            >
++              <GoogleIcon />
++              <strong>4.9</strong>
++              <span>Google Reviews</span>
++            </a>
++          </div>
++          <h1 className="hero-h1-split fluid-h1 font-semibold tracking-tight2 text-navy-950">
++            <span>{homeHero.brand}</span>{' '}
++            <span className="sr-only">{homeHero.heading}</span>
+           </h1>
+           <p className="mt-6 fluid-lead text-navy-700 max-w-prose">
+             {homeHero.lead}
+           </p>
+ 
+           <LeadHeroCtas trackLocation="hero" />
++
++          <a
++            href="https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
++            aria-label="Regulated by the Bar Standards Board — view the Barristers' Register"
++            className="home-hero-regulated"
++          >
++            <svg aria-hidden="true" focusable="false">
++              <use href="#i-check" />
++            </svg>
++            Regulated by the Bar Standards Board
++          </a>
+         </div>
+       </div>
+ 
+diff --git a/components/site/SiteBehaviour.tsx b/components/site/SiteBehaviour.tsx
+index 1e2d7df..7551b30 100644
+--- a/components/site/SiteBehaviour.tsx
++++ b/components/site/SiteBehaviour.tsx
+@@ -251,7 +251,8 @@ export function SiteBehaviour() {
+       )
+       const anchor =
+         tickers.find((el) => el.getBoundingClientRect().height > 0) ??
+-        document.querySelector<HTMLElement>('main .hero')
++        // Home has no ticker: wait for the whole hero, so the bar never covers its options
++        document.querySelector<HTMLElement>('main .home-lead-grid, main .hero')
+       if (!anchor) {
+         bar.classList.add('is-visible')
+         return
+diff --git a/lib/home-help-form.ts b/lib/home-help-form.ts
+new file mode 100644
+index 0000000..6a8b8a0
+--- /dev/null
++++ b/lib/home-help-form.ts
+@@ -0,0 +1,46 @@
++/**
++ * Homepage "What do you need help with?" form copy.
++ * Options are the user's exact text (2026-12-23). Read-only: change only on an exact new string.
++ */
++export const homeHelpForm = {
++  heading: 'What do you need help with?',
++  options: [
++    { id: 'arrest', label: 'I’ve been arrested / am at a police station' },
++    { id: 'interview', label: 'I’ve been invited to an interview' },
++    { id: 'accused', label: 'I’ve been accused of a crime' },
++    { id: 'driving', label: 'I’ve been stopped for drink or drug driving' },
++    { id: 'court', label: 'I’ve got a court date' },
++    { id: 'other', label: 'Something else' },
++  ],
++  change: 'Change',
++  urgent: {
++    heading: 'Call us now if you can.',
++    body: 'It’s best to speak to us before the police interview.',
++    call: 'Call 07922 247 999',
++    fallback: 'Can’t call? Leave your number below.',
++  },
++  contact: {
++    heading: 'Who should we call?',
++    name: 'Your name',
++    phone: 'Phone number',
++    details: 'Anything you’d like us to know? (optional)',
++    detailsOther: 'Tell us a little about it',
++    submit: 'Ask for a call back',
++    sending: 'Sending...',
++    urgentNote: 'If it’s urgent, call ',
++  },
++  success: {
++    heading: 'Thanks, we’ve got your message.',
++    before: 'We’ll call you on ',
++    after: '. If anything changes before then, call ',
++    legal: 'Sending this doesn’t mean we’re representing you yet.',
++  },
++  errors: {
++    name: 'Please add your name so we know who to ask for.',
++    phone: 'That number doesn’t look right. Please check it.',
++    details: 'Please keep your message to 750 characters or fewer',
++    failed: 'Sorry, that didn’t send. Please try again, or call ',
++  },
++} as const
++
++export type HelpOption = (typeof homeHelpForm.options)[number]
+diff --git a/lib/styleguide-spec.ts b/lib/styleguide-spec.ts
+index 905528b..38500fb 100644
+--- a/lib/styleguide-spec.ts
++++ b/lib/styleguide-spec.ts
+@@ -1128,6 +1128,7 @@ export const components: ComponentDoc[] = [
+       'Desktop content: centred copy + stacked book/WhatsApp text CTAs on mint field.',
+       'Mobile ≤1023: LeadHeroCharmStack — .hero-lead-fold height caps to 100dvh − sticky nav − in-flow #policeBanner so BSB/Google logos stay above the fold; hero panel scrolls if CTAs overflow. WithCharmBar HTML uses .hero-lead-fold__html. Tickers below fold; desktop .home-charm-bar--desktop only.',
+       'Desktop CTAs: same .hero-cta-book-text as mobile (“Book a free consultation” + plain “Or ” + “message on Whatsapp”); Book btn + .hero-cta-or-call hidden (unlock 2026-12-15).',
++      'Help form (.home-lead-grid__form): HomeHelpForm directly on --color-bg-hero-lead, no Card (.preview-lead-form for light field colours only) — six .home-help-form__option buttons (btn-md; arrest = btn-primary, rest = btn-secondary on white with navy-700 border; 2 × 3 grid on desktop, stacked on mobile; no arrow, because arrows mean page links here). Home desktop hero copy is left-aligned on the max-w-wide grid (.home-lead-grid), then name / phone / details. Arrest option leads with a primary Call button. Copy: lib/home-help-form.ts. Desktop ≥1024 = right column beside the hero; mobile = directly after the hero. Home only. Home has no charm bar: .home-hero-pill--reviews (Google 4.9) sits beside the location pill, .home-hero-regulated under the CTAs.',
+       'Message modal (.hero-lead-form-modal): HeroMessageDock in layout — sitewide via [data-open-home-message].',
+       'Desktop ≥1024: message modal dock bottom-left when opened via [data-open-home-message]; grows upward; fields scroll; sticky submit stays visible. No backdrop. Close + Minimize.',
+       'Mobile ≤1023: fullscreen below #siteHeader; bar = formHeading + Close × + separator; form below. No minimize.',
+@@ -1154,6 +1155,7 @@ export const components: ComponentDoc[] = [
+       { label: 'Charm', path: 'components/sections/HomeCharmBar.tsx', note: 'BSB + Google + ticker' },
+       { label: 'Charm data', path: 'lib/home-charm.ts', note: 'CRO slide hrefs + titles' },
+       { label: 'Form', path: 'components/sections/HomeLeadForm.tsx', note: 'Web3Forms + hCaptcha (modal only)' },
++      { label: 'Help form', path: 'components/sections/HomeHelpForm.tsx', note: 'Situation options, then call-back request (home inline)' },
+       { label: 'Copy', path: 'lib/home-hero.ts', note: 'Heading / brand / leads / CTA / form strings' },
+       { label: 'Route', path: 'app/page.tsx', note: '<LeadHeroCharmStack><HomeHero /></LeadHeroCharmStack> + home.html' },
+       { label: 'CSS', path: 'app/preview-styles.css', note: '.hero--lead / .home-charm-bar / modal' },

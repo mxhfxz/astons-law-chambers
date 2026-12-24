@@ -1,0 +1,201 @@
+{
+  "path": "/practice-areas/driving-offences/exceptional-hardship-special-reasons",
+  "canonical": "https://astonslaw.com/practice-areas/driving-offences/exceptional-hardship-special-reasons",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "Service",
+    "Audience"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are special reasons and exceptional hardship the same thing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Special reasons go to the facts of the offence and can affect an obligatory ban or points. Exceptional hardship goes to the consequences of a totting-up ban only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I argue special reasons because I need my licence for work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Need for a licence is not a special reason. It may matter for exceptional hardship at totting-up, but it fails the special reasons test."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "If the court finds special reasons, do I keep my licence automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Finding special reasons only opens a discretion. For a ban the court may avoid or shorten it. For points it is usually all or none."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What evidence does exceptional hardship usually need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sworn evidence plus documents. Own job loss alone is not enough. The court looks at the effect on others and whether other transport can avoid the harm."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "If I get custody as well as a ban, how long am I off the road?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The ban is extended so it does not run down in prison. From October 2026 that is usually one third of the custodial term for most standard determinate sentences. Suspended sentences do not attract the extension."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Defence work",
+            "item": "https://astonslaw.com/practice-areas"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Driving Offences",
+            "item": "https://astonslaw.com/practice-areas/driving-offences"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Exceptional Hardship & Special Reasons",
+            "item": "https://astonslaw.com/practice-areas/driving-offences/exceptional-hardship-special-reasons"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://astonslaw.com/practice-areas/driving-offences/exceptional-hardship-special-reasons#service",
+        "name": "Exceptional Hardship & Special Reasons",
+        "description": "Exceptional hardship or special reasons. Two different arguments. Magistrates’ Court.",
+        "serviceType": "Criminal defence for exceptional hardship and special reasons arguments",
+        "provider": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "areaServed": [
+          "London",
+          "England",
+          "Wales"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Defendants in criminal proceedings, England and Wales"
+        }
+      }
+    ]
+  ]
+}

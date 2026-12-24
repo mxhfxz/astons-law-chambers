@@ -31,6 +31,10 @@ export interface PracticeArea {
   heroHeading?: string
   /** Optional location pill inside the H1 (visually above via CSS order:-1). */
   heroLocationPill?: string
+  /** Offences the practice covers that have no page of their own yet, shown as tags under
+   *  "Offences we defend in this area". Only list what the client confirms. Names are
+   *  Mahfuz's approved text (2026-12-24, .project/sitewide-design-2026-12-24/offence-list-findings.md). */
+  alsoCovered?: readonly string[]
   /** Legacy bullet fields. Retained for backward compatibility while pages are
    *  migrated to prose (Option B, 2026-06-06). Rendered only when the matching
    *  `*Prose` field is absent. */
@@ -79,6 +83,29 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'criminal-defence',
     title: 'Criminal Defence',
+    // Any criminal offence (Mahfuz, 2026-12-24: "If it's a criminal offence, add it").
+    alsoCovered: [
+      'Theft',
+      'Burglary',
+      'Aggravated Burglary',
+      'Shoplifting',
+      'Handling Stolen Goods',
+      'Criminal Damage',
+      'Arson',
+      'Public Order Offences',
+      'Possession of an Offensive Weapon',
+      'Firearms Offences',
+      'Perverting the Course of Justice',
+      'Witness Intimidation',
+      'Breach of a Restraining Order',
+      'Breach of Bail',
+      'Malicious Communications',
+      'Computer Misuse',
+      'Terrorism Offences',
+      'Immigration Offences',
+      'Modern Slavery',
+      'Animal Cruelty',
+    ],
     heroHeading: 'Criminal Defence Lawyers',
     heroLocationPill: 'London and UK',
     heroLead:
@@ -126,6 +153,27 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'violent-crimes',
     title: 'Violent Crimes',
+    // Client covers all violent crimes (Mahfuz, 2026-12-24). Approved as drafted.
+    alsoCovered: [
+      'Affray',
+      'Violent Disorder',
+      'Riot',
+      'Assault on an Emergency Worker',
+      'Assault by Beating',
+      'Wounding with Intent',
+      'Threats to Kill',
+      'False Imprisonment',
+      'Kidnapping',
+      'Harassment',
+      'Stalking',
+      'Manslaughter',
+      'Murder',
+      'Attempted Murder',
+      'Racially Aggravated Assault',
+      'Non-Fatal Strangulation',
+      'Child Cruelty',
+      'Possession of an Offensive Weapon',
+    ],
     heroHeading: 'Assault & Violent Crime Lawyers',
     heroLocationPill: 'London and UK',
     metaTitle: 'Assault & Violent Crime Lawyers in London',
@@ -174,6 +222,23 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'youth-crimes',
     title: 'Youth Crimes',
+    // Any criminal offence (Mahfuz, 2026-12-24: "If it's a criminal offence, add it").
+    alsoCovered: [
+      'Robbery',
+      'Knife Possession',
+      'Drug Supply',
+      'County Lines',
+      'Joint Enterprise',
+      'Assault',
+      'Theft',
+      'Burglary',
+      'Criminal Damage',
+      'Public Order Offences',
+      'Sexual Offences',
+      'Driving Offences',
+      'Breach of a Referral Order',
+      'Breach of a Youth Rehabilitation Order',
+    ],
     heroHeading: 'Youth Crime Lawyers',
     heroLocationPill: 'London and UK',
     heroLead:
@@ -220,6 +285,22 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'driving-offences',
     title: 'Driving Offences',
+    // Any criminal offence (Mahfuz, 2026-12-24: "If it's a criminal offence, add it").
+    alsoCovered: [
+      'Dangerous Driving',
+      'Careless Driving',
+      'Causing Death by Dangerous Driving',
+      'Causing Death by Careless Driving',
+      'Causing Serious Injury by Dangerous Driving',
+      'Driving While Disqualified',
+      'Driving Without Insurance',
+      'Driving Without a Licence',
+      'Failing to Stop',
+      'Failing to Report an Accident',
+      'Using a Mobile Phone While Driving',
+      'Failing to Identify the Driver',
+      'In Charge While Over the Limit',
+    ],
     heroHeading: 'Driving Offence Lawyers',
     heroLocationPill: 'London and UK',
     heroLead:
@@ -273,6 +354,20 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'drug-offences',
     title: 'Drug Offences',
+    // Any criminal offence (Mahfuz, 2026-12-24: "If it's a criminal offence, add it").
+    alsoCovered: [
+      'Possession of a Controlled Drug',
+      'Production of a Controlled Drug',
+      'Cannabis Cultivation',
+      'Importation of Drugs',
+      'Exportation of Drugs',
+      'Being Concerned in the Supply',
+      'Offering to Supply',
+      'Conspiracy to Supply',
+      'Permitting Premises to Be Used',
+      'Possession of Psychoactive Substances',
+      'Drug Money Laundering',
+    ],
     heroHeading: 'Drug Charge Lawyers',
     heroLocationPill: 'London and UK',
     heroLead:
@@ -363,6 +458,24 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'fraud',
     title: 'Fraud & Financial Crime Defence',
+    // Any criminal offence (Mahfuz, 2026-12-24: "If it's a criminal offence, add it").
+    alsoCovered: [
+      'Fraud by False Representation',
+      'Fraud by Failing to Disclose Information',
+      'Fraud by Abuse of Position',
+      'Conspiracy to Defraud',
+      'Money Laundering',
+      'Bribery',
+      'Benefit Fraud',
+      'Tax Evasion',
+      'VAT Fraud',
+      'Mortgage Fraud',
+      'Insurance Fraud',
+      'Possession of Articles for Use in Fraud',
+      'Forgery',
+      'Theft by an Employee',
+      'Insider Dealing',
+    ],
     heroHeading: 'Fraud & Financial Crime Lawyers',
     heroLocationPill: 'London and UK',
     heroLead:
@@ -430,6 +543,21 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'sexual-offences',
     title: 'Sexual Offences Defence',
+    // Any criminal offence (Mahfuz, 2026-12-24: "If it's a criminal offence, add it").
+    alsoCovered: [
+      'Assault by Penetration',
+      'Sexual Activity with a Child',
+      'Causing or Inciting Sexual Activity',
+      'Sexual Communication with a Child',
+      'Exposure',
+      'Voyeurism',
+      'Disclosing Private Sexual Images',
+      'Possession of Extreme Pornography',
+      'Breach of a Sexual Harm Prevention Order',
+      'Breach of Notification Requirements',
+      'Controlling Prostitution',
+      'Trafficking for Sexual Exploitation',
+    ],
     heroHeading: 'Sexual Offences Defence Lawyers',
     heroLocationPill: 'London and UK',
     heroLead:

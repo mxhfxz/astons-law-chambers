@@ -1,10 +1,14 @@
 # instances (the live config)
 
+**2026-12-19 — user decision:** both custom rules switched OFF in the Vercel dashboard to stop
+blocking crawler reach (the ASN rule was denying AhrefsBot via OVH). Bot Protection stays OFF.
+Do not re-enable any rule below without the user explicitly asking.
+
 | Rule | conditionGroup → action | status | id |
 |------|-------------------------|--------|----|
-| ChallengeSingaporeRule | `geo_country eq SG` → challenge | **LIVE** | `rule_challenge_singapore_scrapers_DttlZC` |
-| BlockScraperFarmRule | `geo_as_number ∈ denyList` (16, OR-grouped) → deny | **STAGED** (draft) | `rule_block_scraper_farm_networks_asn_3zKBcS` |
-| ManagedRules.bot_protection | challenge | OFF (recommended ON) | — |
+| ChallengeSingaporeRule | `geo_country eq SG` → challenge | **OFF** (user, 2026-12-19) | `rule_challenge_singapore_scrapers_DttlZC` |
+| BlockScraperFarmRule | `geo_as_number ∈ denyList` (16, OR-grouped) → deny | **OFF** (user, 2026-12-19; was live from ~2026-06-18) | `rule_block_scraper_farm_networks_asn_3zKBcS` |
+| ManagedRules.bot_protection | challenge | OFF (user keeps it off) | — |
 | ManagedRules.ai_bots | — | OFF (must stay OFF) | — |
 
 ## ChallengeSingaporeRule  — LIVE

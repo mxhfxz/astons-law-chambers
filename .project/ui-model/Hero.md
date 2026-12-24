@@ -1,5 +1,18 @@
 # class Hero extends Header
 
+**Superseded on sub-pages 2026-12-24 (sitewide phase 2):** every `.hero--lead` takes the homepage hero
+layout: white, location label above a Fraunces 500 H1, the existing short line, then
+`.hero-act` (Call `btn-lg btn-primary` + email square `btn-icon-square`, ≥1024 only). The BSB line moved
+to `HeroTrustBand` (Mahfuz: "Drop it"). Centred <1024; left on the 1280px body column ≥1024. Charm bar removed
+(`LeadHeroCharmStack` = fold wrapper only). Markup: `lib/lead-hero-actions.ts` (HTML, via
+`patchLeadHeroHtml`) and `components/sections/LeadHeroActions.tsx` (TSX). Old Book/WhatsApp text links are no longer rendered. Photo: the homepage Thames image (`.hero-photo`,
+`leadHeroPhotoHtml()` / `<LeadHeroPhoto/>`), right 50% with a left fade ≥1024, below the text on phones
+(Mahfuz, 2026-12-24: without it the pages "look broken"). Under it, `HeroTrustBand` (grey-100, three
+existing facts: BSB / 24/7 police station / 4.9 Google Reviews; white-circle icons, hairline-divided thirds
+≥1024, rows below) gives the photo a floor, like Home's reviews
+band (Mahfuz: without it pages "look like they're floating"). Research: `.project/sitewide-design-2026-12-24/findings.md`.
+
+
 Light lead hero (white content | photo media) for conversion/content pages — same design language as HomeHero.
 
 ```

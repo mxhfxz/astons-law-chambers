@@ -17,4 +17,6 @@ export const contact = {
   whatsappPrefill: WHATSAPP_PREFILL,
   whatsappHref: `${WHATSAPP_BASE}?text=${encodeURIComponent(WHATSAPP_PREFILL)}`,
   calUrl: 'https://cal.com/astonslaw/callback?overlayCalendar=true',
+  // Only general email (memory/verified_facts.md). Icon-only links in header + home hero, 2026-12-24.
+  email: 'info@astonslaw.com',
 } as const

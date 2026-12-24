@@ -9,6 +9,7 @@ import {
   StickyBar,
   ContactSheet,
 } from '@/components/site/chrome'
+import { HolidayNotice } from '@/components/site/HolidayNotice'
 import { SiteBehaviour } from '@/components/site/SiteBehaviour'
 import { HeroMessageDock } from '@/components/sections/HeroMessageDock'
 import './preview-tailwind.css'
@@ -136,6 +137,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
         {!isStyleguide && <IconSprite />}
         {!isStyleguide && <SiteHeader />}
+        {!isStyleguide && <HolidayNotice />}
         <main id="main">{children}</main>
         {!isStyleguide && <SiteFooter />}
         {!isStyleguide && <StickyBar />}

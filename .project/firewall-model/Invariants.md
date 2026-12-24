@@ -13,8 +13,7 @@
 7. Managed rulesets are dashboard / API only — not in the `vercel firewall` CLI.
 8. Rule `description` <= 256 chars (CLI hard limit).
 
-## Open items (2026-06-15)
-- [ ] `publish()` BlockScraperFarmRule (user batching the push).
-- [ ] Enable `ManagedRules.bot_protection = challenge` (dashboard).
-- [ ] Decide: keep or drop ChallengeSingaporeRule once the ASN rule is live.
-- [ ] Schedule a periodic ASN drift review (`vercel metrics`).
+## Open items
+Superseded 2026-12-19: the user switched both custom rules OFF and keeps Bot Protection OFF to
+maximise crawler reach. The 2026-06-15 items (publish the ASN rule, enable bot_protection,
+ASN drift review) are cancelled. Do not re-enable any rule unless the user explicitly asks.

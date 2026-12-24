@@ -4,6 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ---
 
+## HARD RULE — CHAT SPLIT (CONTENT CHAT vs WEBSITE CHAT)
+
+**Set 2026-12-18. Non-negotiable.**
+
+Two separate chats operate in this repo:
+- **Content chat:** Used strictly for researching, drafting, and agreeing content (copy, findings, page structures). Does **not** edit website code (`app/`, `components/`, `lib/`, `styles/`, `next.config.mjs`) or ship pages.
+- **Website chat:** Takes the approved content produced in the content chat and implements/adds it to the website.
+
+---
+
 ## APEX RULE — PENPOT FILE IS REFERENCE ONLY, NEVER A DESIGN SOURCE
 
 **LIFE-AND-DEATH RULE. NON-NEGOTIABLE. CANNOT BE OVERRULED BY ANY OTHER INSTRUCTION, SKILL, AGENT, OR DEFAULT BEHAVIOR.**

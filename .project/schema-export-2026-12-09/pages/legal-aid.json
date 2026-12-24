@@ -1,0 +1,207 @@
+{
+  "path": "/legal-aid",
+  "canonical": "https://astonslaw.com/legal-aid",
+  "httpStatus": 200,
+  "scriptCount": 4,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "Article",
+    "WebPage",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": "https://astonslaw.com/legal-aid#article",
+      "headline": "Criminal Legal Aid: How It Works at Astons Law Chambers",
+      "description": "How criminal legal aid works in England and Wales, who qualifies, what it covers at each stage, and how Astons Law Chambers refers legal-aid-eligible cases to a partner solicitor firm at no cost.",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://astonslaw.com/legal-aid"
+      },
+      "author": {
+        "@id": "https://astonslaw.com/#principal"
+      },
+      "publisher": {
+        "@id": "https://astonslaw.com/#organization"
+      },
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://astonslaw.com/#website"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://astonslaw.com/legal-aid#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is legal aid free for the entire case?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the Magistrates' Court, yes, where both tests are passed. In the Crown Court, you may be required to contribute toward costs from income, with a possible capital contribution if convicted. The Legal Aid Agency assesses this on application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I have a job. Should I still apply for criminal legal aid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Eligibility is calculated against income, dependants, housing costs, and disposable income. Many working defendants qualify, especially where there are children at home or significant housing costs. The GOV.UK calculator gives a quick indication."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I own a house. Can I still get criminal legal aid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, yes, for the initial grant. Capital and equity are assessed but home ownership is not an automatic disqualification. A capital contribution may apply at the end of a Crown Court case if you are convicted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I choose my own solicitor on legal aid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, provided the firm holds a Legal Aid Agency contract. If you call Astons Law Chambers, the referral is made to the practice's partner firm; you remain free to instruct any contracted firm of your choice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Astons Law Chambers charge a referral fee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Referral fees in criminal proceedings are prohibited under both Bar Standards Board and Solicitors Regulation Authority rules. The referral is made free of charge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I apply for criminal legal aid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For Magistrates' Court cases, your solicitor applies on your behalf using the Legal Aid Agency form. For Crown Court cases, the court itself processes the application after the case is sent up. You do not apply directly to the Legal Aid Agency yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get legal aid for a Direct Access barrister?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not directly — Direct Access is private instruction. If your case is suitable for legal aid, Astons Law Chambers refers it to a partner solicitor firm. That firm may then instruct Ghulam Humayun as counsel under the Advocates’ Graduated Fee Scheme. The fees are billed to the Legal Aid Agency, not to you."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://astonslaw.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Legal Aid",
+          "item": "https://astonslaw.com/legal-aid"
+        }
+      ]
+    }
+  ]
+}

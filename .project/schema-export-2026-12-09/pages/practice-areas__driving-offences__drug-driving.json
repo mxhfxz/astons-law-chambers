@@ -1,0 +1,191 @@
+{
+  "path": "/practice-areas/driving-offences/drug-driving",
+  "canonical": "https://astonslaw.com/practice-areas/driving-offences/drug-driving",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "Service",
+    "Audience"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "I was taking prescribed medication — is that still drug driving?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It can be. Section 5A can catch drivers on prescription medicine above the limit for that drug. There is a medical defence where the drug was prescribed or supplied for medical or dental purposes, taken in line with the directions and instructions, and possession was lawful. The defence is not available if driving was contrary to advice about how long to wait after taking the drug."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the police have to prove I was impaired?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not for section 5A. The prosecution has to show a specified drug in blood above the set limit. Impairment is for a separate offence of driving while unfit through drugs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a blood test result be challenged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. How the sample was taken, stored, transported, and analysed all affect how much weight the result carries. Delay or poor handling can undermine it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a drug driving ban be shortened by a rehabilitation course?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The drink-drive rehabilitation course that can shorten some drink driving bans does not apply to section 5A drug driving. A ban is the normal outcome. Special reasons can ask the court not to disqualify, or to impose a shorter ban, only in exceptional cases connected with the offence."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Defence work",
+            "item": "https://astonslaw.com/practice-areas"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Driving Offences",
+            "item": "https://astonslaw.com/practice-areas/driving-offences"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Drug Driving (Section 5A)",
+            "item": "https://astonslaw.com/practice-areas/driving-offences/drug-driving"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://astonslaw.com/practice-areas/driving-offences/drug-driving#service",
+        "name": "Drug Driving (Section 5A)",
+        "description": "Section 5A drug driving. Specified limits, prescribed medication defence, blood specimen procedure.",
+        "serviceType": "Criminal defence for drug driving under section 5A",
+        "provider": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "areaServed": [
+          "London",
+          "England",
+          "Wales"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Defendants in criminal proceedings, England and Wales"
+        }
+      }
+    ]
+  ]
+}

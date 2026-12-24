@@ -1,0 +1,191 @@
+{
+  "path": "/practice-areas/driving-offences/drink-driving",
+  "canonical": "https://astonslaw.com/practice-areas/driving-offences/drink-driving",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "Service",
+    "Audience"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "My reading was over the limit — is there any point getting advice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The reading and the procedure used to get it can both be examined. Over the limit does not always mean the case is finished."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is failure to provide treated as seriously as drink driving?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The headline maximums match driving over the limit: up to six months’ imprisonment, an unlimited fine, and a ban of at least 12 months (at least three years if convicted twice in 10 years)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as a reasonable excuse?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A genuine reason that made providing impossible or unreasonable — often medical. Preference or wanting a solicitor first is not usually enough."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I avoid a disqualification?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A ban is the normal outcome. Special reasons can ask the court not to disqualify in exceptional cases. A rehabilitation course, if offered, can shorten a ban of 12 months or more — it does not remove it."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Defence work",
+            "item": "https://astonslaw.com/practice-areas"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Driving Offences",
+            "item": "https://astonslaw.com/practice-areas/driving-offences"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Drink Driving & Failure to Provide",
+            "item": "https://astonslaw.com/practice-areas/driving-offences/drink-driving"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://astonslaw.com/practice-areas/driving-offences/drink-driving#service",
+        "name": "Drink Driving & Failure to Provide",
+        "description": "Drink driving or failure to provide. Specimen procedure, reasonable excuse, disqualification.",
+        "serviceType": "Criminal defence for drink driving and failure to provide specimen charges",
+        "provider": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "areaServed": [
+          "London",
+          "England",
+          "Wales"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Defendants in criminal proceedings, England and Wales"
+        }
+      }
+    ]
+  ]
+}

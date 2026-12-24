@@ -1,0 +1,194 @@
+{
+  "path": "/practice-areas/fraud",
+  "canonical": "https://astonslaw.com/practice-areas/fraud",
+  "httpStatus": 200,
+  "scriptCount": 2,
+  "@types": [
+    "LegalService",
+    "PostalAddress",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "Person",
+    "WebSite",
+    "FAQPage",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "Question",
+    "Answer",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "ListItem",
+    "Service",
+    "Audience"
+  ],
+  "jsonLd": [
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Astons Law Chambers",
+        "image": "https://astonslaw.com/logo.png",
+        "@id": "https://astonslaw.com/#organization",
+        "url": "https://astonslaw.com",
+        "telephone": "+447922247999",
+        "email": "info@astonslaw.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "167–169 Great Portland Street, 5th Floor",
+          "addressLocality": "London",
+          "addressRegion": "Greater London",
+          "postalCode": "W1W 5PF",
+          "addressCountry": "GB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "51.52168921771",
+          "longitude": "-0.14372174600183"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/astons-law-chambers/",
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://astonslaw.com/#principal",
+        "name": "Ghulam Humayun",
+        "jobTitle": "Barrister",
+        "worksFor": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "sameAs": [
+          "https://www.barstandardsboard.org.uk/barristers-register/0A9C84A0E6BE3846C117FA4B4290EAD2.html",
+          "https://solicitors.lawsociety.org.uk/person/13176/ghulam-humayun"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://astonslaw.com/#website",
+        "url": "https://astonslaw.com",
+        "name": "Astons Law Chambers",
+        "publisher": {
+          "@id": "https://astonslaw.com/#organization"
+        }
+      }
+    ],
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "I have received a letter saying I am under investigation — should I act now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The investigation stage is when the prosecution builds its case, and the most important decisions are often made before any interview. Getting advice before you respond protects your position."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is fraud by false representation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the most common fraud charge. The prosecution has to prove you made a representation you knew was untrue or misleading, dishonestly, intending to make a gain or cause a loss. The money does not have to change hands — the offence is complete once the false representation is made with that intent."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can digital evidence be challenged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. How devices and accounts were seized and examined, and what the data actually shows in context, are all open to challenge. Messages and records can read very differently once the full picture is disclosed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are confiscation proceedings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you are convicted, the prosecution can ask the court to calculate the benefit you are said to have gained and order you to pay it, which can mean selling assets. These proceedings are separate from the trial and are contested on their own evidence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is money laundering?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It covers dealing with money or property that is, or is suspected to be, the proceeds of crime. The prosecution usually has to prove you knew or suspected the source, and what counts as knowledge or suspicion is often the heart of the case."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://astonslaw.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Defence work",
+            "item": "https://astonslaw.com/practice-areas"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Fraud & Financial Crime Defence",
+            "item": "https://astonslaw.com/practice-areas/fraud"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://astonslaw.com/practice-areas/fraud#service",
+        "name": "Fraud & Financial Crime Defence",
+        "description": "Fraud, false representation, money laundering. Digital evidence. Crown Court.",
+        "serviceType": "Criminal defence barrister for fraud and financial crime, London",
+        "provider": {
+          "@id": "https://astonslaw.com/#organization"
+        },
+        "areaServed": [
+          "London",
+          "England",
+          "Wales"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Defendants in criminal proceedings, England and Wales"
+        }
+      }
+    ]
+  ]
+}

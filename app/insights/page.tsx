@@ -1,3 +1,4 @@
+import { SiteFinalContact } from '@/components/sections/SiteFinalContact'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { LeadHeroCharmStack } from '@/components/sections/LeadHeroCharmStack'
@@ -5,9 +6,8 @@ import { insights, formatInsightDate } from '@/lib/insights'
 import { updates } from '@/lib/updates'
 import { getCharmSlidesForPath } from '@/lib/home-charm'
 import { insightsHubJsonLd } from '@/lib/render-insight'
-import { LeadHeroCtas } from '@/components/sections/LeadHeroCtas'
-import { LeadHeroMediaPanel } from '@/components/sections/LeadHeroMediaPanel'
-import { contact } from '@/lib/contact'
+import { LeadHeroActions } from '@/components/sections/LeadHeroActions'
+import { LeadHeroPhoto } from '@/components/sections/LeadHeroPhoto'
 
 export const metadata: Metadata = {
   title: { absolute: 'Criminal Law Insights & Articles | Astons Law Chambers' },
@@ -35,10 +35,10 @@ export default function InsightsPage() {
               <h1 className="fluid-h1 font-semibold tracking-tight2 text-navy-950">
                 Legal Insights
               </h1>
-              <LeadHeroCtas trackLocation="insights_hub_hero" />
+              <LeadHeroActions trackLocation="insights_hub_hero" />
             </div>
           </div>
-          <LeadHeroMediaPanel fetchPriority="high" />
+          <LeadHeroPhoto />
         </section>
       </LeadHeroCharmStack>
 
@@ -83,33 +83,7 @@ export default function InsightsPage() {
       </article>
 
       {/* FINAL CONTACT STRIP — matches every content page (guides/about/etc.) */}
-      <div className="relative overflow-hidden bg-navy-950 text-white" data-track-loc="insights_hub_final_strip">
-        <svg viewBox="0 0 32 32" aria-hidden="true" className="final-strip-mark">
-          <path d="M16 1H32V17C23.1634 17 16 9.83656 16 1Z" />
-          <path d="M31.9984 17C31.9993 17 32 17.0007 32 17.0016L32 33L16.0016 33C16.0007 33 16 32.9993 16 32.9984C16 24.1627 23.1627 17 31.9984 17Z" />
-          <path d="M16 33L9.53674e-07 33L2.35244e-06 17C8.83656 17 16 24.1634 16 33Z" />
-          <path d="M0 17L-6.99382e-07 1L16 1C16 9.83656 8.83656 17 0 17Z" />
-        </svg>
-        <div className="relative max-w-wide mx-auto px-6 py-16 md:py-24">
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 className="mt-2 text-3xl md:text-4xl font-semibold tracking-tight2">Speak to someone today</h2>
-            <p className="mt-4 text-navy-100 leading-relaxed max-w-prose mx-auto">
-              Available 24/7 for police station representation. Call or WhatsApp any time.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 w-full max-w-[300px] mx-auto">
-              <a href="tel:+447922247999" aria-label="Call Astons Law Chambers" data-track="call_click" data-track-location="insights_hub_final_strip" className="btn btn-xl btn-inverse w-full flex">
-                Call now
-              </a>
-              <a href={contact.whatsappHref} data-track="whatsapp_click" data-track-location="insights_hub_final_strip" className="btn btn-lg btn-on-dark w-full flex">
-                Message on WhatsApp
-              </a>
-              <a href="https://cal.com/astonslaw/callback?overlayCalendar=true" data-cal-link="astonslaw/callback" data-cal-namespace="callback" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' data-track="book_click" data-track-location="insights_hub_final_strip" className="btn btn-lg btn-on-dark w-full flex">
-                Book a call
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <SiteFinalContact trackLocation="insights_hub_final_strip" />
     </>
   )
 }

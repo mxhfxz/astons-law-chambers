@@ -7,10 +7,11 @@
 //  - The three RESULT strings are user-approved final wording (2026-07-16),
 //    supplied verbatim. Everything ELSE below (questions, options, help text)
 //    is still DRAFT pending client (Ghulam) approval. Copy HARD RULE applies.
-//  - The income £ bands are 🚩 PLACEHOLDERS. The real criminal legal aid means
-//    test uses weighted *disposable* income and is updated annually — these
-//    round figures MUST be verified against live GOV.UK before launch. The tool
-//    never states a band "qualifies"; the band only feeds the soft signal.
+//  - The income £ bands were checked on 2026-12-24 against GOV.UK "Criminal legal
+//    aid: means testing" and the LAA Criminal Legal Aid Manual (December 2026).
+//    £12,475 and £22,325 are gross income AFTER weighting for family size;
+//    £37,500 is DISPOSABLE income and applies to Crown Court trials only. The tool
+//    asks for unweighted gross income, so a band is never a verdict. Re-check yearly.
 //  - "Ghulam" appears in the 'likely' result by explicit user direction
 //    (2026-07-16), overriding the entity-first / minimise-name guideline for
 //    that one string. It appears nowhere else.
@@ -59,20 +60,20 @@ export const QUESTIONS: readonly Question[] = [
     legend: 'Do any of these apply to you?',
     help: 'Certain benefits, or being under 18, can pass the money side of the test automatically.',
     options: [
-      { value: 'yes', label: 'Yes', hint: 'I receive Universal Credit, Income Support, income-based JSA/ESA, or I am under 18' },
+      { value: 'yes', label: 'Yes', hint: 'I receive Universal Credit, Income Support, income-based JSA/ESA, Guarantee Pension Credit, or I am under 18' },
       { value: 'no', label: 'No', hint: 'None of those apply' },
       { value: 'unsure', label: "I'm not sure" },
     ],
   },
   {
     id: 'income',
-    // 🚩 £ figures are PLACEHOLDERS — verify against live GOV.UK before launch.
+    // Thresholds checked 2026-12-24; see the note at the top of this file.
     legend: 'Roughly what does your household earn before tax, each year?',
     help: 'A rough band is fine. The real test looks at weighted disposable income, so this is only a guide.',
     options: [
-      { value: 'low', label: 'Under £12,500' },
-      { value: 'lower-mid', label: '£12,500 – £22,500' },
-      { value: 'upper-mid', label: '£22,500 – £37,500' },
+      { value: 'low', label: 'Under £12,475' },
+      { value: 'lower-mid', label: '£12,475 – £22,325' },
+      { value: 'upper-mid', label: '£22,325 – £37,500' },
       { value: 'high', label: 'Over £37,500' },
       { value: 'unsure', label: "I'd rather not say / not sure" },
     ],
@@ -148,6 +149,14 @@ export function computeSignal(answers: Answers): Outcome | null {
   // If the visitor was unsure on the two decisive drivers and withheld income,
   // there is genuinely nothing to signal on — send them to a person.
   if (passport === 'unsure' && income === 'unsure') return 'insufficient'
+
+  // Crown Court over £37,500: the real limit is on income after tax and living costs,
+  // so a higher earner may still qualify with a contribution. Never discourage; send to a person.
+  if (stage === 'crown' && income === 'high') return 'insufficient'
+
+  // Magistrates' Court at £22,325 or more with nothing to weigh it down: normally refused.
+  if (stage === 'magistrates' && income === 'upper-mid' && household === 'neither' && passport === 'no')
+    return 'unlikely'
 
   let score = 0
   // Crown Court: interests-of-justice generally taken as met; means decides
