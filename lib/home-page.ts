@@ -27,13 +27,40 @@ export const homePage = {
       quote: 'Called on a Saturday evening panicking. He handled everything with honesty and kindness…',
       name: 'Maddie Richards',
     },
-    // LOCAL ONLY gaps, never in a production build. Replace with Mahfuz's pasted review text.
-    ...(process.env.NODE_ENV === 'development'
-      ? ['Colette May', 'Saya Jamal', 'Riyadh Uddin', 'Mr E'].map((name) => ({
-          quote: '[Review text to come]',
-          name,
-        }))
-      : []),
+    // Pasted by Mahfuz 2026-12-24 from the Google profile; exact excerpts, "…" marks a cut.
+    // Left out: reviews that call him a "solicitor" (Amy Tran, Shetara B) — barrister site.
+    {
+      quote: '…Having been wrongly accused of something I was innocent of, receiving a NOT GUILTY verdict meant everything to me.',
+      name: 'Ot Gaza',
+    },
+    {
+      quote: '…The legal proceedings that I was potentially facing were discontinued. Mr Humayun and his team gave me peace knowing they were genuinely there for me…',
+      name: 'TSC',
+    },
+    {
+      quote: '…He advocated fiercely for a fair resolution, successfully reducing charges and, in certain aspects of our case, eliminating them entirely.',
+      name: 'Colette May',
+    },
+    {
+      quote: '…Ghulam, my brother thank you for answering my calls at ridiculous times of the night and early mornings…',
+      name: 'Abdul Karim Hannan',
+    },
+    {
+      quote: 'Outstanding service from a truly excellent lawyer. He handled my Crown Court case professionally and confidently…',
+      name: 'Saya Jamal',
+    },
+    {
+      quote: 'I can’t thank Ghulam Humayun enough for the way he handled my Crown Court case. He was professional, dedicated and excellent at what he does…',
+      name: 'ausama jalal',
+    },
+    {
+      quote: 'What an excellent firm. Mr Ghulam was an exceptional lawyer who through his expertise and knowledge secured a very good result…',
+      name: 'mehnaaz tilyet',
+    },
+    {
+      quote: 'I cannot thank this legal team enough for the outstanding support and professionalism they showed throughout my case…',
+      name: 'Abdirahman Abdullahi',
+    },
   ] as HomeReview[],
   // About strip links (Mahfuz, 2026-12-24). Every label is existing site wording:
   // footer.html (About, Authorised to conduct litigation, Direct Access), about page (BSB Register entry), hero (4.9 Google Reviews)
